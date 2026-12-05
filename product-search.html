@@ -413,14 +413,6 @@ async function initializeDatabase() {
             fetchCSV(CROSS_FILE)
         ]);
 
-        // The published index still lists two legacy filenames and one removed CSV.
-        const legacyNames = new Map([
-            ['products-FM.csv', 'products-fm.csv'],
-            ['products-FV.csv', 'products-fv.csv']
-        ]);
-        manifest = manifest.filter(row => row.File !== 'products-csr.csv')
-            .map(row => ({ ...row, File: legacyNames.get(row.File) || row.File }));
-
         updateCascadingFilters();
 
         const totalProducts = manifest.reduce(
