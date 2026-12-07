@@ -47,7 +47,7 @@ section{padding:78px 0}section.alt{background:var(--light)}h2{color:var(--navy);
 .filter-tag{border:1px solid #c5dfef;border-radius:20px;background:#eaf6fc;color:var(--navy);padding:4px 10px;font:inherit;font-size:.875rem;cursor:pointer}
 .catalog-main h2{font-size:1.25rem;margin:20px 0 0}.catalog-main .notice{margin-top:12px}
 .featured-stock{margin:16px 0 0}.featured-stock-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
-.table-wrap{margin-top:10px}.catalog-table{min-width:760px}.catalog-table td{overflow-wrap:anywhere}.matched-part{display:block;min-width:8ch}
+.table-wrap{margin-top:10px}.catalog-table{min-width:760px}.catalog-table td{overflow-wrap:anywhere}.matched-part{display:block;min-width:8ch}.cross-help{margin:8px 0;color:var(--muted);font-size:.875rem}.matched-part-more summary{cursor:pointer;color:var(--navy);font-weight:700}
 @media(max-width:760px){
 .container{width:calc(100% - 28px)}.hero .container{display:block}.hero .subtitle{border:0;padding:0;margin-top:5px}
 .catalog-grid{grid-template-columns:minmax(0,1fr)}.catalog-filters summary{display:list-item;cursor:pointer;color:var(--navy);font-weight:800}
@@ -107,8 +107,10 @@ html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
 <form class="pane" id="cross">
 <div class="filters cross-fields">
 <div class="field"><label for="manufacturer"><span data-lang="ko">제조사</span><span data-lang="en">Manufacturer</span></label><select id="manufacturer"></select></div>
-<div class="field"><label for="competitorPart"><span data-lang="ko">타사 품번</span><span data-lang="en">Competitor part number</span></label><input id="competitorPart" type="search" required></div>
-</div><button class="btn" id="crossSearch" type="submit"><span data-lang="ko">후보 검색</span><span data-lang="en">Search cross references</span></button>
+<div class="field"><label for="competitorPart"><span data-lang="ko">타사 품번</span><span data-lang="en">Competitor part number</span></label><input id="competitorPart" type="search" maxlength="100" aria-describedby="competitorPartHint"></div>
+</div>
+<p id="competitorPartHint" class="cross-help"><span data-lang="ko">품번은 선택 사항입니다. 비워 두면 선택한 제조사의 후보를 모두 검색합니다.</span><span data-lang="en">Part number is optional. Leave it blank to browse all candidates for the selected manufacturer.</span></p>
+<button class="btn" id="crossSearch" type="submit"><span data-lang="ko">후보 검색</span><span data-lang="en">Search cross references</span></button>
 </form>
 <h2 id="resultTitle"><span data-lang="ko">검색 결과</span><span data-lang="en">Search results</span></h2>
 <p class="notice" id="status" role="status"><span data-lang="ko">사양 정보를 불러오는 중입니다.</span><span data-lang="en">Loading the product catalog.</span></p>
@@ -362,10 +364,19 @@ const RESULT_COLUMNS = [
     ['DatasheetURL', '데이터시트', 'Datasheet'], ['EnvironmentalURL', '환경 문서', 'Environmental']
 ];
 
+function matchedPartMarkup(parts) {
+    const rows = values => values.map(part => `<span class="matched-part">${escapeHtml(part)}</span>`).join('');
+    const more = parts.slice(3);
+    return rows(parts.slice(0, 3)) + (more.length ? `<details class="matched-part-more">
+        <summary><span data-lang="ko">${more.length}개 더 보기</span><span data-lang="en">${more.length} more</span></summary>
+        ${rows(more)}
+    </details>` : '');
+}
+
 function productRowMarkup(row, columns) {
     return `<tr>${columns.map(([key, ko, en]) => {
         const value = escapeHtml(row[key] || '—');
-        const output = key === 'MatchedParts' ? row.MatchedParts.map(part => `<span class="matched-part">${escapeHtml(part)}</span>`).join('') : key.endsWith('URL') && row[key]
+        const output = key === 'MatchedParts' ? matchedPartMarkup(row.MatchedParts) : key.endsWith('URL') && row[key]
             ? `<a class="doc ds" target="_blank" rel="noopener" href="${value}">View</a>`
             : key === 'PartNumber' ? `<b>${value}</b>` : value;
         return `<td data-label="${ko}" data-label-en="${en}">${output}</td>`;
@@ -498,10 +509,13 @@ async function searchProducts() {
 
 async function crossSearch() {
     const version = ++searchVersion;
-    const query = normalizePart($('competitorPart').value);
-
-    if (!query) {
-        resultsEl.innerHTML = '<p class="notice">타사 품번을 입력해 주세요.</p>';
+    const rawPart = $('competitorPart').value.trim();
+    const query = normalizePart(rawPart);
+    if (rawPart && !query) {
+        resultsEl.replaceChildren();
+        statusEl.textContent = document.documentElement.lang === 'ko'
+            ? '품번은 영문이나 숫자를 포함해야 합니다.'
+            : 'Enter a part number containing a letter or number.';
         return;
     }
 
@@ -516,10 +530,10 @@ async function crossSearch() {
         const matching = crossRows.filter(row =>
             VISIBLE_STATUSES.has(row.Status) &&
             (!manufacturer || row.CompetitorManufacturer === manufacturer) &&
-            referenceKey(row).includes(query)
+            (!query || referenceKey(row).includes(query))
         );
 
-        const exact = matching.filter(row => referenceKey(row) === query);
+        const exact = query ? matching.filter(row => referenceKey(row) === query) : [];
         const references = exact.length ? exact : matching;
         if (!references.length) {
             currentRows = [];
@@ -623,7 +637,7 @@ document.querySelectorAll('.tab').forEach(button => {
         resultsEl.hidden = pane === 'stock';
         statusEl.classList.remove('loading');
         resultsEl.replaceChildren();
-        statusEl.textContent = pane === 'cross' ? '타사 품번을 입력해 주세요.' : '품번을 입력하거나 필터를 선택해 주세요.';
+        statusEl.textContent = pane === 'cross' ? '제조사나 타사 품번으로 검색할 수 있습니다.' : '품번을 입력하거나 필터를 선택해 주세요.';
     };
 });
 
