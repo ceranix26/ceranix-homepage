@@ -13,10 +13,127 @@ section{padding:78px 0}section.alt{background:var(--light)}h2{color:var(--navy);
 .search-panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;box-shadow:0 10px 28px rgba(25,52,84,.07)}.tabs{display:flex;gap:8px;margin-bottom:22px}.tab{padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font-weight:800;cursor:pointer}.tab.active{background:var(--navy);color:#fff}.pane{display:none}.pane.active{display:block}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.field{display:grid;gap:6px}.field label{font-weight:800;color:var(--navy);font-size:13px}select,input{min-height:44px;padding:10px;border:1px solid #cbd8e5;border-radius:7px;font:inherit}.table-wrap{overflow:auto;margin-top:18px;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;min-width:1000px;width:100%}th{background:var(--navy);color:#fff}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}.doc{display:inline-block;padding:6px 10px;border-radius:5px;color:#fff;font-weight:800;font-size:12px}.ds{background:var(--blue)}.env{background:#2e7d32}@media(max-width:860px){.filters{grid-template-columns:1fr 1fr}}@media(max-width:480px){.filters{grid-template-columns:1fr}}
 .pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}.page-btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px 13px;border-radius:6px;font-weight:800;cursor:pointer}.page-btn:disabled{opacity:.4;cursor:not-allowed}.result-summary{margin-top:16px;color:var(--muted);font-size:14px}.loading{opacity:.72}.hint{margin-top:10px;color:var(--muted);font-size:13px}
 .part-number-field{grid-column:1/-1}select:disabled{background:#eef2f6;color:#98a2b3;cursor:not-allowed}
-</style></head><body><header><nav class="container"><a href="index.html" class="brand"><img src="LOGO.png" class="logo" alt="CERANIX"><span class="logo-fallback">CERANIX</span></a><ul class="nav-links"><li><a href="index.html#about"><span data-lang="ko">회사소개</span><span data-lang="en">About</span></a></li><li><a href="index.html#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li><li><a href="index.html#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li><li><a class="active" href="product-search.html"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li><li><a href="index.html#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li></ul><div class="lang-switch"><button class="lang-btn active" data-set-lang="ko">KO</button><button class="lang-btn" data-set-lang="en">EN</button></div></nav></header><main><section class="hero"><div class="container"><span class="eyebrow"><span data-lang="ko">PDC 통합 제품 데이터베이스</span><span data-lang="en">PDC Integrated Product Database</span></span><h1>Product Search</h1><p class="subtitle"><span data-lang="ko">사양 검색과 Cross Reference를 한 곳에서 확인하세요.</span><span data-lang="en">Search specifications and cross references in one place.</span></p></div></section><section class="alt"><div class="container"><div class="search-panel"><div class="tabs"><button class="tab active" data-pane="spec">Specification Search</button><button class="tab" data-pane="cross">Cross Reference Search</button></div><div id="spec" class="pane active"><div class="filters"><div class="field"><label>Category</label><select id="category"></select></div><div class="field"><label>SubCategory</label><select id="subcategory"></select></div><div class="field"><label>Series</label><select id="series"></select></div><div class="field"><label>Package</label><select id="package"></select></div><div class="field part-number-field"><label>Part Number</label><input id="partNumber" type="search" autocomplete="off" placeholder="Enter full or partial part number"></div></div><a class="btn" href="#" id="specSearch">Search</a></div><div id="cross" class="pane"><div class="filters"><div class="field"><label>Manufacturer</label><select id="manufacturer"></select></div><div class="field" style="grid-column:span 3"><label>Competitor Part Number</label><input id="competitorPart"></div></div><a class="btn" href="#" id="crossSearch">Cross Search</a></div><p class="notice" id="status">Loading database...</p><div id="results"></div></div></div></section></main><footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer><script>
+.featured-stock{margin-bottom:24px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.featured-stock h2{font-size:1.25rem;margin:0 0 4px}
+.featured-stock-date,.featured-stock-result{color:var(--muted);font-size:.875rem}
+.featured-stock-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.featured-stock-card{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--light);color:var(--navy);font:inherit;font-weight:800;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.featured-stock-card:hover,.featured-stock-card:focus-visible,.featured-stock-card[aria-pressed="true"]{border-color:var(--blue);background:#edf7ff}
+.featured-stock-card small{display:block;color:var(--muted);font-size:.875rem;font-weight:600}
+.stock-search-form{display:flex;align-items:end;gap:12px}
+.stock-search-form .field{flex:1;min-width:0}.stock-search-form .btn{margin:0;border:0;font:inherit;font-weight:800;cursor:pointer}
+.stock-search-status:not(:empty){margin-top:12px}#stockSearchResults table{min-width:0}
+@media(max-width:480px){.stock-search-form{align-items:stretch;flex-direction:column}}
+@media(max-width:640px){.featured-stock-list{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-stock-card{font-size:.875rem}}
+@media(max-width:360px){.featured-stock-list{grid-template-columns:1fr}}
+
+.container{width:min(1360px,calc(100% - 48px))}
+.hero{padding:22px 0;text-align:left}.hero .container{display:flex;align-items:center;gap:20px}
+.hero h1{font-size:clamp(26px,4vw,36px)}.hero .subtitle{margin:0;padding-left:20px;border-left:1px solid #ffffff70;font-size:1rem}
+.catalog{padding:22px 0 50px}.tabs{gap:6px;margin-bottom:24px;border-bottom:1px solid #8a9ab1;overflow:auto}
+.tab{border-radius:10px 10px 0 0;min-height:46px;padding:10px 22px;white-space:nowrap;font:inherit;font-weight:800}
+.catalog-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:start}
+.catalog-grid:not(.spec-active){grid-template-columns:minmax(0,1fr)}
+.catalog-grid:not(.spec-active) .catalog-filters{display:none}
+.catalog-content{min-width:0}
+.catalog-filters,.catalog-main,.featured-stock{border:1px solid var(--line);border-radius:12px;background:#fff;padding:20px;min-width:0}
+.catalog-filters{background:#f7f9fc}.catalog-filters summary{display:none}
+.catalog-filters .field{margin-bottom:11px}.field label{font-size:.875rem}
+.field :is(select,input){width:100%;min-width:0;color:var(--navy)}.field select{background:#fff}
+.filter-actions,.search-row{display:flex;gap:10px;align-items:end}.filter-actions button{flex:1}.search-row .field{flex:1}
+.catalog .btn{border:0;margin:0;min-height:44px;font:inherit;font-weight:800;cursor:pointer;padding:10px 20px}
+.catalog .secondary{background:white;border:1px solid #aabbd2;color:var(--navy)}
+.applied-filters:empty{display:none}.applied-filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.filter-tag{border:1px solid #c5dfef;border-radius:20px;background:#eaf6fc;color:var(--navy);padding:4px 10px;font:inherit;font-size:.875rem;cursor:pointer}
+.catalog-main h2{font-size:1.25rem;margin:20px 0 0}.catalog-main .notice{margin-top:12px}
+.featured-stock{margin:16px 0 0}.featured-stock-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+.table-wrap{margin-top:10px}.catalog-table{min-width:760px}.catalog-table td{overflow-wrap:anywhere}
+@media(max-width:760px){
+.container{width:calc(100% - 28px)}.hero .container{display:block}.hero .subtitle{border:0;padding:0;margin-top:5px}
+.catalog-grid{grid-template-columns:minmax(0,1fr)}.catalog-filters summary{display:list-item;cursor:pointer;color:var(--navy);font-weight:800}
+.catalog-filters[open] summary{margin-bottom:12px}.catalog-filters,.catalog-main,.featured-stock{padding:14px}
+.tab{padding:9px 12px}.catalog-table{min-width:0;display:block}.catalog-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.catalog-table tbody{display:block}.catalog-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.catalog-table td{border:0;padding:5px 0;line-height:1.4}.catalog-table td:first-child{grid-column:1/-1}
+.catalog-table td::before{content:attr(data-label);display:block;color:var(--muted);font-size:.75rem;font-weight:600}
+html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
+}
+@media(max-width:540px){.cross-fields{grid-template-columns:1fr}.search-row .btn{padding-inline:12px}}
+</style></head><body><header><nav class="container"><a href="index.html" class="brand"><img src="LOGO.png" class="logo" alt="CERANIX"><span class="logo-fallback">CERANIX</span></a><ul class="nav-links"><li><a href="index.html#about"><span data-lang="ko">회사소개</span><span data-lang="en">About</span></a></li><li><a href="index.html#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li><li><a href="index.html#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li><li><a class="active" href="product-search.html"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li><li><a href="index.html#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li></ul><div class="lang-switch"><button class="lang-btn active" data-set-lang="ko">KO</button><button class="lang-btn" data-set-lang="en">EN</button></div></nav></header><main>
+<section class="hero"><div class="container"><h1><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></h1>
+<p class="subtitle"><span data-lang="ko">품번, 사양, 재고를 확인하세요.</span><span data-lang="en">Search by part number, specifications or stock.</span></p></div></section>
+<section class="catalog alt"><div class="container">
+<div class="tabs" aria-label="Search mode">
+<button type="button" class="tab active" data-pane="spec" aria-pressed="true"><span data-lang="ko">사양 검색</span><span data-lang="en">Specification Search</span></button>
+<button type="button" class="tab" data-pane="stock" aria-pressed="false"><span data-lang="ko">재고 검색</span><span data-lang="en">Stock Search</span></button>
+<button type="button" class="tab" data-pane="cross" aria-pressed="false">Cross Reference</button>
+</div>
+<div class="catalog-grid spec-active" id="catalogGrid">
+<details class="catalog-filters" id="catalogFilters" open>
+<summary><span data-lang="ko">검색 필터</span><span data-lang="en">Filters</span></summary>
+<div class="field"><label for="category"><span data-lang="ko">제품군</span><span data-lang="en">Product family</span></label><select id="category"><option value="">All</option></select></div>
+<div class="field"><label for="subcategory"><span data-lang="ko">소분류</span><span data-lang="en">Subcategory</span></label><select id="subcategory"><option value="">All</option></select></div>
+<div class="field"><label for="series"><span data-lang="ko">시리즈</span><span data-lang="en">Series</span></label><select id="series"><option value="">All</option></select></div>
+<div class="field"><label for="package"><span data-lang="ko">패키지</span><span data-lang="en">Package</span></label><select id="package"><option value="">All</option></select></div>
+<div class="field"><label for="capacitance"><span data-lang="ko">정전용량</span><span data-lang="en">Capacitance</span></label><select id="capacitance"><option value="">All</option></select></div>
+<div class="field"><label for="voltage"><span data-lang="ko">정격전압</span><span data-lang="en">Rated voltage</span></label><select id="voltage"><option value="">All</option></select></div>
+<div class="field"><label for="dielectric"><span data-lang="ko">유전체</span><span data-lang="en">Dielectric</span></label><select id="dielectric"><option value="">All</option></select></div>
+<div class="field"><label for="tolerance"><span data-lang="ko">허용 오차</span><span data-lang="en">Tolerance</span></label><select id="tolerance"><option value="">All</option></select></div>
+<div class="filter-actions">
+<button type="button" class="btn secondary" id="clearFilters"><span data-lang="ko">초기화</span><span data-lang="en">Reset</span></button>
+<button type="button" class="btn" id="filterSearch"><span data-lang="ko">검색</span><span data-lang="en">Search</span></button>
+</div>
+</details>
+<div class="catalog-content">
+<div class="catalog-main">
+<form class="pane active" id="spec">
+<div class="search-row"><div class="field"><label for="partNumber"><span data-lang="ko">품번 입력</span><span data-lang="en">Part number</span></label>
+<input id="partNumber" type="search" autocomplete="off" placeholder="FV21N1R5J102ECG"></div>
+<button class="btn" id="specSearch" type="submit"><span data-lang="ko">검색</span><span data-lang="en">Search</span></button></div>
+<div class="applied-filters" id="appliedFilters" aria-label="Applied filters"></div>
+</form>
+<div id="stock" class="pane">
+    <form id="stockSearchForm" class="stock-search-form">
+        <div class="field">
+            <label for="stockPartNumber"><span data-lang="ko">품번</span><span data-lang="en">Part number</span></label>
+            <input id="stockPartNumber" type="search" maxlength="100" required autocomplete="off">
+        </div>
+        <button class="btn" type="submit"><span data-lang="ko">재고 검색</span><span data-lang="en">Search stock</span></button>
+    </form>
+    <p class="stock-search-status" id="stockSearchStatus" role="status"></p>
+    <div id="stockSearchResults"></div>
+</div>
+
+<form class="pane" id="cross">
+<div class="filters cross-fields">
+<div class="field"><label for="manufacturer"><span data-lang="ko">제조사</span><span data-lang="en">Manufacturer</span></label><select id="manufacturer"></select></div>
+<div class="field"><label for="competitorPart"><span data-lang="ko">타사 품번</span><span data-lang="en">Competitor part number</span></label><input id="competitorPart" type="search" required></div>
+</div><button class="btn" id="crossSearch" type="submit"><span data-lang="ko">대체품 검색</span><span data-lang="en">Search cross references</span></button>
+</form>
+<h2 id="resultTitle"><span data-lang="ko">검색 결과</span><span data-lang="en">Search results</span></h2>
+<p class="notice" id="status" role="status"><span data-lang="ko">제품 목록을 불러오는 중입니다.</span><span data-lang="en">Loading the product catalog.</span></p>
+<div id="results"></div>
+</div>
+<div class="featured-stock" id="featuredStock" aria-labelledby="featuredStockTitle" hidden>
+    <h2 id="featuredStockTitle"><span data-lang="ko">추천 재고 제품</span><span data-lang="en">Featured in-stock products</span></h2>
+    <p class="featured-stock-date">
+        <span data-lang="ko">재고 기준일</span><span data-lang="en">Stock as of</span>
+        <time id="featuredStockDate"></time>
+    </p>
+    <div class="featured-stock-list" id="featuredStockList"></div>
+</div>
+
+</div></section></main>
+<footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+<script>
 const MANIFEST_FILE = './data/product-manifest.csv';
 const CROSS_FILE = './data/cross-reference.csv';
 const PAGE_SIZE = 50;
+const EXTRA_FILTERS = {capacitance: 'Capacitance', voltage: 'Voltage', dielectric: 'Dielectric', tolerance: 'Tolerance'};
+const FILTER_IDS = ['category', 'subcategory', 'series', 'package', ...Object.keys(EXTRA_FILTERS)];
+let catalogReady;
+let searchVersion = 0;
+let facetVersion = 0;
 
 // 현재 원본 CSV가 Draft 상태이므로 작동 확인을 위해 Draft도 표시합니다.
 // 공식 공개 전에는 new Set(['Published'])로 변경하세요.
@@ -114,7 +231,7 @@ function uniqueSorted(values) {
 }
 
 function optionMarkup(values) {
-    return '<option value="">All</option>' + uniqueSorted(values)
+    return `<option value="">${document.documentElement.lang === 'ko' ? '전체' : 'All'}</option>` + uniqueSorted(values)
         .map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`)
         .join('');
 }
@@ -195,13 +312,10 @@ function updateCascadingFilters(changedLevel = 'init') {
 
     setSelectOptions(
         packageSelect,
-        seriesFiles.flatMap(row => splitManifestValues(row.Packages)),
+        seriesFiles.flatMap(row => splitManifestValues(row.Packages).map(normalizePackage)),
         previous.package
     );
 
-    subcategorySelect.disabled = !categorySelect.value;
-    seriesSelect.disabled = !subcategorySelect.value;
-    packageSelect.disabled = !seriesSelect.value;
 
     setSelectOptions(
         $('manufacturer'),
@@ -210,36 +324,83 @@ function updateCascadingFilters(changedLevel = 'init') {
     );
 }
 
-function targetFiles() {
+function targetFiles(filters = Object.fromEntries(FILTER_IDS.map(id => [id, $(id).value]))) {
     return manifest.filter(row =>
-        (!$('category').value || splitManifestValues(row.Category).includes($('category').value)) &&
-        (!$('subcategory').value || splitManifestValues(row.SubCategories).includes($('subcategory').value)) &&
-        (!$('series').value || row.Series === $('series').value) &&
-        (!$('package').value || splitManifestValues(row.Packages).includes($('package').value))
+        (!filters.category || splitManifestValues(row.Category).includes(filters.category)) &&
+        (!filters.subcategory || splitManifestValues(row.SubCategories).includes(filters.subcategory)) &&
+        (!filters.series || row.Series === filters.series) &&
+        (!filters.package || splitManifestValues(row.Packages).some(value => normalizePackage(value) === filters.package))
     );
+}
+
+function normalizePackage(value) {
+    return /^\d{3}$/.test(value) ? value.padStart(4, '0') : value;
 }
 
 async function loadProductFile(fileName) {
     if (!fileCache.has(fileName)) {
-        fileCache.set(fileName, fetchCSV(`./data/${fileName}`));
+        fileCache.set(fileName, fetchCSV(`./data/${fileName}`).then(rows => rows.map(row => {
+            const primary = row.PrimarySpec || '';
+            const dielectric = primary.match(/\b(?:C0G|NP0|NPO|[XYZ]\d[A-Z])\b/i)?.[0]?.toUpperCase();
+            const tolerance = primary.match(/(?:-\d+(?:\.\d+)?%?\s*(?:\/|~)\s*\+\d+(?:\.\d+)?%|±\s*\d+(?:\.\d+)?\s*(?:%|pF|nF|µF))/i)?.[0];
+            return {...row, Package: normalizePackage(row.Package),
+                Dielectric: row.Dielectric || (dielectric === 'NP0' || dielectric === 'NPO' ? 'C0G' : dielectric || ''),
+                Tolerance: row.Tolerance || tolerance || ''};
+        })).catch(error => {
+            fileCache.delete(fileName);
+            throw error;
+        }));
     }
-
     return fileCache.get(fileName);
 }
 
+const RESULT_COLUMNS = [
+    ['PartNumber', '품번', 'Part number'], ['Series', '시리즈', 'Series'],
+    ['Package', '패키지', 'Package'], ['Capacitance', '정전용량', 'Capacitance'],
+    ['Voltage', '정격전압', 'Rated voltage'], ['Dielectric', '유전체', 'Dielectric'],
+    ['Tolerance', '허용 오차', 'Tolerance'], ['PrimarySpec', '주요 사양', 'Key specs'],
+    ['DatasheetURL', '데이터시트', 'Datasheet'], ['EnvironmentalURL', '환경 문서', 'Environmental']
+];
+
 function productRowMarkup(row) {
-    return `
-        <tr>
-            <td>${escapeHtml(row.Category)}</td>
-            <td>${escapeHtml(row.SubCategory)}</td>
-            <td><b>${escapeHtml(row.PartNumber)}</b></td>
-            <td>${escapeHtml(row.Series)}</td>
-            <td>${escapeHtml(row.Package)}</td>
-            <td>${escapeHtml(row.PrimarySpec)}</td>
-            <td>${row.DatasheetURL ? `<a class="doc ds" target="_blank" rel="noopener" href="${escapeHtml(row.DatasheetURL)}">View</a>` : '-'}</td>
-            <td>${row.EnvironmentalURL ? `<a class="doc env" target="_blank" rel="noopener" href="${escapeHtml(row.EnvironmentalURL)}">View</a>` : '-'}</td>
-        </tr>
-    `;
+    return `<tr>${RESULT_COLUMNS.map(([key, ko, en]) => {
+        const value = escapeHtml(row[key] || '—');
+        const output = key.endsWith('URL') && row[key]
+            ? `<a class="doc ds" target="_blank" rel="noopener" href="${value}">View</a>`
+            : key === 'PartNumber' ? `<b>${value}</b>` : value;
+        return `<td data-label="${ko}" data-label-en="${en}">${output}</td>`;
+    }).join('')}</tr>`;
+}
+
+function updateAppliedFilters() {
+    $('appliedFilters').replaceChildren(...FILTER_IDS.filter(id => $(id).value).map(id => {
+        const button = document.createElement('button');
+        button.className = 'filter-tag';
+        button.type = 'button';
+        button.textContent = `${$(id).selectedOptions[0].textContent} ×`;
+        button.onclick = () => {
+            $(id).value = '';
+            $(id).dispatchEvent(new Event('change'));
+        };
+        return button;
+    }));
+}
+
+async function refreshSpecFilters() {
+    const version = ++facetVersion;
+    try {
+        await catalogReady;
+        const files = targetFiles();
+        const rows = (await Promise.all(files.map(row => loadProductFile(row.File)))).flat();
+        if (version !== facetVersion) return;
+        for (const [id, field] of Object.entries(EXTRA_FILTERS)) {
+            setSelectOptions($(id), rows.filter(row => VISIBLE_STATUSES.has(row.Status) &&
+                (!$('package').value || row.Package === $('package').value)).map(row => row[field]), $(id).value);
+        }
+        updateAppliedFilters();
+    } catch (error) {
+        if (version === facetVersion) console.error(error);
+    }
 }
 
 function renderResults() {
@@ -255,34 +416,22 @@ function renderResults() {
     const pageRows = currentRows.slice(startIndex, startIndex + PAGE_SIZE);
 
     resultsEl.innerHTML = `
-        <p class="result-summary">
-            ${currentRows.length.toLocaleString()}개 중
-            ${(startIndex + 1).toLocaleString()}-${Math.min(startIndex + PAGE_SIZE, currentRows.length).toLocaleString()} 표시
-        </p>
         <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Category</th>
-                        <th>SubCategory</th>
-                        <th>Part Number</th>
-                        <th>Series</th>
-                        <th>Package</th>
-                        <th>Primary Spec</th>
-                        <th>Datasheet</th>
-                        <th>Environmental</th>
-                    </tr>
-                </thead>
+            <table class="catalog-table">
+                <thead><tr>${RESULT_COLUMNS.map(([,ko,en]) =>
+                    `<th scope="col"><span data-lang="ko">${ko}</span><span data-lang="en">${en}</span></th>`
+                ).join('')}</tr></thead>
                 <tbody>${pageRows.map(productRowMarkup).join('')}</tbody>
             </table>
         </div>
-        <div class="pagination">
+        ${totalPages > 1 ? `<div class="pagination">
             <button class="page-btn" id="prevPage" ${currentPage === 1 ? 'disabled' : ''}>이전</button>
             <strong>${currentPage.toLocaleString()} / ${totalPages.toLocaleString()}</strong>
             <button class="page-btn" id="nextPage" ${currentPage === totalPages ? 'disabled' : ''}>다음</button>
-        </div>
+        </div>` : ''}
     `;
 
+    if (totalPages === 1) return;
     $('prevPage').onclick = () => {
         currentPage -= 1;
         renderResults();
@@ -297,15 +446,13 @@ function renderResults() {
 }
 
 async function searchProducts() {
+    const version = ++searchVersion;
+    const selected = Object.fromEntries(FILTER_IDS.map(id => [id, $(id).value]));
     const normalizedPartNumber = normalizePart($('partNumber').value);
-    const hasFilter =
-        $('category').value ||
-        $('subcategory').value ||
-        $('series').value ||
-        $('package').value ||
-        normalizedPartNumber;
+    const hasFilter = Object.values(selected).some(Boolean) || normalizedPartNumber;
 
     if (!hasFilter) {
+        statusEl.classList.remove('loading');
         statusEl.textContent = '검색 조건을 하나 이상 선택해 주세요.';
         resultsEl.innerHTML = '<p class="notice">Category를 선택하거나 Part Number를 입력해 주세요.</p>';
         return;
@@ -315,33 +462,39 @@ async function searchProducts() {
     statusEl.classList.add('loading');
 
     try {
-        const files = targetFiles();
+        await catalogReady;
+        if (version !== searchVersion) return;
+        const files = targetFiles(selected);
         const chunks = await Promise.all(
             files.map(row => loadProductFile(row.File))
         );
 
+        if (version !== searchVersion) return;
         currentRows = chunks.flat().filter(row =>
             VISIBLE_STATUSES.has(row.Status) &&
-            (!$('category').value || row.Category === $('category').value) &&
-            (!$('subcategory').value || row.SubCategory === $('subcategory').value) &&
-            (!$('series').value || row.Series === $('series').value) &&
-            (!$('package').value || row.Package === $('package').value) &&
+            (!selected.category || row.Category === selected.category) &&
+            (!selected.subcategory || row.SubCategory === selected.subcategory) &&
+            (!selected.series || row.Series === selected.series) &&
+            (!selected.package || row.Package === selected.package) &&
+            Object.entries(EXTRA_FILTERS).every(([id, field]) => !selected[id] || row[field] === selected[id]) &&
             (!normalizedPartNumber || normalizePart(row.PartNumber).includes(normalizedPartNumber))
         );
 
         currentPage = 1;
         renderResults();
-        statusEl.textContent = `검색 완료: ${currentRows.length.toLocaleString()}개 결과, CSV ${files.length}개 로드`;
+        statusEl.textContent = `검색 결과 ${currentRows.length.toLocaleString()}개`;
     } catch (error) {
+        if (version !== searchVersion) return;
         statusEl.textContent = '제품 CSV 파일을 불러오지 못했습니다.';
         resultsEl.innerHTML = '<p class="notice">CSV 파일 경로와 파일명을 확인해 주세요.</p>';
         console.error(error);
     } finally {
-        statusEl.classList.remove('loading');
+        if (version === searchVersion) statusEl.classList.remove('loading');
     }
 }
 
 async function crossSearch() {
+    const version = ++searchVersion;
     const query = normalizePart($('competitorPart').value);
 
     if (!query) {
@@ -352,6 +505,8 @@ async function crossSearch() {
     statusEl.textContent = 'Cross Reference 검색 중...';
 
     try {
+        await catalogReady;
+        if (version !== searchVersion) return;
         const references = crossRows.filter(row =>
             VISIBLE_STATUSES.has(row.Status) &&
             (!$('manufacturer').value || row.CompetitorManufacturer === $('manufacturer').value) &&
@@ -369,8 +524,9 @@ async function crossSearch() {
             manifest.map(row => loadProductFile(row.File))
         );
 
+        if (version !== searchVersion) return;
         const productsByPartNumber = new Map(
-            allChunks.flat().map(row => [row.PartNumber, row])
+            allChunks.flat().filter(row => VISIBLE_STATUSES.has(row.Status)).map(row => [row.PartNumber, row])
         );
 
         currentRows = references
@@ -381,6 +537,7 @@ async function crossSearch() {
         renderResults();
         statusEl.textContent = `Cross Reference 결과: ${currentRows.length.toLocaleString()}개`;
     } catch (error) {
+        if (version !== searchVersion) return;
         statusEl.textContent = 'Cross Reference 검색 중 오류가 발생했습니다.';
         console.error(error);
     }
@@ -393,57 +550,62 @@ async function initializeDatabase() {
             fetchCSV(CROSS_FILE)
         ]);
 
+        const legacyNames = new Map([['products-FM.csv', 'products-fm.csv'], ['products-FV.csv', 'products-fv.csv']]);
+        manifest = manifest.filter(row => row.File !== 'products-csr.csv')
+            .map(row => ({...row, File: legacyNames.get(row.File) || row.File}));
         updateCascadingFilters();
 
-        const totalProducts = manifest.reduce(
-            (total, row) => total + Number(row.Rows || 0),
-            0
-        );
-
-        statusEl.textContent = `CSV 데이터베이스 준비 완료: ${totalProducts.toLocaleString()}개 제품. 검색 시 필요한 시리즈 파일만 불러옵니다.`;
+        if (!$('partNumber').value) statusEl.textContent = '품번을 입력하거나 필터를 선택해 주세요.';
     } catch (error) {
         statusEl.textContent = 'CSV 데이터베이스 목록을 불러오지 못했습니다.';
         console.error(error);
     }
 }
 
-$('category').onchange = () => updateCascadingFilters('category');
-$('subcategory').onchange = () => updateCascadingFilters('subcategory');
-$('series').onchange = () => updateCascadingFilters('series');
-$('package').onchange = () => updateCascadingFilters('package');
-
-$('partNumber').onkeydown = event => {
-    if (event.key === 'Enter') {
-        event.preventDefault();
-        searchProducts();
-    }
-};
-
-$('competitorPart').onkeydown = event => {
-    if (event.key === 'Enter') {
-        event.preventDefault();
-        crossSearch();
-    }
-};
-
-$('specSearch').onclick = event => {
-    event.preventDefault();
+FILTER_IDS.forEach(id => {
+    $(id).onchange = () => {
+        if (!EXTRA_FILTERS[id]) {
+            updateCascadingFilters(id);
+            refreshSpecFilters();
+        }
+        updateAppliedFilters();
+    };
+});
+$('catalogFilters').addEventListener('focusin', refreshSpecFilters, {once: true});
+$('clearFilters').onclick = () => {
+    FILTER_IDS.forEach(id => $(id).value = '');
+    $('partNumber').value = '';
+    updateCascadingFilters();
+    updateAppliedFilters();
+    refreshSpecFilters();
     searchProducts();
 };
+$('filterSearch').onclick = searchProducts;
+$('spec').onsubmit = event => { event.preventDefault(); searchProducts(); };
+$('cross').onsubmit = event => { event.preventDefault(); crossSearch(); };
 
-$('crossSearch').onclick = event => {
-    event.preventDefault();
-    crossSearch();
-};
+const narrowScreen = matchMedia('(max-width:760px)');
+const setFiltersOpen = () => { $('catalogFilters').open = !narrowScreen.matches; };
+narrowScreen.addEventListener('change', setFiltersOpen);
+setFiltersOpen();
 
 document.querySelectorAll('.tab').forEach(button => {
     button.onclick = () => {
-        document.querySelectorAll('.tab, .pane').forEach(element =>
-            element.classList.remove('active')
-        );
-
-        button.classList.add('active');
-        $(button.dataset.pane).classList.add('active');
+        if (button.classList.contains('active')) return;
+        searchVersion += 1;
+        const pane = button.dataset.pane;
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.classList.toggle('active', tab === button);
+            tab.setAttribute('aria-pressed', String(tab === button));
+        });
+        document.querySelectorAll('.pane').forEach(content => content.classList.toggle('active', content.id === pane));
+        $('catalogGrid').classList.toggle('spec-active', pane === 'spec');
+        $('resultTitle').hidden = pane === 'stock';
+        statusEl.hidden = pane === 'stock';
+        resultsEl.hidden = pane === 'stock';
+        statusEl.classList.remove('loading');
+        resultsEl.replaceChildren();
+        statusEl.textContent = pane === 'cross' ? '타사 품번을 입력해 주세요.' : '품번을 입력하거나 필터를 선택해 주세요.';
     };
 });
 
@@ -459,5 +621,5 @@ document.querySelectorAll('[data-set-lang]').forEach(button => {
     };
 });
 
-initializeDatabase();
-</script></body></html>
+catalogReady = initializeDatabase();
+</script><script src="./featured-stock.js" defer></script></body></html>
