@@ -20,7 +20,10 @@ section{padding:78px 0}section.alt{background:var(--light)}h2{color:var(--navy);
 .featured-stock-card{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--light);color:var(--navy);font:inherit;font-weight:800;text-align:left;overflow-wrap:anywhere;cursor:pointer}
 .featured-stock-card:hover,.featured-stock-card:focus-visible,.featured-stock-card[aria-pressed="true"]{border-color:var(--blue);background:#edf7ff}
 .featured-stock-card small{display:block;color:var(--muted);font-size:.875rem;font-weight:600}
-.featured-stock-result:not(:empty){margin-top:12px}
+.stock-search-form{display:flex;align-items:end;gap:12px}
+.stock-search-form .field{flex:1;min-width:0}.stock-search-form .btn{margin:0;border:0;font:inherit;font-weight:800;cursor:pointer}
+.stock-search-status:not(:empty){margin-top:12px}#stockSearchResults table{min-width:0}
+@media(max-width:480px){.stock-search-form{align-items:stretch;flex-direction:column}}
 @media(max-width:640px){.featured-stock-list{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-stock-card{font-size:.875rem}}
 @media(max-width:360px){.featured-stock-list{grid-template-columns:1fr}}
 </style></head><body><header><nav class="container"><a href="index.html" class="brand"><img src="LOGO.png" class="logo" alt="CERANIX"><span class="logo-fallback">CERANIX</span></a><ul class="nav-links"><li><a href="index.html#about"><span data-lang="ko">회사소개</span><span data-lang="en">About</span></a></li><li><a href="index.html#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li><li><a href="index.html#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li><li><a class="active" href="product-search.html"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li><li><a href="index.html#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li></ul><div class="lang-switch"><button class="lang-btn active" data-set-lang="ko">KO</button><button class="lang-btn" data-set-lang="en">EN</button></div></nav></header><main><section class="hero"><div class="container"><span class="eyebrow"><span data-lang="ko">PDC 통합 제품 데이터베이스</span><span data-lang="en">PDC Integrated Product Database</span></span><h1>Product Search</h1><p class="subtitle"><span data-lang="ko">사양 검색과 Cross Reference를 한 곳에서 확인하세요.</span><span data-lang="en">Search specifications and cross references in one place.</span></p></div></section><section class="alt"><div class="container"><div class="search-panel">
@@ -31,9 +34,21 @@ section{padding:78px 0}section.alt{background:var(--light)}h2{color:var(--navy);
         <time id="featuredStockDate"></time>
     </p>
     <div class="featured-stock-list" id="featuredStockList"></div>
-    <p class="featured-stock-result" id="featuredStockResult" role="status"></p>
 </div>
-<div class="tabs"><button class="tab active" data-pane="spec">Specification Search</button><button class="tab" data-pane="cross">Cross Reference Search</button></div><div id="spec" class="pane active"><div class="filters"><div class="field"><label>Category</label><select id="category"></select></div><div class="field"><label>SubCategory</label><select id="subcategory"></select></div><div class="field"><label>Series</label><select id="series"></select></div><div class="field"><label>Package</label><select id="package"></select></div><div class="field part-number-field"><label>Part Number</label><input id="partNumber" type="search" autocomplete="off" placeholder="Enter full or partial part number"></div></div><a class="btn" href="#" id="specSearch">Search</a></div><div id="cross" class="pane"><div class="filters"><div class="field"><label>Manufacturer</label><select id="manufacturer"></select></div><div class="field" style="grid-column:span 3"><label>Competitor Part Number</label><input id="competitorPart"></div></div><a class="btn" href="#" id="crossSearch">Cross Search</a></div><p class="notice" id="status">Loading database...</p><div id="results"></div></div></div></section></main><footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer><script>
+<div class="tabs"><button class="tab active" data-pane="spec">Specification Search</button><button class="tab" data-pane="cross">Cross Reference Search</button>
+<button type="button" class="tab" data-pane="stock"><span data-lang="ko">재고 검색</span><span data-lang="en">Stock Search</span></button></div><div id="spec" class="pane active"><div class="filters"><div class="field"><label>Category</label><select id="category"></select></div><div class="field"><label>SubCategory</label><select id="subcategory"></select></div><div class="field"><label>Series</label><select id="series"></select></div><div class="field"><label>Package</label><select id="package"></select></div><div class="field part-number-field"><label>Part Number</label><input id="partNumber" type="search" autocomplete="off" placeholder="Enter full or partial part number"></div></div><a class="btn" href="#" id="specSearch">Search</a></div><div id="cross" class="pane"><div class="filters"><div class="field"><label>Manufacturer</label><select id="manufacturer"></select></div><div class="field" style="grid-column:span 3"><label>Competitor Part Number</label><input id="competitorPart"></div></div><a class="btn" href="#" id="crossSearch">Cross Search</a></div>
+<div id="stock" class="pane">
+    <form id="stockSearchForm" class="stock-search-form">
+        <div class="field">
+            <label for="stockPartNumber"><span data-lang="ko">품번</span><span data-lang="en">Part number</span></label>
+            <input id="stockPartNumber" type="search" maxlength="100" required autocomplete="off">
+        </div>
+        <button class="btn" type="submit"><span data-lang="ko">재고 검색</span><span data-lang="en">Search stock</span></button>
+    </form>
+    <p class="stock-search-status" id="stockSearchStatus" role="status"></p>
+    <div id="stockSearchResults"></div>
+</div>
+<p class="notice" id="status">Loading database...</p><div id="results"></div></div></div></section></main><footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer><script>
 const MANIFEST_FILE = './data/product-manifest.csv';
 const CROSS_FILE = './data/cross-reference.csv';
 const PAGE_SIZE = 50;
@@ -464,6 +479,8 @@ document.querySelectorAll('.tab').forEach(button => {
 
         button.classList.add('active');
         $(button.dataset.pane).classList.add('active');
+        statusEl.hidden = button.dataset.pane === 'stock';
+        resultsEl.hidden = statusEl.hidden;
     };
 });
 
