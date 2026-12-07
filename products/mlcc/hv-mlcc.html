@@ -584,19 +584,17 @@
     </section>
   </main>
   <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>
-    const DATA_FILE = './hv-mlcc-data.xlsx';
+    const DATA_FILE = './hv-mlcc-data.json';
     const FILTER_MAP = { Series: 'seriesFilter', Package: 'packageFilter', Voltage: 'voltageFilter', Dielectric: 'dielectricFilter', Capacitance: 'capacitanceFilter' };
     let products = [], crossRows = [], lastResultMode = 'empty', lastRows = [];
     const root = document.documentElement;
     const langButtons = document.querySelectorAll('[data-set-lang]');
     function tr(ko, en) { return root.lang === 'en' ? en : ko }
     function norm(v) { return String(v || '').toUpperCase().replace(/[\s\-_.]/g, '') }
-    function published(r) { return String(r.Status || '').trim().toLowerCase() === 'published' }
     function unique(rows, key) { return [...new Set(rows.map(r => String(r[key] || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })) }
     function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
-    function safeUrl(v) { try { const url = new URL(String(v || ''), location.href); return ['http:', 'https:'].includes(url.protocol) ? url.href : '' } catch { return '' } }
+    function safeUrl(v) { if (!v) return ''; try { const url = new URL(String(v || ''), location.href); return ['http:', 'https:'].includes(url.protocol) ? url.href : '' } catch { return '' } }
     function optionHTML(values) { return `<option value="">${tr('전체', 'All')}</option>` + values.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('') }
     function currentFilters(except = '') { return Object.entries(FILTER_MAP).filter(([key]) => key !== except).reduce((out, [key, id]) => { out[key] = document.getElementById(id).value; return out }, {}) }
     function applyFilters(rows, filters) { return rows.filter(row => Object.entries(filters).every(([key, value]) => !value || String(row[key] || '') === value)) }
@@ -605,7 +603,27 @@
     function productTable(rows) { if (!rows.length) return `<div class="empty">${tr('일치하는 제품이 없습니다.', 'No matching products found.')}</div>`; const body = rows.map(r => { const datasheetUrl = safeUrl(r.DatasheetURL); const environmentalUrl = safeUrl(r.EnvironmentalURL); return `<tr><td class="part">${escapeHtml(r.PartNumber)}</td><td>${escapeHtml(r.Series)}</td><td>${escapeHtml(r.Package)}</td><td>${escapeHtml(r.Voltage)}</td><td>${escapeHtml(r.Capacitance)}</td><td>${escapeHtml(r.Dielectric)}</td><td>${escapeHtml(r.Tolerance)}</td><td>${datasheetUrl ? `<a class="document-link datasheet-link" href="${escapeHtml(datasheetUrl)}" target="_blank" rel="noopener noreferrer">${tr('보기', 'View')}</a>` : '-'}</td><td>${environmentalUrl ? `<a class="document-link environment-link" href="${escapeHtml(environmentalUrl)}" target="_blank" rel="noopener noreferrer">${tr('보기', 'View')}</a>` : '-'}</td></tr>` }).join(''); return `<p class="status">${tr('검색 결과', 'Results')}: ${rows.length}</p><div class="table-wrap"><table><thead><tr><th>Part Number</th><th>Series</th><th>Package</th><th>Voltage</th><th>Capacitance</th><th>Dielectric</th><th>Tolerance</th><th>Datasheet</th><th>${tr('환경자료', 'Environmental')}</th></tr></thead><tbody>${body}</tbody></table></div>` }
     function crossTable(rows) { if (!rows.length) return `<div class="empty">${tr('검증된 Cross Reference 결과가 없습니다. 요구사양과 기존 품번을 문의해 주세요.', 'No verified cross-reference match was found. Please send the existing part number and requirements for review.')}</div>`; const body = rows.map(r => { const p = products.find(x => norm(x.PartNumber) === norm(r.PDCCandidate)) || {}; const datasheetUrl = safeUrl(p.DatasheetURL); const environmentalUrl = safeUrl(p.EnvironmentalURL); return `<tr><td>${escapeHtml(r.CompetitorManufacturer)}</td><td class="part">${escapeHtml(r.CompetitorPartNumber)}</td><td class="part">${escapeHtml(r.PDCCandidate)}</td><td>${escapeHtml(r.MatchType)}</td><td>${escapeHtml(r.Confidence)}</td><td>${escapeHtml(r.ReviewStatus)}</td><td>${escapeHtml(p.Package)}</td><td>${escapeHtml(p.Voltage)}</td><td>${escapeHtml(p.Capacitance)}</td><td>${escapeHtml(p.Dielectric)}</td><td>${escapeHtml(r.Notes)}</td><td>${datasheetUrl ? `<a class="document-link datasheet-link" href="${escapeHtml(datasheetUrl)}" target="_blank" rel="noopener noreferrer">${tr('보기', 'View')}</a>` : '-'}</td><td>${environmentalUrl ? `<a class="document-link environment-link" href="${escapeHtml(environmentalUrl)}" target="_blank" rel="noopener noreferrer">${tr('보기', 'View')}</a>` : '-'}</td></tr>` }).join(''); return `<p class="status">${tr('Cross 검색 결과', 'Cross-reference results')}: ${rows.length}</p><div class="table-wrap"><table><thead><tr><th>Manufacturer</th><th>Competitor Part</th><th>PDC Candidate</th><th>Match</th><th>Confidence</th><th>Review Status</th><th>Package</th><th>Voltage</th><th>Capacitance</th><th>Dielectric</th><th>Notes</th><th>Datasheet</th><th>${tr('환경자료', 'Environmental')}</th></tr></thead><tbody>${body}</tbody></table></div>` }
     function renderLastResult() { const target = document.getElementById('results'); if (lastResultMode === 'products') target.innerHTML = productTable(lastRows); else if (lastResultMode === 'cross') target.innerHTML = crossTable(lastRows); else target.innerHTML = initialMessage() }
-    async function loadWorkbook() { const status = document.getElementById('loadStatus'); try { status.textContent = tr('제품 데이터를 불러오는 중입니다.', 'Loading product data.'); const res = await fetch(DATA_FILE, { cache: 'no-store' }); if (!res.ok) throw new Error(`HTTP ${res.status}`); const wb = XLSX.read(await res.arrayBuffer(), { type: 'array' }); if (!wb.Sheets.Products) throw new Error('Products sheet not found'); if (!wb.Sheets.CrossReference) throw new Error('CrossReference sheet not found'); products = XLSX.utils.sheet_to_json(wb.Sheets.Products, { defval: '' }).filter(published); crossRows = XLSX.utils.sheet_to_json(wb.Sheets.CrossReference, { defval: '' }).filter(published); refreshFilters(); document.getElementById('manufacturerFilter').innerHTML = optionHTML(unique(crossRows, 'CompetitorManufacturer')); status.textContent = tr(`제품 ${products.length}개를 불러왔습니다.`, `Loaded ${products.length} products.`); lastResultMode = 'empty'; lastRows = []; renderLastResult() } catch (error) { status.innerHTML = `<span class="error">${tr('데이터 파일을 불러오지 못했습니다. hv-mlcc-data.xlsx가 HTML과 같은 폴더에 있고 Products 및 CrossReference 시트가 존재하는지 확인하세요.', 'Could not load the data file. Confirm that hv-mlcc-data.xlsx is in the same folder and contains Products and CrossReference sheets.')}</span>`; document.getElementById('results').innerHTML = ''; console.error(error) } }
+    async function loadCatalog() {
+      const status = document.getElementById('loadStatus');
+      status.textContent = tr('제품 데이터를 불러오는 중입니다.', 'Loading product data.');
+      try {
+        const response = await fetch(DATA_FILE, { cache: 'no-cache' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const catalog = await response.json();
+        if (!Array.isArray(catalog.products) || !catalog.products.length || !Array.isArray(catalog.crossReferences)) {
+          throw new Error('Invalid high-voltage MLCC catalog');
+        }
+        products = catalog.products;
+        crossRows = catalog.crossReferences;
+        refreshFilters();
+        document.getElementById('manufacturerFilter').innerHTML = optionHTML(unique(crossRows, 'CompetitorManufacturer'));
+        status.textContent = tr(`제품 ${products.length}개를 불러왔습니다.`, `Loaded ${products.length} products.`);
+        renderLastResult();
+      } catch (error) {
+        status.textContent = tr('제품 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not load product data. Please try again later.');
+        console.error(error);
+      }
+    }
     Object.values(FILTER_MAP).forEach(id => document.getElementById(id).addEventListener('change', refreshFilters));
     document.getElementById('specSearch').addEventListener('click', () => { lastRows = applyFilters(products, currentFilters()); lastResultMode = 'products'; renderLastResult() });
     document.getElementById('specReset').addEventListener('click', () => { Object.values(FILTER_MAP).forEach(id => document.getElementById(id).value = ''); refreshFilters(); lastRows = []; lastResultMode = 'empty'; renderLastResult() });
@@ -615,7 +633,7 @@
     function setLanguage(lang) { root.lang = lang === 'en' ? 'en' : 'ko'; langButtons.forEach(button => button.classList.toggle('active', button.dataset.setLang === root.lang)); localStorage.setItem('ceranix-language', root.lang); if (products.length) { refreshFilters(); document.getElementById('manufacturerFilter').innerHTML = optionHTML(unique(crossRows, 'CompetitorManufacturer')) } renderLastResult() }
     langButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.setLang)));
     setLanguage(localStorage.getItem('ceranix-language') || 'ko');
-    loadWorkbook();
+    loadCatalog();
   </script>
 </body>
 
