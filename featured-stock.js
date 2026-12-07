@@ -7,12 +7,14 @@
     const input = document.getElementById('stockPartNumber');
     const status = document.getElementById('stockSearchStatus');
     const results = document.getElementById('stockSearchResults');
-    const stockLevels = new Set(['소량', '100+', '500+', '1,000+']);
+    const stockLevels = new Set(['A', '소량', '100+', '500+', '1,000+']);
     let request = 0;
 
     function stockLevelLabel(level) {
         const label = document.createElement('small');
-        if (level === '소량') {
+        if (level === 'A') {
+            label.append(...translated('A등급', 'Grade A'));
+        } else if (level === '소량') {
             for (const [language, text] of [['ko', '소량'], ['en', 'Limited']]) {
                 const span = document.createElement('span');
                 span.dataset.lang = language;
@@ -54,7 +56,8 @@
             .map(([part, value]) => [part, typeof value === 'string' ? value :
                 snapshot.source === 'ECOUNT' && value?.status === 'in-stock' ? value.stockLevel : null])
             .filter(([part, level]) => /^[A-Z0-9][A-Z0-9._/+\-]*$/i.test(part) && stockLevels.has(level))
-            .sort(([left], [right]) => left.localeCompare(right));
+            .sort(([left, leftLevel], [right, rightLevel]) =>
+                Number(rightLevel === 'A') - Number(leftLevel === 'A') || left.localeCompare(right));
         return { baseDate, items };
     }
 

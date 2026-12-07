@@ -47,7 +47,18 @@ section{padding:78px 0}section.alt{background:var(--light)}h2{color:var(--navy);
 .filter-tag{border:1px solid #c5dfef;border-radius:20px;background:#eaf6fc;color:var(--navy);padding:4px 10px;font:inherit;font-size:.875rem;cursor:pointer}
 .catalog-main h2{font-size:1.25rem;margin:20px 0 0}.catalog-main .notice{margin-top:12px}
 .featured-stock{margin:16px 0 0}.featured-stock-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
-.table-wrap{margin-top:10px}.catalog-table{min-width:760px}.catalog-table td{overflow-wrap:anywhere}.matched-part{display:block;min-width:8ch}.cross-help{margin:8px 0;color:var(--muted);font-size:.875rem}.matched-part-more summary{cursor:pointer;color:var(--navy);font-weight:700}
+.table-wrap{margin-top:10px}.catalog-table{min-width:760px}.catalog-table td{overflow-wrap:anywhere}.cross-help{margin:8px 0;color:var(--muted);font-size:.875rem}
+.cross-groups{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cross-group{padding:12px 16px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.cross-group:last-child{border-bottom:0}
+.cross-group h3{margin:0 0 6px;color:var(--navy);font-size:1rem}
+.cross-group h3 span{font-weight:600;color:var(--muted)}
+.cross-group ul{list-style:none;padding:0;margin:0}
+.cross-group li{display:flex;flex-wrap:wrap;gap:2px 12px;padding:3px 0;font-size:.875rem}
+.cross-group li a{color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cross-group li span{color:var(--muted)}
+.cross-group summary{width:fit-content;cursor:pointer;color:var(--navy);font-size:.875rem;font-weight:700}
+
 @media(max-width:760px){
 .container{width:calc(100% - 28px)}.hero .container{display:block}.hero .subtitle{border:0;padding:0;margin-top:5px}
 .catalog-grid{grid-template-columns:minmax(0,1fr)}.catalog-filters summary{display:list-item;cursor:pointer;color:var(--navy);font-weight:800}
@@ -364,19 +375,26 @@ const RESULT_COLUMNS = [
     ['DatasheetURL', '데이터시트', 'Datasheet'], ['EnvironmentalURL', '환경 문서', 'Environmental']
 ];
 
-function matchedPartMarkup(parts) {
-    const rows = values => values.map(part => `<span class="matched-part">${escapeHtml(part)}</span>`).join('');
-    const more = parts.slice(3);
-    return rows(parts.slice(0, 3)) + (more.length ? `<details class="matched-part-more">
-        <summary><span data-lang="ko">${more.length}개 더 보기</span><span data-lang="en">${more.length} more</span></summary>
-        ${rows(more)}
-    </details>` : '');
+function crossGroupMarkup({ manufacturer, part, candidates }) {
+    const renderCandidate = candidate => {
+        const specification = [candidate.Package, candidate.Capacitance, candidate.Voltage,
+            candidate.Dielectric, candidate.Tolerance].filter(Boolean).map(escapeHtml).join(' · ');
+        return `<li><a href="?part=${encodeURIComponent(candidate.PartNumber)}">${escapeHtml(candidate.PartNumber)}</a>
+            <span>${specification || '—'}</span></li>`;
+    };
+    const remaining = candidates.length - 3;
+    return `<article class="cross-group">
+        <h3><span>${escapeHtml(manufacturer)}</span> ${escapeHtml(part)}</h3>
+        <ul>${candidates.slice(0, 3).map(renderCandidate).join('')}</ul>
+        ${remaining > 0 ? `<details><summary><span data-lang="ko">후보 ${remaining}개 더 보기</span><span data-lang="en">Show ${remaining} more candidates</span></summary>
+            <ul>${candidates.slice(3).map(renderCandidate).join('')}</ul></details>` : ''}
+    </article>`;
 }
 
-function productRowMarkup(row, columns) {
-    return `<tr>${columns.map(([key, ko, en]) => {
+function productRowMarkup(row) {
+    return `<tr>${RESULT_COLUMNS.map(([key, ko, en]) => {
         const value = escapeHtml(row[key] || '—');
-        const output = key === 'MatchedParts' ? matchedPartMarkup(row.MatchedParts) : key.endsWith('URL') && row[key]
+        const output = key.endsWith('URL') && row[key]
             ? `<a class="doc ds" target="_blank" rel="noopener" href="${value}">View</a>`
             : key === 'PartNumber' ? `<b>${value}</b>` : value;
         return `<td data-label="${ko}" data-label-en="${en}">${output}</td>`;
@@ -425,19 +443,19 @@ function renderResults() {
 
     const startIndex = (currentPage - 1) * PAGE_SIZE;
     const pageRows = currentRows.slice(startIndex, startIndex + PAGE_SIZE);
-    const columns = pageRows[0].MatchedParts
-        ? [['MatchedParts', '일치한 타사 품번', 'Matched competitor parts'], ...RESULT_COLUMNS]
-        : RESULT_COLUMNS;
-
-    resultsEl.innerHTML = `
-        <div class="table-wrap">
+    const markup = pageRows[0].candidates
+        ? `<div class="cross-groups">${pageRows.map(crossGroupMarkup).join('')}</div>`
+        : `<div class="table-wrap">
             <table class="catalog-table">
-                <thead><tr>${columns.map(([,ko,en]) =>
+                <thead><tr>${RESULT_COLUMNS.map(([,ko,en]) =>
                     `<th scope="col"><span data-lang="ko">${ko}</span><span data-lang="en">${en}</span></th>`
                 ).join('')}</tr></thead>
-                <tbody>${pageRows.map(row => productRowMarkup(row, columns)).join('')}</tbody>
+                <tbody>${pageRows.map(productRowMarkup).join('')}</tbody>
             </table>
-        </div>
+        </div>`;
+
+    resultsEl.innerHTML = `
+        ${markup}
         ${totalPages > 1 ? `<div class="pagination">
             <button class="page-btn" id="prevPage" ${currentPage === 1 ? 'disabled' : ''}>이전</button>
             <strong>${currentPage.toLocaleString()} / ${totalPages.toLocaleString()}</strong>
@@ -551,20 +569,25 @@ async function crossSearch() {
             allChunks.flat().filter(row => VISIBLE_STATUSES.has(row.Status)).map(row => [row.PartNumber, row])
         );
 
-        const matchesByCandidate = new Map();
+        const groups = new Map();
         for (const row of references) {
-            if (!matchesByCandidate.has(row.PDCCandidate)) matchesByCandidate.set(row.PDCCandidate, new Set());
-            matchesByCandidate.get(row.PDCCandidate).add(`${row.CompetitorManufacturer} ${row.CompetitorPartNumber}`);
+            const product = productsByPartNumber.get(row.PDCCandidate);
+            if (!product) continue;
+            const key = `${row.CompetitorManufacturer}:${referenceKey(row)}`;
+            if (!groups.has(key)) {
+                groups.set(key, { manufacturer: row.CompetitorManufacturer,
+                    part: row.CompetitorPartNumber, candidates: new Map() });
+            }
+            groups.get(key).candidates.set(row.PDCCandidate, product);
         }
-        currentRows = [...matchesByCandidate].flatMap(([part, matchedParts]) => {
-            const product = productsByPartNumber.get(part);
-            return product ? [{...product, MatchedParts: [...matchedParts]}] : [];
-        });
+        currentRows = [...groups.values()].map(group => ({
+            ...group, candidates: [...group.candidates.values()]
+        }));
 
         currentPage = 1;
         renderResults();
-        const candidates = currentRows.length.toLocaleString();
-        const sourceCount = new Set(references.map(row => `${row.CompetitorManufacturer}:${referenceKey(row)}`)).size;
+        const candidates = currentRows.reduce((total, row) => total + row.candidates.length, 0).toLocaleString();
+        const sourceCount = currentRows.length.toLocaleString();
         statusEl.textContent = document.documentElement.lang === 'ko'
             ? `타사 품번 ${sourceCount}개에서 규격이 일치하는 PDC 후보 ${candidates}개를 찾았습니다. 실제 적용 전에는 상세 사양을 확인하세요.`
             : `${sourceCount} competitor parts · ${candidates} specification-match candidates. Check the full specifications before substitution.`;
