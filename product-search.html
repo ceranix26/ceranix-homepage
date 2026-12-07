@@ -22,7 +22,7 @@ section{padding:78px 0}section.alt{background:var(--light)}h2{color:var(--navy);
 .featured-stock-card small{display:block;color:var(--muted);font-size:.875rem;font-weight:600}
 .stock-search-form{display:flex;align-items:end;gap:12px}
 .stock-search-form .field{flex:1;min-width:0}.stock-search-form .btn{margin:0;border:0;font:inherit;font-weight:800;cursor:pointer}
-.stock-search-status:not(:empty){margin-top:12px}#stockSearchResults table{min-width:0}
+.stock-search-status:not(:empty){margin-top:12px}#stockSearchResults table{min-width:0}.stock-grade-cell{white-space:nowrap}.stock-part-cell{overflow-wrap:anywhere}.stock-spec-cell{color:var(--navy)}
 @media(max-width:480px){.stock-search-form{align-items:stretch;flex-direction:column}}
 @media(max-width:640px){.featured-stock-list{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-stock-card{font-size:.875rem}}
 @media(max-width:360px){.featured-stock-list{grid-template-columns:1fr}}
@@ -529,13 +529,16 @@ async function crossSearch() {
             allChunks.flat().filter(row => VISIBLE_STATUSES.has(row.Status)).map(row => [row.PartNumber, row])
         );
 
-        currentRows = references
-            .map(row => productsByPartNumber.get(row.PDCCandidate))
+        currentRows = [...new Set(references.map(row => row.PDCCandidate))]
+            .map(part => productsByPartNumber.get(part))
             .filter(Boolean);
 
         currentPage = 1;
         renderResults();
-        statusEl.textContent = `Cross Reference 결과: ${currentRows.length.toLocaleString()}개`;
+        const candidates = currentRows.length.toLocaleString();
+        statusEl.textContent = document.documentElement.lang === 'ko'
+            ? `규격 일치 후보 ${candidates}개. 대체 적용 전 상세 사양을 확인하세요.`
+            : `${candidates} specification-match candidates. Check the full specifications before substitution.`;
     } catch (error) {
         if (version !== searchVersion) return;
         statusEl.textContent = 'Cross Reference 검색 중 오류가 발생했습니다.';

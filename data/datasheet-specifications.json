@@ -1,0 +1,9 @@
+{
+  "datasheet": "docu/datasheet/MLCC/FV_Series.pdf",
+  "items": {
+    "FV31X102K102PXG": {"Package":"1206","Capacitance":"1 nF","Voltage":"1000 VDC","Dielectric":"X7R","Tolerance":"±10%"},
+    "FV31X221K102PXG": {"Package":"1206","Capacitance":"220 pF","Voltage":"1000 VDC","Dielectric":"X7R","Tolerance":"±10%"},
+    "FV31X222K102ECG": {"Package":"1206","Capacitance":"2.2 nF","Voltage":"1000 VDC","Dielectric":"X7R","Tolerance":"±10%"},
+    "FV31X682K102ECG": {"Package":"1206","Capacitance":"6.8 nF","Voltage":"1000 VDC","Dielectric":"X7R","Tolerance":"±10%"}
+  }
+}

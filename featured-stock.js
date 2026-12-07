@@ -76,25 +76,73 @@
         });
     }
 
+    const summaryFields = ['Package', 'Capacitance', 'Voltage', 'Dielectric', 'Tolerance'];
+    let supplementarySpecs;
+
+    async function findSpecifications(parts) {
+        await catalogReady;
+        const keys = new Set(parts.map(normalizePart));
+        const series = [...new Set(manifest.map(file => file.Series))]
+            .sort((left, right) => right.length - left.length);
+        const seriesForPart = parts.map(part =>
+            series.find(name => normalizePart(part).startsWith(normalizePart(name))));
+        const files = manifest.filter(file =>
+            seriesForPart.includes(undefined) || seriesForPart.includes(file.Series));
+        const specifications = new Map();
+        const loaded = await Promise.allSettled(files.map(file => loadProductFile(file.File)));
+        for (const file of loaded) {
+            if (file.status !== 'fulfilled') continue;
+            for (const row of file.value) {
+                const key = normalizePart(row.PartNumber);
+                if (keys.has(key) && VISIBLE_STATUSES.has(row.Status) && !specifications.has(key)) {
+                    specifications.set(key, row);
+                }
+            }
+        }
+        if (parts.some(part => !specifications.has(normalizePart(part)))) {
+            supplementarySpecs ??= fetch('./data/datasheet-specifications.json')
+                .then(response => response.ok ? response.json() : null)
+                .catch(() => null);
+            const supplement = await supplementarySpecs;
+            for (const part of parts) {
+                const key = normalizePart(part);
+                if (!specifications.has(key) && supplement?.items?.[part]) {
+                    specifications.set(key, supplement.items[part]);
+                }
+            }
+        }
+        return specifications;
+    }
+
     function renderMatches(matches) {
         const wrapper = document.createElement('div');
         wrapper.className = 'table-wrap';
         const table = document.createElement('table');
         const header = table.createTHead().insertRow();
-        for (const [ko, en] of [['품번', 'Part number'], ['재고 등급', 'Stock level']]) {
+        for (const [ko, en] of [['품번', 'Part number'], ['주요 사양', 'Key specs'], ['재고 등급', 'Stock level']]) {
             const cell = document.createElement('th');
             cell.scope = 'col';
             cell.append(...translated(ko, en));
             header.append(cell);
         }
         const body = table.createTBody();
+        const specCells = [];
         for (const [part, level] of matches) {
             const row = body.insertRow();
-            row.insertCell().textContent = part;
-            row.insertCell().append(...stockLevelLabel(level).childNodes);
+            const partCell = row.insertCell();
+            partCell.textContent = part;
+            partCell.className = 'stock-part-cell';
+            const specCell = row.insertCell();
+            specCell.className = 'stock-spec-cell';
+            specCell.textContent = '—';
+            specCells.push([part, specCell]);
+            const grade = row.insertCell();
+            grade.className = 'stock-grade-cell';
+            grade.append(...stockLevelLabel(level).childNodes);
         }
         wrapper.append(table);
         results.replaceChildren(wrapper);
+        return specCells;
     }
 
     async function search(part, exact = false) {
@@ -130,7 +178,14 @@
             `재고 ${matches.length}건 중 ${visible.length}건 표시 (기준일 ${baseDate})`,
             `Showing ${visible.length} of ${matches.length} in-stock matches (As of ${baseDate})`
         ));
-        renderMatches(visible);
+        const specCells = renderMatches(visible);
+        const specs = await findSpecifications(visible.map(([number]) => number)).catch(() => new Map());
+        if (searchId !== request) return;
+        for (const [number, cell] of specCells) {
+            const spec = specs.get(normalizePart(number));
+            const values = summaryFields.map(field => spec?.[field]).filter(Boolean);
+            if (values.length) cell.textContent = values.join(' · ');
+        }
     }
 
     form.addEventListener('submit', event => {
