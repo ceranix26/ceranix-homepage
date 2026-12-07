@@ -47,7 +47,7 @@ section{padding:78px 0}section.alt{background:var(--light)}h2{color:var(--navy);
 .filter-tag{border:1px solid #c5dfef;border-radius:20px;background:#eaf6fc;color:var(--navy);padding:4px 10px;font:inherit;font-size:.875rem;cursor:pointer}
 .catalog-main h2{font-size:1.25rem;margin:20px 0 0}.catalog-main .notice{margin-top:12px}
 .featured-stock{margin:16px 0 0}.featured-stock-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
-.table-wrap{margin-top:10px}.catalog-table{min-width:760px}.catalog-table td{overflow-wrap:anywhere}
+.table-wrap{margin-top:10px}.catalog-table{min-width:760px}.catalog-table td{overflow-wrap:anywhere}.matched-part{display:block;min-width:8ch}
 @media(max-width:760px){
 .container{width:calc(100% - 28px)}.hero .container{display:block}.hero .subtitle{border:0;padding:0;margin-top:5px}
 .catalog-grid{grid-template-columns:minmax(0,1fr)}.catalog-filters summary{display:list-item;cursor:pointer;color:var(--navy);font-weight:800}
@@ -362,10 +362,10 @@ const RESULT_COLUMNS = [
     ['DatasheetURL', '데이터시트', 'Datasheet'], ['EnvironmentalURL', '환경 문서', 'Environmental']
 ];
 
-function productRowMarkup(row) {
-    return `<tr>${RESULT_COLUMNS.map(([key, ko, en]) => {
+function productRowMarkup(row, columns) {
+    return `<tr>${columns.map(([key, ko, en]) => {
         const value = escapeHtml(row[key] || '—');
-        const output = key.endsWith('URL') && row[key]
+        const output = key === 'MatchedParts' ? row.MatchedParts.map(part => `<span class="matched-part">${escapeHtml(part)}</span>`).join('') : key.endsWith('URL') && row[key]
             ? `<a class="doc ds" target="_blank" rel="noopener" href="${value}">View</a>`
             : key === 'PartNumber' ? `<b>${value}</b>` : value;
         return `<td data-label="${ko}" data-label-en="${en}">${output}</td>`;
@@ -414,14 +414,17 @@ function renderResults() {
 
     const startIndex = (currentPage - 1) * PAGE_SIZE;
     const pageRows = currentRows.slice(startIndex, startIndex + PAGE_SIZE);
+    const columns = pageRows[0].MatchedParts
+        ? [['MatchedParts', '일치한 타사 품번', 'Matched competitor parts'], ...RESULT_COLUMNS]
+        : RESULT_COLUMNS;
 
     resultsEl.innerHTML = `
         <div class="table-wrap">
             <table class="catalog-table">
-                <thead><tr>${RESULT_COLUMNS.map(([,ko,en]) =>
+                <thead><tr>${columns.map(([,ko,en]) =>
                     `<th scope="col"><span data-lang="ko">${ko}</span><span data-lang="en">${en}</span></th>`
                 ).join('')}</tr></thead>
-                <tbody>${pageRows.map(productRowMarkup).join('')}</tbody>
+                <tbody>${pageRows.map(row => productRowMarkup(row, columns)).join('')}</tbody>
             </table>
         </div>
         ${totalPages > 1 ? `<div class="pagination">
@@ -502,17 +505,22 @@ async function crossSearch() {
         return;
     }
 
+    const manufacturer = $('manufacturer').value;
+    resultsEl.replaceChildren();
     statusEl.textContent = 'Cross Reference 검색 중...';
 
     try {
         await catalogReady;
         if (version !== searchVersion) return;
-        const references = crossRows.filter(row =>
+        const referenceKey = row => normalizePart(row.NormalizedCompetitorPart || row.CompetitorPartNumber);
+        const matching = crossRows.filter(row =>
             VISIBLE_STATUSES.has(row.Status) &&
-            (!$('manufacturer').value || row.CompetitorManufacturer === $('manufacturer').value) &&
-            normalizePart(row.NormalizedCompetitorPart || row.CompetitorPartNumber).includes(query)
+            (!manufacturer || row.CompetitorManufacturer === manufacturer) &&
+            referenceKey(row).includes(query)
         );
 
+        const exact = matching.filter(row => referenceKey(row) === query);
+        const references = exact.length ? exact : matching;
         if (!references.length) {
             currentRows = [];
             renderResults();
@@ -529,16 +537,23 @@ async function crossSearch() {
             allChunks.flat().filter(row => VISIBLE_STATUSES.has(row.Status)).map(row => [row.PartNumber, row])
         );
 
-        currentRows = [...new Set(references.map(row => row.PDCCandidate))]
-            .map(part => productsByPartNumber.get(part))
-            .filter(Boolean);
+        const matchesByCandidate = new Map();
+        for (const row of references) {
+            if (!matchesByCandidate.has(row.PDCCandidate)) matchesByCandidate.set(row.PDCCandidate, new Set());
+            matchesByCandidate.get(row.PDCCandidate).add(`${row.CompetitorManufacturer} ${row.CompetitorPartNumber}`);
+        }
+        currentRows = [...matchesByCandidate].flatMap(([part, matchedParts]) => {
+            const product = productsByPartNumber.get(part);
+            return product ? [{...product, MatchedParts: [...matchedParts]}] : [];
+        });
 
         currentPage = 1;
         renderResults();
         const candidates = currentRows.length.toLocaleString();
+        const sourceCount = new Set(references.map(row => `${row.CompetitorManufacturer}:${referenceKey(row)}`)).size;
         statusEl.textContent = document.documentElement.lang === 'ko'
-            ? `규격 일치 후보 ${candidates}개. 대체 적용 전 상세 사양을 확인하세요.`
-            : `${candidates} specification-match candidates. Check the full specifications before substitution.`;
+            ? `타사 품번 ${sourceCount}개 · 규격 일치 후보 ${candidates}개. 대체 적용 전 상세 사양을 확인하세요.`
+            : `${sourceCount} competitor parts · ${candidates} specification-match candidates. Check the full specifications before substitution.`;
     } catch (error) {
         if (version !== searchVersion) return;
         statusEl.textContent = 'Cross Reference 검색 중 오류가 발생했습니다.';
@@ -625,4 +640,9 @@ document.querySelectorAll('[data-set-lang]').forEach(button => {
 });
 
 catalogReady = initializeDatabase();
+const requestedPart = new URLSearchParams(location.search).get('part');
+if (requestedPart && requestedPart.length <= 100 && normalizePart(requestedPart)) {
+    $('partNumber').value = requestedPart;
+    searchProducts();
+}
 </script><script src="./featured-stock.js" defer></script></body></html>
