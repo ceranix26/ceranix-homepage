@@ -61,12 +61,12 @@ html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
 @media(max-width:540px){.cross-fields{grid-template-columns:1fr}.search-row .btn{padding-inline:12px}}
 </style></head><body><header><nav class="container"><a href="index.html" class="brand"><img src="LOGO.png" class="logo" alt="CERANIX"><span class="logo-fallback">CERANIX</span></a><ul class="nav-links"><li><a href="index.html#about"><span data-lang="ko">회사소개</span><span data-lang="en">About</span></a></li><li><a href="index.html#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li><li><a href="index.html#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li><li><a class="active" href="product-search.html"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li><li><a href="index.html#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li></ul><div class="lang-switch"><button class="lang-btn active" data-set-lang="ko">KO</button><button class="lang-btn" data-set-lang="en">EN</button></div></nav></header><main>
 <section class="hero"><div class="container"><h1><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></h1>
-<p class="subtitle"><span data-lang="ko">품번, 사양, 재고를 확인하세요.</span><span data-lang="en">Search by part number, specifications or stock.</span></p></div></section>
+<p class="subtitle"><span data-lang="ko">품번이나 사양으로 제품을 찾고, 공개 재고를 확인하세요.</span><span data-lang="en">Search by part number, specifications or stock.</span></p></div></section>
 <section class="catalog alt"><div class="container">
 <div class="tabs" aria-label="Search mode">
 <button type="button" class="tab active" data-pane="spec" aria-pressed="true"><span data-lang="ko">사양 검색</span><span data-lang="en">Specification Search</span></button>
 <button type="button" class="tab" data-pane="stock" aria-pressed="false"><span data-lang="ko">재고 검색</span><span data-lang="en">Stock Search</span></button>
-<button type="button" class="tab" data-pane="cross" aria-pressed="false">Cross Reference</button>
+<button type="button" class="tab" data-pane="cross" aria-pressed="false"><span data-lang="ko">타사 품번으로 찾기</span><span data-lang="en">Cross Reference</span></button>
 </div>
 <div class="catalog-grid spec-active" id="catalogGrid">
 <details class="catalog-filters" id="catalogFilters" open>
@@ -108,10 +108,10 @@ html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
 <div class="filters cross-fields">
 <div class="field"><label for="manufacturer"><span data-lang="ko">제조사</span><span data-lang="en">Manufacturer</span></label><select id="manufacturer"></select></div>
 <div class="field"><label for="competitorPart"><span data-lang="ko">타사 품번</span><span data-lang="en">Competitor part number</span></label><input id="competitorPart" type="search" required></div>
-</div><button class="btn" id="crossSearch" type="submit"><span data-lang="ko">대체품 검색</span><span data-lang="en">Search cross references</span></button>
+</div><button class="btn" id="crossSearch" type="submit"><span data-lang="ko">후보 검색</span><span data-lang="en">Search cross references</span></button>
 </form>
 <h2 id="resultTitle"><span data-lang="ko">검색 결과</span><span data-lang="en">Search results</span></h2>
-<p class="notice" id="status" role="status"><span data-lang="ko">제품 목록을 불러오는 중입니다.</span><span data-lang="en">Loading the product catalog.</span></p>
+<p class="notice" id="status" role="status"><span data-lang="ko">사양 정보를 불러오는 중입니다.</span><span data-lang="en">Loading the product catalog.</span></p>
 <div id="results"></div>
 </div>
 <div class="featured-stock" id="featuredStock" aria-labelledby="featuredStockTitle" hidden>
@@ -405,7 +405,7 @@ async function refreshSpecFilters() {
 
 function renderResults() {
     if (!currentRows.length) {
-        resultsEl.innerHTML = '<p class="notice">No matching products found.</p>';
+        resultsEl.innerHTML = '<p class="notice"><span data-lang="ko">일치하는 제품이 없습니다.</span><span data-lang="en">No matching products found.</span></p>';
         return;
     }
 
@@ -457,11 +457,11 @@ async function searchProducts() {
     if (!hasFilter) {
         statusEl.classList.remove('loading');
         statusEl.textContent = '검색 조건을 하나 이상 선택해 주세요.';
-        resultsEl.innerHTML = '<p class="notice">Category를 선택하거나 Part Number를 입력해 주세요.</p>';
+        resultsEl.innerHTML = '<p class="notice">제품군을 선택하거나 품번을 입력해 주세요.</p>';
         return;
     }
 
-    statusEl.textContent = '선택한 조건에 필요한 CSV 파일을 불러오는 중...';
+    statusEl.textContent = '사양 정보를 불러오는 중입니다.';
     statusEl.classList.add('loading');
 
     try {
@@ -488,8 +488,8 @@ async function searchProducts() {
         statusEl.textContent = `검색 결과 ${currentRows.length.toLocaleString()}개`;
     } catch (error) {
         if (version !== searchVersion) return;
-        statusEl.textContent = '제품 CSV 파일을 불러오지 못했습니다.';
-        resultsEl.innerHTML = '<p class="notice">CSV 파일 경로와 파일명을 확인해 주세요.</p>';
+        statusEl.textContent = '사양 정보를 불러오지 못했습니다.';
+        resultsEl.innerHTML = '<p class="notice">잠시 후 다시 검색해 주세요.</p>';
         console.error(error);
     } finally {
         if (version === searchVersion) statusEl.classList.remove('loading');
@@ -501,13 +501,13 @@ async function crossSearch() {
     const query = normalizePart($('competitorPart').value);
 
     if (!query) {
-        resultsEl.innerHTML = '<p class="notice">Competitor Part Number를 입력해 주세요.</p>';
+        resultsEl.innerHTML = '<p class="notice">타사 품번을 입력해 주세요.</p>';
         return;
     }
 
     const manufacturer = $('manufacturer').value;
     resultsEl.replaceChildren();
-    statusEl.textContent = 'Cross Reference 검색 중...';
+    statusEl.textContent = '규격이 일치하는 후보를 찾는 중입니다.';
 
     try {
         await catalogReady;
@@ -524,7 +524,7 @@ async function crossSearch() {
         if (!references.length) {
             currentRows = [];
             renderResults();
-            statusEl.textContent = 'Cross Reference 결과가 없습니다.';
+            statusEl.textContent = '일치하는 타사 품번이 없습니다.';
             return;
         }
 
@@ -552,11 +552,11 @@ async function crossSearch() {
         const candidates = currentRows.length.toLocaleString();
         const sourceCount = new Set(references.map(row => `${row.CompetitorManufacturer}:${referenceKey(row)}`)).size;
         statusEl.textContent = document.documentElement.lang === 'ko'
-            ? `타사 품번 ${sourceCount}개 · 규격 일치 후보 ${candidates}개. 대체 적용 전 상세 사양을 확인하세요.`
+            ? `타사 품번 ${sourceCount}개에서 규격이 일치하는 PDC 후보 ${candidates}개를 찾았습니다. 실제 적용 전에는 상세 사양을 확인하세요.`
             : `${sourceCount} competitor parts · ${candidates} specification-match candidates. Check the full specifications before substitution.`;
     } catch (error) {
         if (version !== searchVersion) return;
-        statusEl.textContent = 'Cross Reference 검색 중 오류가 발생했습니다.';
+        statusEl.textContent = '후보 정보를 불러오지 못했습니다. 잠시 후 다시 검색해 주세요.';
         console.error(error);
     }
 }
@@ -575,7 +575,7 @@ async function initializeDatabase() {
 
         if (!$('partNumber').value) statusEl.textContent = '품번을 입력하거나 필터를 선택해 주세요.';
     } catch (error) {
-        statusEl.textContent = 'CSV 데이터베이스 목록을 불러오지 못했습니다.';
+        statusEl.textContent = '사양 목록을 불러오지 못했습니다.';
         console.error(error);
     }
 }
