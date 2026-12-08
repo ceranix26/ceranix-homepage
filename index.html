@@ -750,6 +750,20 @@
         }
         buttons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.setLang)));
         setLanguage(localStorage.getItem('ceranix-language') || 'ko');
+
+        const inquiryParams = new URLSearchParams(location.search);
+        const inquiryType = inquiryParams.get('inquiry');
+        function inquiryValue(name) {
+            return (inquiryParams.get(name) || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 120);
+        }
+        const pdcPart = inquiryValue('pdcPart');
+        if (pdcPart && (inquiryType === 'Quotation' || inquiryType === 'Sample')) {
+            const manufacturer = inquiryValue('manufacturer');
+            const competitor = inquiryValue('competitorPart');
+            const comparison = manufacturer && competitor ? ` / ${manufacturer} ${competitor}` : '';
+            document.getElementById('type').value = inquiryType;
+            document.getElementById('part').value = `PDC ${pdcPart}${comparison}`;
+        }
     </script>
 </body>
 

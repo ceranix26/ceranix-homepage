@@ -18,6 +18,11 @@ section{padding:78px 0}section.alt{background:var(--light)}h2{color:var(--navy);
 .featured-stock-date,.featured-stock-result{color:var(--muted);font-size:.875rem}
 .featured-stock-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .featured-stock-card{min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--light);color:var(--navy);font:inherit;font-weight:800;text-align:left;overflow-wrap:anywhere;cursor:pointer}
+.featured-stock-item{min-width:0}.featured-stock-item .featured-stock-card{width:100%}
+.inquiry-links{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px;font-size:.8125rem}
+.inquiry-links a{display:inline-flex;align-items:center;min-height:28px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.inquiry-links a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cross-group .inquiry-links{margin-top:0}
 .featured-stock-card:hover,.featured-stock-card:focus-visible,.featured-stock-card[aria-pressed="true"]{border-color:var(--blue);background:#edf7ff}
 .featured-stock-card small{display:block;color:var(--muted);font-size:.875rem;font-weight:600}
 .stock-search-form{display:flex;align-items:end;gap:12px}
@@ -375,12 +380,25 @@ const RESULT_COLUMNS = [
     ['DatasheetURL', '데이터시트', 'Datasheet'], ['EnvironmentalURL', '환경 문서', 'Environmental']
 ];
 
+function inquiryLinks(part, manufacturer = '', competitorPart = '') {
+    const params = new URLSearchParams({ pdcPart: part });
+    if (manufacturer && competitorPart) {
+        params.set('manufacturer', manufacturer);
+        params.set('competitorPart', competitorPart);
+    }
+    const links = [['Quotation', '견적 문의', 'Request a quote'], ['Sample', '샘플 요청', 'Request a sample']];
+    return `<div class="inquiry-links">${links.map(([type, ko, en]) => {
+        params.set('inquiry', type);
+        return `<a href="/?${escapeHtml(params.toString())}#contact"><span data-lang="ko">${ko}</span><span data-lang="en">${en}</span></a>`;
+    }).join('')}</div>`;
+}
+
 function crossGroupMarkup({ manufacturer, part, candidates }) {
     const renderCandidate = candidate => {
         const specification = [candidate.Package, candidate.Capacitance, candidate.Voltage,
             candidate.Dielectric, candidate.Tolerance].filter(Boolean).map(escapeHtml).join(' · ');
         return `<li><a href="?part=${encodeURIComponent(candidate.PartNumber)}">${escapeHtml(candidate.PartNumber)}</a>
-            <span>${specification || '—'}</span></li>`;
+            <span>${specification || '—'}</span>${inquiryLinks(candidate.PartNumber, manufacturer, part)}</li>`;
     };
     const remaining = candidates.length - 3;
     return `<article class="cross-group">
@@ -396,7 +414,7 @@ function productRowMarkup(row) {
         const value = escapeHtml(row[key] || '—');
         const output = key.endsWith('URL') && row[key]
             ? `<a class="doc ds" target="_blank" rel="noopener" href="${value}">View</a>`
-            : key === 'PartNumber' ? `<b>${value}</b>` : value;
+            : key === 'PartNumber' ? `<b>${value}</b>${inquiryLinks(row.PartNumber)}` : value;
         return `<td data-label="${ko}" data-label-en="${en}">${output}</td>`;
     }).join('')}</tr>`;
 }
@@ -666,15 +684,14 @@ document.querySelectorAll('.tab').forEach(button => {
 
 const root = document.documentElement;
 
-document.querySelectorAll('[data-set-lang]').forEach(button => {
-    button.onclick = () => {
-        root.lang = button.dataset.setLang;
-
-        document.querySelectorAll('[data-set-lang]').forEach(element =>
-            element.classList.toggle('active', element === button)
-        );
-    };
-});
+const languageButtons = document.querySelectorAll('[data-set-lang]');
+function setLanguage(lang) {
+    root.lang = lang === 'en' ? 'en' : 'ko';
+    languageButtons.forEach(button => button.classList.toggle('active', button.dataset.setLang === root.lang));
+    localStorage.setItem('ceranix-language', root.lang);
+}
+languageButtons.forEach(button => button.onclick = () => setLanguage(button.dataset.setLang));
+setLanguage(localStorage.getItem('ceranix-language'));
 
 catalogReady = initializeDatabase();
 const requestedPart = new URLSearchParams(location.search).get('part');
@@ -682,4 +699,4 @@ if (requestedPart && requestedPart.length <= 100 && normalizePart(requestedPart)
     $('partNumber').value = requestedPart;
     searchProducts();
 }
-</script><script src="./featured-stock.js?v=841007d" defer></script></body></html>
+</script><script src="./featured-stock.js?v=part-inquiry" defer></script></body></html>

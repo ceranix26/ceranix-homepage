@@ -39,7 +39,11 @@
             input.focus();
             search(part, true);
         });
-        return button;
+        const card = document.createElement('div');
+        card.className = 'featured-stock-item';
+        card.append(button);
+        card.insertAdjacentHTML('beforeend', inquiryLinks(part));
+        return card;
     }
 
     async function loadStock() {
@@ -136,6 +140,7 @@
             const partCell = row.insertCell();
             partCell.textContent = part;
             partCell.className = 'stock-part-cell';
+            partCell.insertAdjacentHTML('beforeend', inquiryLinks(part));
             const specCell = row.insertCell();
             specCell.className = 'stock-spec-cell';
             specCell.textContent = '—';
