@@ -46,7 +46,7 @@ section{padding:78px 0}section.alt{background:var(--light)}h2{color:var(--navy);
 .applied-filters:empty{display:none}.applied-filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .filter-tag{border:1px solid #c5dfef;border-radius:20px;background:#eaf6fc;color:var(--navy);padding:4px 10px;font:inherit;font-size:.875rem;cursor:pointer}
 .catalog-main h2{font-size:1.25rem;margin:20px 0 0}.catalog-main .notice{margin-top:12px}
-.featured-stock{margin:16px 0 0}.featured-stock-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
+.featured-stock{margin:0 0 16px}.featured-stock-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
 .table-wrap{margin-top:10px}.catalog-table{min-width:760px}.catalog-table td{overflow-wrap:anywhere}.cross-help{margin:8px 0;color:var(--muted);font-size:.875rem}
 .cross-groups{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .cross-group{padding:12px 16px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
@@ -78,6 +78,14 @@ html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
 <button type="button" class="tab active" data-pane="spec" aria-pressed="true"><span data-lang="ko">사양 검색</span><span data-lang="en">Specification Search</span></button>
 <button type="button" class="tab" data-pane="stock" aria-pressed="false"><span data-lang="ko">재고 검색</span><span data-lang="en">Stock Search</span></button>
 <button type="button" class="tab" data-pane="cross" aria-pressed="false"><span data-lang="ko">타사 품번으로 찾기</span><span data-lang="en">Cross Reference</span></button>
+</div>
+<div class="featured-stock" id="featuredStock" aria-labelledby="featuredStockTitle" hidden>
+    <h2 id="featuredStockTitle"><span data-lang="ko">추천 재고 제품</span><span data-lang="en">Featured in-stock products</span></h2>
+    <p class="featured-stock-date">
+        <span data-lang="ko">재고 기준일</span><span data-lang="en">Stock as of</span>
+        <time id="featuredStockDate"></time>
+    </p>
+    <div class="featured-stock-list" id="featuredStockList"></div>
 </div>
 <div class="catalog-grid spec-active" id="catalogGrid">
 <details class="catalog-filters" id="catalogFilters" open>
@@ -126,14 +134,6 @@ html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
 <h2 id="resultTitle"><span data-lang="ko">검색 결과</span><span data-lang="en">Search results</span></h2>
 <p class="notice" id="status" role="status"><span data-lang="ko">사양 정보를 불러오는 중입니다.</span><span data-lang="en">Loading the product catalog.</span></p>
 <div id="results"></div>
-</div>
-<div class="featured-stock" id="featuredStock" aria-labelledby="featuredStockTitle" hidden>
-    <h2 id="featuredStockTitle"><span data-lang="ko">추천 재고 제품</span><span data-lang="en">Featured in-stock products</span></h2>
-    <p class="featured-stock-date">
-        <span data-lang="ko">재고 기준일</span><span data-lang="en">Stock as of</span>
-        <time id="featuredStockDate"></time>
-    </p>
-    <div class="featured-stock-list" id="featuredStockList"></div>
 </div>
 
 </div></section></main>
@@ -682,4 +682,4 @@ if (requestedPart && requestedPart.length <= 100 && normalizePart(requestedPart)
     $('partNumber').value = requestedPart;
     searchProducts();
 }
-</script><script src="./featured-stock.js" defer></script></body></html>
+</script><script src="./featured-stock.js?v=841007d" defer></script></body></html>
