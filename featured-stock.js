@@ -7,7 +7,8 @@
     const input = document.getElementById('stockPartNumber');
     const status = document.getElementById('stockSearchStatus');
     const results = document.getElementById('stockSearchResults');
-    const stockLevels = new Set(['A', '소량', '100+', '500+', '1,000+']);
+    const stockLevels = new Set(['30,000+', '20,000+', '10,000+', '소량', 'A', '100+', '500+', '1,000+']);
+    const stockPriority = new Map([['30,000+', 6], ['A', 6], ['20,000+', 5], ['10,000+', 4], ['1,000+', 3], ['500+', 2], ['100+', 1]]);
     let request = 0;
 
     function stockLevelLabel(level) {
@@ -57,7 +58,7 @@
                 snapshot.source === 'ECOUNT' && value?.status === 'in-stock' ? value.stockLevel : null])
             .filter(([part, level]) => /^[A-Z0-9][A-Z0-9._/+\-]*$/i.test(part) && stockLevels.has(level))
             .sort(([left, leftLevel], [right, rightLevel]) =>
-                Number(rightLevel === 'A') - Number(leftLevel === 'A') || left.localeCompare(right));
+                (stockPriority.get(rightLevel) ?? 0) - (stockPriority.get(leftLevel) ?? 0) || left.localeCompare(right));
         return { baseDate, items };
     }
 
