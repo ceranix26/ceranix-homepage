@@ -5,8 +5,9 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <meta content="CERANIX Special application solutions" name="description" />
-  <title>Special | CERANIX</title>
+  <meta name="description" content="의료·헬스케어 장비의 전원 및 제어 회로에 적용할 PDC 수동부품을 확인하세요.">
+  <title>의료·헬스케어 장비용 수동부품 | 세라닉스</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/applications/special/medical-healthcare">
   <style>
     :root {
       --navy: #062b63;
@@ -731,7 +732,7 @@
     function setLanguage(lang) {
       const safeLang = lang === 'en' ? 'en' : 'ko';
       root.lang = safeLang;
-      document.title = safeLang === 'ko' ? 'CERANIX | PDC 한국 공식 대리점' : 'CERANIX | PDC Korea Authorized Distributor';
+      document.title = safeLang === "ko" ? "의료·헬스케어 장비용 수동부품 | 세라닉스" : "Medical-Healthcare | CERANIX";
       buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === safeLang));
       selectOptions.forEach(option => { option.textContent = option.dataset[safeLang]; });
       localStorage.setItem('ceranix-language', safeLang);

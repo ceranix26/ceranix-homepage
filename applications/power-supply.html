@@ -5,8 +5,9 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <meta content="CERANIX Power Supply application solutions" name="description" />
-  <title>Power Supply | CERANIX</title>
+  <meta name="description" content="PDC는 Solar Inverter, EV Charging Pile, SMPS, Smart Power Supply와 같은 대규모 전원 시스템에 자사 솔루션과 제품 적용 가이드를 제공합니다.">
+  <title>전원 회로용 PDC 수동부품 | 세라닉스</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/applications/power-supply">
   <style>
     :root {
       --navy: #062b63;
@@ -730,7 +731,7 @@
     function setLanguage(lang) {
       const safeLang = lang === 'en' ? 'en' : 'ko';
       root.lang = safeLang;
-      document.title = safeLang === 'ko' ? 'CERANIX | PDC 한국 공식 대리점' : 'CERANIX | PDC Korea Authorized Distributor';
+      document.title = safeLang === "ko" ? "전원 회로용 PDC 수동부품 | 세라닉스" : "Power Supply | CERANIX";
       buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === safeLang));
       selectOptions.forEach(option => { option.textContent = option.dataset[safeLang]; });
       localStorage.setItem('ceranix-language', safeLang);

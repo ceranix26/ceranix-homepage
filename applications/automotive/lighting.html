@@ -5,8 +5,9 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <meta content="CERANIX Automotive application solutions" name="description" />
-  <title>Automotive | CERANIX</title>
+  <meta name="description" content="PDC는 자동차 조명의 다기능 지능화와 48V DC/DC LED Lighting 전력변환 확대로 수동부품 사용량이 크게 증가한다고 설명합니다.">
+  <title>자동차 조명용 수동부품 | 세라닉스</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/applications/automotive/lighting">
   <style>
     :root {
       --navy: #062b63;
@@ -787,7 +788,7 @@
     function setLanguage(lang) {
       const safeLang = lang === 'en' ? 'en' : 'ko';
       root.lang = safeLang;
-      document.title = safeLang === 'ko' ? 'CERANIX | PDC 한국 공식 대리점' : 'CERANIX | PDC Korea Authorized Distributor';
+      document.title = safeLang === "ko" ? "자동차 조명용 수동부품 | 세라닉스" : "Lighting | CERANIX";
       buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === safeLang));
       selectOptions.forEach(option => { option.textContent = option.dataset[safeLang]; });
       localStorage.setItem('ceranix-language', safeLang);

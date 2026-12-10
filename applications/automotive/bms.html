@@ -5,8 +5,9 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <meta content="CERANIX Automotive application solutions" name="description" />
-  <title>Automotive | CERANIX</title>
+  <meta name="description" content="전기차 배터리 관리 시스템(BMS)에 쓰이는 PDC 고전압 MLCC와 칩 저항을 살펴보세요. 관련 제품군과 시리즈별 데이터시트를 확인할 수 있습니다.">
+  <title>전기차 BMS용 고전압 MLCC 및 칩 저항 | 세라닉스</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/applications/automotive/bms">
   <style>
     :root {
       --navy: #062b63;
@@ -775,7 +776,7 @@
     function setLanguage(lang) {
       const safeLang = lang === 'en' ? 'en' : 'ko';
       root.lang = safeLang;
-      document.title = safeLang === 'ko' ? 'CERANIX | PDC 한국 공식 대리점' : 'CERANIX | PDC Korea Authorized Distributor';
+      document.title = safeLang === "ko" ? "전기차 BMS용 고전압 MLCC 및 칩 저항 | 세라닉스" : "Battery Management System (BMS) | CERANIX";
       buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === safeLang));
       selectOptions.forEach(option => { option.textContent = option.dataset[safeLang]; });
       localStorage.setItem('ceranix-language', safeLang);

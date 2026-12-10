@@ -5,8 +5,9 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <meta content="CERANIX Automotive application solutions" name="description" />
-  <title>Automotive | CERANIX</title>
+  <meta name="description" content="EV 모터 구동 전력은 Inverter를 통해 DC에서 AC로 변환됩니다. PDC는 신에너지 차량 배터리 전압이 400V~800V로 높아지면서 1206 이상 고전압 MLCC와 고전력 Chip-R 사용이 크게 증가한다고 설명합니다.">
+  <title>전기차 인버터용 고전압 MLCC 및 수동부품 | 세라닉스</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/applications/automotive/inverter">
   <style>
     :root {
       --navy: #062b63;
@@ -780,7 +781,7 @@
     function setLanguage(lang) {
       const safeLang = lang === 'en' ? 'en' : 'ko';
       root.lang = safeLang;
-      document.title = safeLang === 'ko' ? 'CERANIX | PDC 한국 공식 대리점' : 'CERANIX | PDC Korea Authorized Distributor';
+      document.title = safeLang === "ko" ? "전기차 인버터용 고전압 MLCC 및 수동부품 | 세라닉스" : "Inverter | CERANIX";
       buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === safeLang));
       selectOptions.forEach(option => { option.textContent = option.dataset[safeLang]; });
       localStorage.setItem('ceranix-language', safeLang);

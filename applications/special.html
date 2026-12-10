@@ -5,8 +5,9 @@
 <head>
   <meta charset="utf-8" />
   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <meta content="CERANIX Special application solutions" name="description" />
-  <title>Special | CERANIX</title>
+  <meta name="description" content="PDC는 2015년 AS9100 항공우주 제조 인증을 취득했으며 항공·의료 등 특수 응용을 위한 고신뢰성 수동부품을 제공합니다.">
+  <title>특수 응용 분야용 PDC 수동부품 | 세라닉스</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/applications/special">
   <style>
     :root {
       --navy: #062b63;
@@ -712,7 +713,7 @@
     function setLanguage(lang) {
       const safeLang = lang === 'en' ? 'en' : 'ko';
       root.lang = safeLang;
-      document.title = safeLang === 'ko' ? 'CERANIX | PDC 한국 공식 대리점' : 'CERANIX | PDC Korea Authorized Distributor';
+      document.title = safeLang === "ko" ? "특수 응용 분야용 PDC 수동부품 | 세라닉스" : "Special | CERANIX";
       buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === safeLang));
       selectOptions.forEach(option => { option.textContent = option.dataset[safeLang]; });
       localStorage.setItem('ceranix-language', safeLang);
