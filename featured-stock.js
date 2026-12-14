@@ -155,6 +155,7 @@
     }
 
     async function search(part, exact = false) {
+        form.dataset.appliedPart = part;
         const searchId = ++request;
         const query = normalizePart(part);
         results.replaceChildren();
@@ -168,6 +169,10 @@
         if (searchId !== request) return;
         if (!snapshot) {
             status.replaceChildren(...translated('재고 정보를 불러올 수 없습니다.', 'Stock information is unavailable.'));
+            const retry = document.createElement('a');
+            retry.href = '?mode=stock&part=' + encodeURIComponent(part);
+            retry.append(...translated('다시 조회', 'Retry'));
+            results.append(retry);
             return;
         }
 
@@ -179,6 +184,11 @@
                 `일치하는 공개 재고가 없습니다. (기준일 ${baseDate})`,
                 `No matching published stock. (As of ${baseDate})`
             ));
+            const link = document.createElement('a');
+            link.href = '?part=' + encodeURIComponent(part);
+            link.append(...translated('같은 품번으로 사양 확인', 'Check specifications for this part'));
+            results.append(link);
+            results.insertAdjacentHTML('beforeend', inquiryLinks(part));
             return;
         }
 
