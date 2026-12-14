@@ -819,7 +819,7 @@ async function restoreView() {
     }
     if (lastView && !userInteracted) {
         if (lastView.page > 1 && currentRows.length) {currentPage = lastView.page; renderResults();}
-        requestAnimationFrame(()=>scrollTo(0,lastView.scroll));
+        requestAnimationFrame(() => scrollTo({top:lastView.scroll, behavior:'instant'}));
     }
 }
 function rememberView() {
