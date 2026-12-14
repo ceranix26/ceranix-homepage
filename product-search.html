@@ -147,7 +147,32 @@ html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
 <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
 <script>
 const MANIFEST_FILE = './data/product-manifest.csv';
-const CROSS_FILE = './data/cross-reference.csv';
+async function crossIndex() {
+    const res = await fetch('./data/cross-v2/index.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error('Cross Reference index');
+    const index = await res.json();
+    if (!Array.isArray(index) || !index.length) throw new Error('Empty index');
+    return index;
+}
+async function crossChunks(index, manufacturer, query) {
+    const files = index.filter(entry =>
+        (!manufacturer || entry.CompetitorManufacturer === manufacturer) &&
+        (!query || entry.parts.some(part => normalizePart(part).includes(query))));
+    const rows = await Promise.all(files.map(async entry => {
+        if (!/^[a-f0-9]{64}\.json$/.test(entry.file)) throw new Error('Invalid file');
+        const res = await fetch('./data/cross-v2/' + entry.file);
+        if (!res.ok) throw new Error('Missing Cross Reference data');
+        const bytes = await res.arrayBuffer();
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+        if (Array.from(digest, x => x.toString(16).padStart(2, '0')).join('') + '.json' !== entry.file)
+            throw new Error('Cross Reference data mismatch');
+        return JSON.parse(new TextDecoder().decode(bytes)).flatMap(([part, candidates]) =>
+            candidates.map(PDCCandidate => ({CompetitorManufacturer:entry.CompetitorManufacturer,
+                CompetitorPartNumber:part, PDCCandidate, Status:'Published'})));
+    }));
+    return rows.flat();
+}
+
 const PAGE_SIZE = 50;
 const EXTRA_FILTERS = {capacitance: 'Capacitance', voltage: 'Voltage', dielectric: 'Dielectric', tolerance: 'Tolerance'};
 const FILTER_IDS = ['category', 'subcategory', 'series', 'package', ...Object.keys(EXTRA_FILTERS)];
@@ -565,7 +590,9 @@ async function crossSearch() {
         await catalogReady;
         if (version !== searchVersion) return;
         const referenceKey = row => normalizePart(row.NormalizedCompetitorPart || row.CompetitorPartNumber);
-        const matching = crossRows.filter(row =>
+        const loaded = await crossChunks(crossRows, manufacturer, query);
+        if (version !== searchVersion) return;
+        const matching = loaded.filter(row =>
             VISIBLE_STATUSES.has(row.Status) &&
             (!manufacturer || row.CompetitorManufacturer === manufacturer) &&
             (!query || referenceKey(row).includes(query))
@@ -622,7 +649,7 @@ async function initializeDatabase() {
     try {
         [manifest, crossRows] = await Promise.all([
             fetchCSV(MANIFEST_FILE),
-            fetchCSV(CROSS_FILE)
+            crossIndex()
         ]);
 
         const legacyNames = new Map([['products-FM.csv', 'products-fm.csv'], ['products-FV.csv', 'products-fv.csv']]);
