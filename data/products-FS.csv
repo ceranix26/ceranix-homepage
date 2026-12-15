@@ -554,3 +554,6 @@ MLCC,High Capacitance,FS21F685Z100EJG,FS,0805,Y5V; -20/+80%; T=1.15±0.15 mm (J)
 MLCC,High Capacitance,FS21F685Z160EJG,FS,0805,Y5V; -20/+80%; T=1.15±0.15 mm (J); 7-inch embossed (default),16 VDC,6.8 µF,,,,,,,Published
 MLCC,High Capacitance,FS21F106Z100EJG,FS,0805,Y5V; -20/+80%; T=1.15±0.15 mm (J); 7-inch embossed (default),10 VDC,10 µF,,,,,,,Published
 MLCC,High Capacitance,FS21F106Z160EJG,FS,0805,Y5V; -20/+80%; T=1.15±0.15 mm (J); 7-inch embossed (default),16 VDC,10 µF,,,,,,,Published
+MLCC,High Capacitance,FS31X106K350EPG,FS,1206,X7R; ±10%; T=1.60+0.30/-0.10 mm (P); 7-inch embossed,35 VDC,10 µF,,,,,,,Published
+MLCC,High Capacitance,FS32B106K350EGG,FS,1210,X5R; ±10%; T=2.50±0.30 mm (G); 7-inch embossed,35 VDC,10 µF,,,,,,,Published
+MLCC,High Capacitance,FS32B226K350EGG,FS,1210,X5R; ±10%; T=2.50±0.30 mm (G); 7-inch embossed,35 VDC,22 µF,,,,,,,Published

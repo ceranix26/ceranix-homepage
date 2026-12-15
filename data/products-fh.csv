@@ -113,3 +113,4 @@ MLCC,Safety X2,FH08N220J302EDG,FH,1808,C0G; ±5%; T=1.40±0.15 mm (D); 7-inch em
 MLCC,Safety X2,FH08N270J302EDG,FH,1808,C0G; ±5%; T=1.40±0.15 mm (D); 7-inch embossed (default); 2.5 kV impulse,250 VAC,27 pF,,,X2,,,,Published
 MLCC,Safety X2,FH08N330J302EDG,FH,1808,C0G; ±5%; T=1.40±0.15 mm (D); 7-inch embossed (default); 2.5 kV impulse,250 VAC,33 pF,,,X2,,,,Published
 MLCC,Safety X2,FH20X223K302EHG,FH,2220,X7R; ±10%; T=2.80±0.30 mm (H); 7-inch embossed (default); 2.5 kV impulse,250 VAC,22 nF,,,X2,,,,Published
+MLCC,Safety X2,FH08N4R0D302EDG,FH,1808,C0G; ±0.5pF; T=1.40±0.15 mm (D); 7-inch embossed (default); 2.5 kV impulse,250 VAC,4 pF,,,X2,,,,Published
