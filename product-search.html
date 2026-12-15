@@ -77,6 +77,11 @@ section{padding:78px 0}section.alt{background:var(--light)}h2{color:var(--navy);
 html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
 }
 @media(max-width:540px){.cross-fields{grid-template-columns:1fr}.search-row .btn{padding-inline:12px}}
+.fe-panel{margin-top:18px;border:1px solid var(--line);border-radius:10px;background:white;padding:14px}
+.fe-panel summary{color:var(--navy);font-weight:700;cursor:pointer}
+.fe-panel button{margin-top:10px}
+.fe-panel td:first-child{color:var(--navy);font-weight:700;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.fe-panel td:last-child{grid-column:1/-1}}
 </style></head><body><header><nav class="container"><a href="index.html" class="brand"><img src="LOGO.png" class="logo" alt="CERANIX"><span class="logo-fallback">CERANIX</span></a><ul class="nav-links"><li><a href="index.html#about"><span data-lang="ko">회사소개</span><span data-lang="en">About</span></a></li><li><a href="index.html#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li><li><a href="index.html#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li><li><a class="active" href="product-search.html"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li><li><a href="index.html#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li></ul><div class="lang-switch"><button class="lang-btn active" data-set-lang="ko">KO</button><button class="lang-btn" data-set-lang="en">EN</button></div></nav></header><main>
 <section class="hero"><div class="container"><h1><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></h1>
 <p class="subtitle"><span data-lang="ko">품번이나 사양으로 제품을 찾고, 공개 재고를 확인하세요.</span><span data-lang="en">Search by part number, specifications or stock.</span></p></div></section>
@@ -140,7 +145,7 @@ html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
 </form>
 <h2 id="resultTitle"><span data-lang="ko">검색 결과</span><span data-lang="en">Search results</span></h2>
 <p class="notice" id="status" role="status"><span data-lang="ko">사양 정보를 불러오는 중입니다.</span><span data-lang="en">Loading the product catalog.</span></p>
-<div id="results"></div>
+<div id="results"></div><div id="feRanges"></div>
 </div>
 
 </div></section></main>
@@ -465,10 +470,11 @@ async function refreshSpecFilters() {
     try {
         await catalogReady;
         const files = targetFiles();
-        const rows = (await Promise.all(files.map(row => loadProductFile(row.File)))).flat();
+        const rows = (await Promise.all(files.map(row => row.reference
+            ? loadProductFile(row.File).catch(() => []) : loadProductFile(row.File)))).flat();
         if (version !== facetVersion) return;
         for (const [id, field] of Object.entries(EXTRA_FILTERS)) {
-            setSelectOptions($(id), rows.filter(row => VISIBLE_STATUSES.has(row.Status) &&
+            setSelectOptions($(id), rows.filter(row => (row.Pattern || VISIBLE_STATUSES.has(row.Status)) &&
                 (!$('package').value || row.Package === $('package').value)).map(row => row[field]), $(id).value);
         }
         updateAppliedFilters();
@@ -522,9 +528,60 @@ function renderResults() {
     };
 }
 
+// Separate from orderable parts, stock and cross-reference matches.
+function feSearchPattern(raw) {
+    return raw.toUpperCase().replace(/[^A-Z0-9*]/g, '');
+}
+
+function matchesFeRange(row, query) {
+    if (!query) return true;
+    if (!query.startsWith('FE')) return false;
+    if (query.length > 16 || ![...query.slice(0,13)].every((c,i) =>
+        c === '*' || row.Pattern[i] === c || (row.Pattern[i] === '*' && 'ABCDFGHIJKLMNPQZX'.includes(c)))) return false;
+    return (!query[13] || query[13] === '*' || row.Codes.includes(query[13])) &&
+        (!query[14] || 'LMP*'.includes(query[14])) && (!query[15] || 'M*'.includes(query[15]));
+}
+
+function renderFeRanges(rows, expanded) {
+    const box = $('feRanges');
+    box.replaceChildren();
+    if (!rows.length) return;
+    const columns = [
+        ['Pattern','품번 패턴','Pattern'], ['Package','크기','Size'], ['Dielectric','유전체','Dielectric'],
+        ['Voltage','정격전압','Voltage'], ['Capacitance','최대 용량','Max. capacitance'],
+        ['Tolerance','허용오차','Tolerance'], ['Thickness','두께 후보','Thickness options']
+    ];
+    box.innerHTML = `<details class="fe-panel" ${expanded ? 'open' : ''}>
+        <summary><span data-lang="ko">FE 두께 후보 · 최대 용량 기준 ${rows.length}개 규격</span>
+        <span data-lang="en">FE thickness options · ${rows.length} capacitance limits</span></summary>
+        <p class="cross-help"><span data-lang="ko">크기와 적층 수에 따른 후보입니다. *는 미지정 코드이며, 주문 전 실제 품번과 두께를 확인해 주세요.</span>
+        <span data-lang="en">Options by size and chip count. * marks an unspecified code. Confirm the part number and thickness before ordering.</span></p>
+        <p class="cross-help"><span data-lang="ko">13인치 릴(L) · 두께 공차 ±0.35 mm · PDC FE-000-001-16, 5·9·10쪽</span>
+        <span data-lang="en">13-inch reel (L) · Thickness ±0.35 mm · PDC FE-000-001-16, pp. 5, 9–10</span></p>
+        <div class="table-wrap"><table class="catalog-table"><thead><tr>${columns.map(([,ko,en]) =>
+            `<th scope="col"><span data-lang="ko">${ko}</span><span data-lang="en">${en}</span></th>`).join('')}</tr></thead>
+        <tbody></tbody></table></div><button class="page-btn" type="button"><span data-lang="ko">더 보기</span><span data-lang="en">Show more</span></button>
+    </details>`;
+    const more = box.querySelector('button');
+    let index = 0;
+    function appendRows() {
+        const batch = rows.slice(index, index + 12);
+        box.querySelector('tbody').insertAdjacentHTML('beforeend', batch.map(row => `<tr>${columns.map(([key,ko,en]) => {
+            const value = key === 'Pattern' ? [...row.Codes].map(c => escapeHtml(row.Pattern + c + '**')).join('<br>') : escapeHtml(row[key] || '—');
+            return `<td data-label="${ko}" data-label-en="${en}">${value}</td>`;
+        }).join('')}</tr>`).join(''));
+        index += batch.length;
+        more.hidden = index >= rows.length;
+    }
+    more.onclick = appendRows;
+    appendRows();
+}
+
 async function searchProducts() {
     const version = ++searchVersion;
     const selected = Object.fromEntries(FILTER_IDS.map(id => [id, $(id).value]));
+    $('feRanges').replaceChildren();
+    const feQuery = feSearchPattern($('partNumber').value);
     const normalizedPartNumber = normalizePart($('partNumber').value);
     const hasFilter = Object.values(selected).some(Boolean) || normalizedPartNumber;
 
@@ -542,9 +599,11 @@ async function searchProducts() {
         await catalogReady;
         if (version !== searchVersion) return;
         const files = targetFiles(selected);
-        const chunks = await Promise.all(
-            files.map(row => loadProductFile(row.File))
-        );
+        const showFe = files.some(row => row.reference) && (!feQuery || feQuery.startsWith('FE'));
+        const [chunks, ranges] = await Promise.all([
+            Promise.all(files.filter(row => !row.reference).map(row => loadProductFile(row.File))),
+            showFe ? loadProductFile('fe-ranges.csv').catch(() => null) : []
+        ]);
 
         if (version !== searchVersion) return;
         currentRows = chunks.flat().filter(row =>
@@ -557,9 +616,27 @@ async function searchProducts() {
             (!normalizedPartNumber || normalizePart(row.PartNumber).includes(normalizedPartNumber))
         );
 
+        const matches = (ranges || []).filter(row => matchesFeRange(row, feQuery) &&
+            (!selected.package || row.Package === selected.package) &&
+            Object.entries(EXTRA_FILTERS).every(([id, field]) => !selected[id] || row[field] === selected[id]));
+        const thickness = feQuery[13];
+        if (thickness && thickness !== '*') {
+            for (const [index, row] of matches.entries()) {
+                const option = row.Thickness.split(' / ')[row.Codes.indexOf(thickness)];
+                matches[index] = {...row, Codes:thickness, Thickness:option};
+            }
+        }
         currentPage = 1;
-        renderResults();
+        if (!currentRows.length && matches.length) resultsEl.replaceChildren();
+        else renderResults();
         statusEl.textContent = `검색 결과 ${currentRows.length.toLocaleString()}개`;
+        if (matches.length) {
+            const count = currentRows.length.toLocaleString();
+            statusEl.innerHTML = `<span data-lang="ko">등록 품번 ${count}개 · FE 참고 규격 ${matches.length}개</span>
+                <span data-lang="en">${count} catalog parts · ${matches.length} FE reference ratings</span>`;
+            renderFeRanges(matches, Boolean(feQuery || selected.series || selected.subcategory || !currentRows.length));
+        }
+        if (!ranges) $('feRanges').textContent = root.lang === 'ko' ? 'FE 참고 규격을 불러오지 못했습니다.' : 'FE reference data unavailable.';
     } catch (error) {
         if (version !== searchVersion) return;
         statusEl.textContent = '사양 정보를 불러오지 못했습니다.';
@@ -608,7 +685,7 @@ async function crossSearch() {
         }
 
         const allChunks = await Promise.all(
-            manifest.map(row => loadProductFile(row.File))
+            manifest.filter(row => !row.reference).map(row => loadProductFile(row.File))
         );
 
         if (version !== searchVersion) return;
@@ -655,6 +732,8 @@ async function initializeDatabase() {
         const legacyNames = new Map([['products-FM.csv', 'products-fm.csv'], ['products-FV.csv', 'products-fv.csv']]);
         manifest = manifest.filter(row => row.File !== 'products-csr.csv')
             .map(row => ({...row, File: legacyNames.get(row.File) || row.File}));
+        manifest.push({File:'fe-ranges.csv', Category:'MLCC', SubCategories:'Stacked Capacitors',
+            Series:'FE', Packages:'1210|1812|2220', reference:true});
         updateCascadingFilters();
 
         if (!$('partNumber').value) statusEl.textContent = '품번을 입력하거나 필터를 선택해 주세요.';
@@ -704,6 +783,7 @@ document.querySelectorAll('.tab').forEach(button => {
         $('catalogGrid').classList.toggle('spec-active', pane === 'spec');
         $('resultTitle').hidden = pane === 'stock';
         statusEl.hidden = pane === 'stock';
+        $('feRanges').replaceChildren();
         resultsEl.hidden = pane === 'stock';
         statusEl.classList.remove('loading');
         resultsEl.replaceChildren();
