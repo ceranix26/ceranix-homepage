@@ -3,26 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <title>페이지를 찾을 수 없습니다 | CERANIX</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js"></script>
   <style>
-    body { margin: 0; color: #102f58; font: 1rem/1.6 system-ui, sans-serif; }
-    main { max-width: 40rem; margin: 12vh auto; padding: 0 1.5rem; }
-    img { width: 11rem; max-width: 100%; }
-    h1 { font-size: clamp(1.6rem, 5vw, 2.25rem); }
-    nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-    a { color: #104c86; }
+    body {margin:0;color:#102f58;font:1rem/1.65 system-ui,sans-serif;background:#f6f9fc}
+    main {max-width:44rem;margin:10vh auto;padding:0 24px}
+    img {width:11rem;max-width:55vw}
+    .number {font-weight:700;color:#006d9c;letter-spacing:.12em;margin:40px 0 6px}
+    h1 {font-size:clamp(1.6rem,5vw,2.25rem);line-height:1.3;margin:0}
+    p {color:#475e75}
+    nav {display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+    a,button {font:inherit;font-size:.95rem;color:inherit}
+    nav a,button {display:inline-flex;align-items:center;padding:10px 17px;text-decoration:none;border:1px solid #92a8bb;font-weight:650;background:white;border-radius:7px;cursor:pointer}
+    nav a:first-child {background:#07386a;color:white;border-color:#07386a}
+    button[hidden],html[lang=ko] [data-lang=en],html[lang=en] [data-lang=ko] {display:none}
+    #language {float:right;padding:6px 11px}
   </style>
 </head>
 <body>
   <main id="CERANIX-404">
-    <img src="/LOGO.png" alt="CERANIX">
-    <p>404</p>
-    <h1>페이지를 찾을 수 없습니다</h1>
-    <p>주소를 확인하거나 제품 검색에서 필요한 자료를 찾아보세요.</p>
-    <nav aria-label="바로가기">
-      <a href="/">홈으로</a>
-      <a href="/product-search">제품 검색</a>
+    <a href="/"><img src="/LOGO.png" alt="CERANIX"></a>
+    <button type="button" id="language" hidden>English</button>
+    <p class="number">404</p>
+    <h1><span data-lang="ko">페이지를 찾을 수 없습니다</span><span data-lang="en">Page not found</span></h1>
+    <p><span data-lang="ko">주소를 확인하거나 제품 검색에서 필요한 자료를 찾아보세요.</span><span data-lang="en">Check the address or search for the part you need.</span></p>
+    <nav>
+      <a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+      <button type="button" id="previous" hidden><span data-lang="ko">이전 페이지로</span><span data-lang="en">Go back</span></button>
+      <a href="/"><span data-lang="ko">홈으로</span><span data-lang="en">Home</span></a>
     </nav>
   </main>
+  <script>
+    const langButton = document.getElementById('language');
+    const previous = document.getElementById('previous');
+    function translate(lang) {
+      document.documentElement.lang = lang;
+      document.title = (lang === 'en' ? 'Page not found' : '페이지를 찾을 수 없습니다') + ' | CERANIX';
+      langButton.textContent = lang === 'en' ? '한국어' : 'English';
+      langButton.hidden = false;
+    }
+    translate(window.ceranixLanguage?.read() || 'ko');
+    langButton.onclick = () => {
+      translate(document.documentElement.lang === 'ko' ? 'en' : 'ko');
+      window.ceranixLanguage?.write(document.documentElement.lang);
+    };
+    if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {
+      previous.hidden = false;
+      previous.onclick = () => history.back();
+    }
+  </script>
 </body>
 </html>

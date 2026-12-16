@@ -35,7 +35,7 @@ function page(heading, message, status = 200, token = "") {
 }
 
 function invalidLink() {
-  return page("수신거부 링크를 확인해 주세요.", "Open the unsubscribe link from your email.", 400);
+  return page("수신거부 링크를 확인해 주세요.", "받은 메일에서 수신거부 링크를 다시 열어 주세요. <span lang='en'>Please reopen the unsubscribe link in your email.</span>", 400);
 }
 
 async function readToken(request) {
@@ -88,7 +88,7 @@ export async function onRequest({ request, env }) {
       RETURNING opted_out_at
     `).bind(hash).first();
     if (!result) {
-      return page("유효한 수신거부 링크를 찾을 수 없습니다.", "This unsubscribe link could not be found.", 404);
+      return page("유효한 수신거부 링크를 찾을 수 없습니다.", "받은 메일의 링크를 다시 확인해 주세요. <span lang='en'>This unsubscribe link could not be found. Please check the link in your email.</span>", 404);
     }
     return page("수신거부가 완료됐습니다.", "You will no longer receive CERANIX PDC marketing emails.");
   } catch {

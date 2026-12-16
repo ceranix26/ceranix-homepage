@@ -7,7 +7,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content="CERANIX PDC automotive, AEC-Q200 and soft termination multilayer ceramic chip capacitors."
         name="description" />
-    <title>CERANIX | 자동차용 및 Soft Termination MLCC</title>
+    <title>자동차용 MLCC | 세라닉스</title>
     <link rel="canonical" href="https://www.ceranix.co.kr/products/mlcc/automotive-mlcc">
     <style>
         :root {
@@ -398,39 +398,54 @@
                 transform: translateY(-5px);
             }
         }
+
+        .catalog-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+        .catalog-actions .btn {margin:0;min-height:46px;padding:12px 19px;text-align:center}
+        .catalog-actions .catalog-alt {color:#00557d;background:#fff;border:1px solid #7babc1}
+        .catalog-actions .catalog-alt:hover {background:#e4f5ff;color:#003851}
+        .hero h1 {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+        .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+        @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/site.js"></script>
 </head>
 
 <body>
+    <a class="skip-content" href="#main-content"><span data-lang="ko">본문 바로가기</span><span data-lang="en">Skip to content</span></a>
     <header>
-        <nav class="container"><a aria-label="CERANIX home" class="brand" href="../../index.html"><img
-                    alt="CERANIX logo" class="logo"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
-                    src="../../LOGO.png" /><span class="logo-fallback">CERANIX</span></a>
-            <ul class="nav-links">
-                <li><a href="../../index.html#about"><span data-lang="ko">회사소개</span><span
-                            data-lang="en">About</span></a></li>
-                <li><a aria-current="page" class="active" href="../../index.html#products"><span
-                            data-lang="ko">제품</span><span data-lang="en">Products</span></a></li>
-                <li><a href="../../index.html#applications"><span data-lang="ko">적용 분야</span><span
-                            data-lang="en">Applications</span></a></li>
-                <li><a href="../../product-search.html"><span data-lang="ko">제품 검색</span><span data-lang="en">Product
-                            Search</span></a></li>
-                <li><a href="../../index.html#contact"><span data-lang="ko">문의</span><span
-                            data-lang="en">Contact</span></a></li>
-            </ul>
-            <div aria-label="Language selector" class="lang-switch"><button class="lang-btn active" data-set-lang="ko"
-                    type="button">KO</button><button class="lang-btn" data-set-lang="en" type="button">EN</button></div>
+        <nav class="container site-nav" aria-label="주요 메뉴">
+            <a class="brand" href="/" aria-label="세라닉스 홈"><img class="logo" src="/LOGO.png" alt="CERANIX"></a>
+            <a class="nav-search" href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Search</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-bars" aria-hidden="true"></span>
+                <span data-lang="ko">메뉴</span><span data-lang="en">Menu</span>
+            </button>
+            <div class="site-panel" id="site-menu">
+                <ul class="nav-links">
+                    <li><a href="/#about"><span data-lang="ko">회사 소개</span><span data-lang="en">About</span></a></li>
+                    <li><a href="/#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li>
+                    <li><a href="/#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li>
+                    <li><a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li>
+                    <li><a href="/#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="언어 선택">
+                    <button type="button" class="lang-btn active" data-set-lang="ko" aria-pressed="true" aria-label="한국어">KO</button>
+                    <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false" aria-label="English">EN</button>
+                </div>
+            </div>
         </nav>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
             <div class="container"><span class="eyebrow"><span data-lang="ko">PDC MLCC</span><span data-lang="en">PDC
                         MLCC</span></span>
-                <h1>Automotive / Soft Termination</h1>
+                <h1><span data-lang="ko">자동차용 MLCC</span><span data-lang="en">Automotive MLCCs</span></h1>
                 <p class="subtitle"><span data-lang="ko">AEC-Q200 자동차용 · Soft Termination · Automotive
                         Safety</span><span data-lang="en">AEC-Q200 Automotive · Soft Termination · Automotive
                         Safety</span></p>
+                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <a href="/product-search?category=mlcc&amp;subcategory=Automotive"><span data-lang="ko">품번 검색</span><span data-lang="en">Find parts</span> <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
         <section>
@@ -451,12 +466,12 @@
                         the latest approval documents for the selected series and part number.</span></div>
             </div>
         </section>
-        <section class="alt">
+        <section id="series" class="alt">
             <div class="container">
                 <h2><span data-lang="ko">시리즈 구성</span><span data-lang="en">Series Overview</span></h2>
                 <div class="card-grid">
-                    <a aria-label="Download MT Series datasheet" class="card download-card" download=""
-                        href="../../docu/datasheet/MLCC/MTSeries.pdf"><img alt="" aria-hidden="true"
+                    <a class="card download-card" download=""
+                        href="../../docu/datasheet/MLCC/MTseries.pdf"><img alt="" aria-hidden="true"
                             class="download-icon" src="../../images/download-button.png" />
                         <h3>MT Series · Automotive General</h3>
                         <ul>
@@ -468,11 +483,11 @@
                             <li><span data-lang="ko">정격전압: 10Vdc~1,000Vdc</span><span data-lang="en">Rated voltage:
                                     10Vdc–1,000Vdc</span></li>
                         </ul>
-                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드</span><span data-lang="en">Download
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
                                 Datasheet</span></span>
                     </a>
-                    <a aria-label="Download MT Soft Termination datasheet" class="card download-card" download=""
-                        href="../../docu/datasheet/MLCC/MTSTSeries.pdf"><img alt="" aria-hidden="true"
+                    <a class="card download-card" download=""
+                        href="../../docu/datasheet/MLCC/MTSTseries.pdf"><img alt="" aria-hidden="true"
                             class="download-icon" src="../../images/download-button.png" />
                         <h3>MT Series · Soft Termination</h3>
                         <ul>
@@ -484,10 +499,10 @@
                             <li><span data-lang="ko">정격전압: 10Vdc~3,000Vdc</span><span data-lang="en">Rated voltage:
                                     10Vdc–3,000Vdc</span></li>
                         </ul>
-                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드</span><span data-lang="en">Download
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
                                 Datasheet</span></span>
                     </a>
-                    <a aria-label="Download MG Series datasheet" class="card download-card" download=""
+                    <a class="card download-card" download=""
                         href="../../docu/datasheet/MLCC/MG_Series.pdf"><img alt="" aria-hidden="true"
                             class="download-icon" src="../../images/download-button.png" />
                         <h3>MG Series · Automotive</h3>
@@ -501,10 +516,10 @@
                             <li><span data-lang="ko">정격전압: 6.3Vdc~3,000Vdc</span><span data-lang="en">Rated voltage:
                                     6.3Vdc–3,000Vdc</span></li>
                         </ul>
-                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드</span><span data-lang="en">Download
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
                                 Datasheet</span></span>
                     </a>
-                    <a aria-label="Download FK/FH Automotive Safety datasheet" class="card download-card" download=""
+                    <a class="card download-card" download=""
                         href="../../docu/datasheet/MLCC/FKFH_Auto_Series.pdf"><img alt="" aria-hidden="true"
                             class="download-icon" src="../../images/download-button.png" />
                         <h3>FK/FH Series · Automotive Safety</h3>
@@ -518,7 +533,7 @@
                             <li><span data-lang="ko">유전체: C0G / X7R, 250Vac / 630Vdc</span><span
                                     data-lang="en">Dielectric: C0G / X7R, 250Vac / 630Vdc</span></li>
                         </ul>
-                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드</span><span data-lang="en">Download
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
                                 Datasheet</span></span>
                     </a>
                 </div>
@@ -528,36 +543,32 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application">Navigation Systems</div>
-                    <div class="application">Information Equipment</div>
-                    <div class="application">In-Vehicle Entertainment</div>
-                    <div class="application">Comfort Electronics</div>
-                    <div class="application">Automotive Electronics</div>
-                    <div class="application">Board Flex Protection</div>
-                    <div class="application">Surge Protection</div>
-                    <div class="application">Isolation Circuits</div>
+                    <div class="application"><span data-lang="ko">내비게이션</span><span data-lang="en">Navigation Systems</span></div>
+                    <div class="application"><span data-lang="ko">정보기기</span><span data-lang="en">Information Equipment</span></div>
+                    <div class="application"><span data-lang="ko">차량용 엔터테인먼트</span><span data-lang="en">In-Vehicle Entertainment</span></div>
+                    <div class="application"><span data-lang="ko">차량용 편의장치</span><span data-lang="en">Comfort Electronics</span></div>
+                    <div class="application"><span data-lang="ko">차량 전장</span><span data-lang="en">Automotive Electronics</span></div>
+                    <div class="application"><span data-lang="ko">기판 휨 보호</span><span data-lang="en">Board Flex Protection</span></div>
+                    <div class="application"><span data-lang="ko">서지 보호</span><span data-lang="en">Surge Protection</span></div>
+                    <div class="application"><span data-lang="ko">절연 회로</span><span data-lang="en">Isolation Circuits</span></div>
                 </div>
             </div>
         </section>
         <section class="alt">
             <div class="container">
-                <div class="contact-box">
-                    <h2><span data-lang="ko">제품 검색 및 문의</span><span data-lang="en">Product Search and Inquiry</span>
-                    </h2>
-                    <p><span data-lang="ko">통합 제품 검색에서 자동차용 및 Soft Termination 제품의 상세 품번을 확인하거나, AEC-Q200 여부, 전압, 정전용량,
+                <div class="contact-box"><h2><span data-lang="ko">품번 검색 및 문의</span><span data-lang="en">Find parts or ask a question</span></h2><p><span data-lang="ko">통합 제품 검색에서 자동차용 및 Soft Termination 제품의 상세 품번을 확인하거나, AEC-Q200 여부, 전압, 정전용량,
                             유전체 및 크기 요구사항을 보내주시면 후보 선정을 지원합니다.</span><span data-lang="en">Use the integrated search to
                             review automotive and soft-termination part numbers, or send AEC-Q200 status, voltage,
                             capacitance, dielectric and case-size requirements for candidate selection support.</span>
-                    </p><a class="btn" href="../../product-search.html?category=mlcc&amp;subcategory=Automotive"><span
-                            data-lang="ko">통합 제품 검색</span><span data-lang="en">Integrated Product Search</span></a><a
-                        class="btn" href="../../index.html#contact" style="margin-left:10px"><span
-                            data-lang="ko">문의하기</span><span data-lang="en">Contact CERANIX</span></a>
-                </div>
+                    </p>
+<div class="catalog-actions"><a class="btn" href="/product-search?category=mlcc&amp;subcategory=Automotive"><span data-lang="ko">등록 품번 확인</span><span data-lang="en">Find listed parts</span></a>
+<a class="btn catalog-alt" href="/?pdcPart=Automotive%20MLCCs&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a></div>
+</div>
             </div>
         </section>
     </main>
     <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
-    <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safeLang = lang === 'en' ? 'en' : 'ko'; root.lang = safeLang; document.title = safeLang === 'ko' ? 'CERANIX | 자동차용 및 Soft Termination MLCC' : 'CERANIX | Automotive and Soft Termination MLCC'; buttons.forEach(button => button.classList.toggle('active', button.dataset.setLang === safeLang)); localStorage.setItem('ceranix-language', safeLang) } buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.setLang))); setLanguage(localStorage.getItem('ceranix-language') || 'ko');</script>
+    <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safeLang = lang === 'en' ? 'en' : 'ko'; root.lang = safeLang; document.title = root.lang === 'en' ? "Automotive MLCCs | CERANIX" : "자동차용 MLCC | 세라닉스";  buttons.forEach(button => button.classList.toggle('active', button.dataset.setLang === safeLang)); window.ceranixLanguage?.write(safeLang) } buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 
 </html>

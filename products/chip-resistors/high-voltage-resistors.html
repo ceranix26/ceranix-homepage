@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="CERANIX PDC High Voltage Resistors product information." name="description" />
-    <title>CERANIX | High Voltage Resistors</title>
+    <title>고전압 칩 저항 | 세라닉스</title>
     <link rel="canonical" href="https://www.ceranix.co.kr/products/chip-resistors/high-voltage-resistors">
     <style>
         :root {
@@ -449,38 +449,53 @@
                 transform: translateY(-5px)
             }
         }
+
+        .catalog-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+        .catalog-actions .btn {margin:0;min-height:46px;padding:12px 19px;text-align:center}
+        .catalog-actions .catalog-alt {color:#00557d;background:#fff;border:1px solid #7babc1}
+        .catalog-actions .catalog-alt:hover {background:#e4f5ff;color:#003851}
+        .hero h1 {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+        .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+        @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/site.js"></script>
 </head>
 
 <body>
+    <a class="skip-content" href="#main-content"><span data-lang="ko">본문 바로가기</span><span data-lang="en">Skip to content</span></a>
     <header>
-        <nav class="container"><a aria-label="CERANIX home" class="brand" href="../../index.html"><img
-                    alt="CERANIX logo" class="logo"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
-                    src="../../LOGO.png" /><span class="logo-fallback">CERANIX</span></a>
-            <ul class="nav-links">
-                <li><a href="../../index.html#about"><span data-lang="ko">회사소개</span><span
-                            data-lang="en">About</span></a></li>
-                <li><a class="active" href="../../index.html#products"><span data-lang="ko">제품</span><span
-                            data-lang="en">Products</span></a></li>
-                <li><a href="../../index.html#applications"><span data-lang="ko">적용 분야</span><span
-                            data-lang="en">Applications</span></a></li>
-                <li><a href="../../product-search.html"><span data-lang="ko">제품 검색</span><span data-lang="en">Product
-                            Search</span></a></li>
-                <li><a href="../../index.html#contact"><span data-lang="ko">문의</span><span
-                            data-lang="en">Contact</span></a></li>
-            </ul>
-            <div class="lang-switch"><button class="lang-btn active" data-set-lang="ko">KO</button><button
-                    class="lang-btn" data-set-lang="en">EN</button></div>
+        <nav class="container site-nav" aria-label="주요 메뉴">
+            <a class="brand" href="/" aria-label="세라닉스 홈"><img class="logo" src="/LOGO.png" alt="CERANIX"></a>
+            <a class="nav-search" href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Search</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-bars" aria-hidden="true"></span>
+                <span data-lang="ko">메뉴</span><span data-lang="en">Menu</span>
+            </button>
+            <div class="site-panel" id="site-menu">
+                <ul class="nav-links">
+                    <li><a href="/#about"><span data-lang="ko">회사 소개</span><span data-lang="en">About</span></a></li>
+                    <li><a href="/#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li>
+                    <li><a href="/#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li>
+                    <li><a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li>
+                    <li><a href="/#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="언어 선택">
+                    <button type="button" class="lang-btn active" data-set-lang="ko" aria-pressed="true" aria-label="한국어">KO</button>
+                    <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false" aria-label="English">EN</button>
+                </div>
+            </div>
         </nav>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
             <div class="container"><span class="eyebrow">PDC Chip Resistors</span>
-                <h1>High Voltage Resistors</h1>
+                <h1><span data-lang="ko">고전압 칩 저항</span><span data-lang="en">High Voltage Resistors</span></h1>
                 <p class="subtitle"><span data-lang="ko">일반형·안전 인증형·내황형 고전압 후막 칩 저항기</span><span
                         data-lang="en">General-purpose, safety-certified and anti-sulfur high-voltage thick-film chip
                         resistors</span></p>
+                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <a href="/?pdcPart=High%20Voltage%20Resistors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의</span><span data-lang="en">Ask us</span> <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
         <section>
@@ -502,7 +517,7 @@
                         105°C during operation.</span></div>
             </div>
         </section>
-        <section class="alt">
+        <section id="series" class="alt">
             <div class="container">
                 <h2><span data-lang="ko">시리즈별 사양 및 데이터시트</span><span data-lang="en">Series Specifications and
                         Datasheets</span></h2>
@@ -519,7 +534,7 @@
                             <li>Max. Overload: 400V~4000V</li>
                             <li>Resistance: 100kΩ~100MΩ (size/tolerance dependent)</li>
                             <li>UL/IEC 62368 ed.3, 60950-1, 60065 / UL1676</li>
-                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드</span><span
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
                                 data-lang="en">Download Datasheet</span></span>
                     </a>
                     <a class="series-card" download="" href="../../docu/datasheet/Chip-R/hvr/FVF.pdf"><img alt=""
@@ -532,7 +547,7 @@
                             <li>Max. Overload: 400V~4000V</li>
                             <li>Resistance: 47Ω~100MΩ (size/tolerance dependent)</li>
                             <li>Superior surge ability vs. general-purpose series</li>
-                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드</span><span
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
                                 data-lang="en">Download Datasheet</span></span>
                     </a>
                     <a class="series-card" download="" href="../../docu/datasheet/Chip-R/hvr/AVS.pdf"><img alt=""
@@ -546,7 +561,7 @@
                             <li>Max. Overload: 1600V / 3000V / 4000V</li>
                             <li>Resistance: 100kΩ~100MΩ</li>
                             <li>EIA-977 Test B: 105°C / 750h · UL/IEC 62368 ed.3</li>
-                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드</span><span
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
                                 data-lang="en">Download Datasheet</span></span>
                     </a>
                     <a class="series-card" download="" href="../../docu/datasheet/Chip-R/hvr/AVF.pdf"><img alt=""
@@ -559,7 +574,7 @@
                             <li>Max. Overload: 1600V / 3000V / 4000V</li>
                             <li>Resistance: 100kΩ~100MΩ</li>
                             <li>EIA-977 Test B: 105°C / 750h · AEC-Q200</li>
-                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드</span><span
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
                                 data-lang="en">Download Datasheet</span></span>
                     </a>
                 </div>
@@ -631,32 +646,26 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application">Power Supply</div>
-                    <div class="application">Automotive</div>
-                    <div class="application">Measurement Instrument</div>
-                    <div class="application">Medical Equipment</div>
+                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
+                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
+                    <div class="application"><span data-lang="ko">계측기</span><span data-lang="en">Measurement Instrument</span></div>
+                    <div class="application"><span data-lang="ko">의료기기</span><span data-lang="en">Medical Equipment</span></div>
                 </div>
             </div>
         </section>
         <section>
             <div class="container">
-                <div class="contact-box">
-                    <h2><span data-lang="ko">제품 검색 및 문의</span><span data-lang="en">Product Search and Inquiry</span>
-                    </h2>
-                    <p><span data-lang="ko">요구 저항값, 동작전압, 과부하전압, 정격전력, 패키지, 안전 인증 및 내황 조건을 알려주시면 적합한 시리즈와 후보 품번 검토를
+                <div class="contact-box"><h2><span data-lang="ko">기술 문의 및 자료 요청</span><span data-lang="en">Technical support and documents</span></h2><p><span data-lang="ko">요구 저항값, 동작전압, 과부하전압, 정격전력, 패키지, 안전 인증 및 내황 조건을 알려주시면 적합한 시리즈와 후보 품번 검토를
                             지원합니다.</span><span data-lang="en">Send resistance, working voltage, overload voltage, power,
                             package, safety-certification and anti-sulfur requirements for series and candidate
-                            review.</span></p><a class="btn"
-                        href="../../product-search.html?category=chip-resistors&amp;subcategory=High%20Voltage"><span
-                            data-lang="ko">통합 제품 검색</span><span data-lang="en">Integrated Product Search</span></a><a
-                        class="btn" href="../../index.html#contact" style="margin-left:10px"><span
-                            data-lang="ko">문의하기</span><span data-lang="en">Contact CERANIX</span></a>
-                </div>
+                            review.</span></p>
+<div class="catalog-actions"><a class="btn" href="/?pdcPart=High%20Voltage%20Resistors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a></div>
+</div>
             </div>
         </section>
     </main>
     <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
-    <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safeLang = lang === 'en' ? 'en' : 'ko'; root.lang = safeLang; document.title = 'CERANIX | High Voltage Resistors'; buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safeLang)); localStorage.setItem('ceranix-language', safeLang) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(localStorage.getItem('ceranix-language') || 'ko');</script>
+    <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safeLang = lang === 'en' ? 'en' : 'ko'; root.lang = safeLang; document.title = root.lang === 'en' ? "High Voltage Resistors | CERANIX" : "고전압 칩 저항 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safeLang)); window.ceranixLanguage?.write(safeLang) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 
 </html>

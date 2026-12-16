@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="CERANIX PDC Temperature Sensor product series and datasheets." name="description" />
-    <title>CERANIX | PDC Temperature Sensor</title>
+    <title>온도 센서 | 세라닉스</title>
     <link rel="canonical" href="https://www.ceranix.co.kr/products/ntc-thermistors/temperature-sensors">
     <style>
         :root {
@@ -395,36 +395,51 @@
         .summary-table strong {
             color: var(--navy)
         }
+
+        .catalog-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+        .catalog-actions .btn {margin:0;min-height:46px;padding:12px 19px;text-align:center}
+        .catalog-actions .catalog-alt {color:#00557d;background:#fff;border:1px solid #7babc1}
+        .catalog-actions .catalog-alt:hover {background:#e4f5ff;color:#003851}
+        .hero h1 {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+        .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+        @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/site.js"></script>
 </head>
 
 <body>
+    <a class="skip-content" href="#main-content"><span data-lang="ko">본문 바로가기</span><span data-lang="en">Skip to content</span></a>
     <header>
-        <nav class="container"><a class="brand" href="../../index.html"><img alt="CERANIX logo" class="logo"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
-                    src="../../LOGO.png" /><span class="logo-fallback">CERANIX</span></a>
-            <ul class="nav-links">
-                <li><a href="../../index.html#about"><span data-lang="ko">회사소개</span><span
-                            data-lang="en">About</span></a></li>
-                <li><a class="active" href="../../index.html#products"><span data-lang="ko">제품</span><span
-                            data-lang="en">Products</span></a></li>
-                <li><a href="../../index.html#applications"><span data-lang="ko">적용 분야</span><span
-                            data-lang="en">Applications</span></a></li>
-                <li><a href="../../product-search.html"><span data-lang="ko">제품 검색</span><span data-lang="en">Product
-                            Search</span></a></li>
-                <li><a href="../../index.html#contact"><span data-lang="ko">문의</span><span
-                            data-lang="en">Contact</span></a></li>
-            </ul>
-            <div class="lang-switch"><button class="lang-btn active" data-set-lang="ko">KO</button><button
-                    class="lang-btn" data-set-lang="en">EN</button></div>
+        <nav class="container site-nav" aria-label="주요 메뉴">
+            <a class="brand" href="/" aria-label="세라닉스 홈"><img class="logo" src="/LOGO.png" alt="CERANIX"></a>
+            <a class="nav-search" href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Search</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-bars" aria-hidden="true"></span>
+                <span data-lang="ko">메뉴</span><span data-lang="en">Menu</span>
+            </button>
+            <div class="site-panel" id="site-menu">
+                <ul class="nav-links">
+                    <li><a href="/#about"><span data-lang="ko">회사 소개</span><span data-lang="en">About</span></a></li>
+                    <li><a href="/#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li>
+                    <li><a href="/#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li>
+                    <li><a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li>
+                    <li><a href="/#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="언어 선택">
+                    <button type="button" class="lang-btn active" data-set-lang="ko" aria-pressed="true" aria-label="한국어">KO</button>
+                    <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false" aria-label="English">EN</button>
+                </div>
+            </div>
         </nav>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
             <div class="container"><span class="eyebrow">PDC THERMISTOR</span>
-                <h1>Temperature Sensor</h1>
-                <p class="subtitle"><span data-lang="ko">JAT Series · JAT/JAS Datasheets</span><span data-lang="en">JAT
-                        Series · JAT/JAS Datasheets</span></p>
+                <h1><span data-lang="ko">온도 센서</span><span data-lang="en">Temperature Sensor</span></h1>
+                <p class="subtitle"><span data-lang="ko">JAT·JAS 시리즈 사양 및 데이터시트</span><span data-lang="en">JAT and JAS series specifications and datasheets</span></p>
+                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <a href="/?pdcPart=Temperature%20Sensor&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의</span><span data-lang="en">Ask us</span> <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
         <section>
@@ -446,7 +461,7 @@
                 </div>
             </div>
         </section>
-        <section class="alt">
+        <section id="series" class="alt">
             <div class="container">
                 <h2><span data-lang="ko">제품 시리즈 및 데이터시트</span><span data-lang="en">Product Series and Datasheets</span>
                 </h2>
@@ -465,7 +480,7 @@
                                     -40~+125°C</span></li>
                             <li><span data-lang="ko">AEC-Q200 기반 · UL/TUV · Max. 150mW@25°C</span><span
                                     data-lang="en">AEC-Q200 based · UL/TUV · Max. 150mW@25°C</span></li>
-                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드</span><span
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
                                 data-lang="en">Download Datasheet</span></span>
                     </a><a class="card download-card" download="" href="../../docu/datasheet/ntc/JAS.pdf"><img alt=""
                             class="download-icon" src="../../images/download-button.png" />
@@ -481,7 +496,7 @@
                                     -40~+125°C</span></li>
                             <li><span data-lang="ko">Lug·Lead·Connector 고객 요구 대응</span><span
                                     data-lang="en">Customer-designed lug, lead and connector</span></li>
-                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드</span><span
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
                                 data-lang="en">Download Datasheet</span></span>
                     </a></div>
                 <div class="summary-table-wrap">
@@ -519,32 +534,25 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application">Home Appliances</div>
-                    <div class="application">Office Automation</div>
-                    <div class="application">Automotive</div>
-                    <div class="application">Power Supply</div>
-                    <div class="application">Adapters</div>
-                    <div class="application">Security</div>
+                    <div class="application"><span data-lang="ko">생활가전</span><span data-lang="en">Home Appliances</span></div>
+                    <div class="application"><span data-lang="ko">사무기기</span><span data-lang="en">Office Automation</span></div>
+                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
+                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
+                    <div class="application"><span data-lang="ko">어댑터</span><span data-lang="en">Adapters</span></div>
+                    <div class="application"><span data-lang="ko">보안 장비</span><span data-lang="en">Security</span></div>
                 </div>
             </div>
         </section>
         <section class="alt">
             <div class="container">
-                <div class="contact-box">
-                    <h2><span data-lang="ko">제품 검색 및 문의</span><span data-lang="en">Product Search and Inquiry</span>
-                    </h2>
-                    <p><span data-lang="ko">요구 사양과 적용 조건을 보내주시면 후보 품번 검토를 지원합니다.</span><span data-lang="en">Send your
-                            requirements and application conditions for candidate part-number review.</span></p><a
-                        class="btn" href="../../product-search.html"><span data-lang="ko">통합 제품 검색</span><span
-                            data-lang="en">Integrated Product Search</span></a><a class="btn"
-                        href="../../index.html#contact" style="margin-left:10px"><span data-lang="ko">문의하기</span><span
-                            data-lang="en">Contact CERANIX</span></a>
-                </div>
+                <div class="contact-box"><h2><span data-lang="ko">제품 문의 및 자료 요청</span><span data-lang="en">Product inquiries and datasheets</span></h2><p><span data-lang="ko">용도, 온도 범위와 필요한 저항값 등 필요한 조건을 알려주세요. 적합한 품번과 자료를 안내해 드립니다.</span><span data-lang="en">Share the details you know, such as application, temperature range and resistance. We can help identify suitable parts and provide documentation.</span></p>
+<div class="catalog-actions"><a class="btn" href="/?pdcPart=Temperature%20Sensor&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a></div>
+</div>
             </div>
         </section>
     </main>
     <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
-    <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safe = lang === 'en' ? 'en' : 'ko'; root.lang = safe; buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safe)); localStorage.setItem('ceranix-language', safe) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(localStorage.getItem('ceranix-language') || 'ko');</script>
+    <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safe = lang === 'en' ? 'en' : 'ko'; root.lang = safe; document.title = root.lang === 'en' ? "Temperature Sensor | CERANIX" : "온도 센서 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safe)); window.ceranixLanguage?.write(safe) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 
 </html>

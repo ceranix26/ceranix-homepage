@@ -6,7 +6,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta content="CERANIX PDC Varistor (MOV) solutions" name="description" />
-    <title>CERANIX | PDC Varistor (MOV)</title>
+    <title>금속산화물 바리스터(MOV) | 세라닉스</title>
     <link rel="canonical" href="https://www.ceranix.co.kr/products/varistors/mov-varistors">
     <style>
         :root {
@@ -432,38 +432,53 @@
             position: relative;
             z-index: 2
         }
+
+        .catalog-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+        .catalog-actions .btn {margin:0;min-height:46px;padding:12px 19px;text-align:center}
+        .catalog-actions .catalog-alt {color:#00557d;background:#fff;border:1px solid #7babc1}
+        .catalog-actions .catalog-alt:hover {background:#e4f5ff;color:#003851}
+        .hero h1 {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+        .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+        @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/site.js"></script>
 </head>
 
 <body>
+    <a class="skip-content" href="#main-content"><span data-lang="ko">본문 바로가기</span><span data-lang="en">Skip to content</span></a>
     <header>
-        <nav class="container"><a aria-label="CERANIX home" class="brand" href="../../index.html"><img
-                    alt="CERANIX logo" class="logo"
-                    onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
-                    src="../../LOGO.png" /><span class="logo-fallback">CERANIX</span></a>
-            <ul class="nav-links">
-                <li><a href="../../index.html#about"><span data-lang="ko">회사소개</span><span
-                            data-lang="en">About</span></a></li>
-                <li><a class="active" href="../../index.html#products"><span data-lang="ko">제품</span><span
-                            data-lang="en">Products</span></a></li>
-                <li><a href="../../index.html#applications"><span data-lang="ko">적용 분야</span><span
-                            data-lang="en">Applications</span></a></li>
-                <li><a href="../../product-search.html"><span data-lang="ko">제품 검색</span><span data-lang="en">Product
-                            Search</span></a></li>
-                <li><a href="../../index.html#contact"><span data-lang="ko">문의</span><span
-                            data-lang="en">Contact</span></a></li>
-            </ul>
-            <div class="lang-switch"><button class="lang-btn active" data-set-lang="ko" type="button">KO</button><button
-                    class="lang-btn" data-set-lang="en" type="button">EN</button></div>
+        <nav class="container site-nav" aria-label="주요 메뉴">
+            <a class="brand" href="/" aria-label="세라닉스 홈"><img class="logo" src="/LOGO.png" alt="CERANIX"></a>
+            <a class="nav-search" href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Search</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-bars" aria-hidden="true"></span>
+                <span data-lang="ko">메뉴</span><span data-lang="en">Menu</span>
+            </button>
+            <div class="site-panel" id="site-menu">
+                <ul class="nav-links">
+                    <li><a href="/#about"><span data-lang="ko">회사 소개</span><span data-lang="en">About</span></a></li>
+                    <li><a href="/#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li>
+                    <li><a href="/#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li>
+                    <li><a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li>
+                    <li><a href="/#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="언어 선택">
+                    <button type="button" class="lang-btn active" data-set-lang="ko" aria-pressed="true" aria-label="한국어">KO</button>
+                    <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false" aria-label="English">EN</button>
+                </div>
+            </div>
         </nav>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
             <div class="container"><span class="eyebrow">PDC CIRCUIT PROTECTION</span>
-                <h1>Varistor (MOV)</h1>
+                <h1><span data-lang="ko">금속산화물 바리스터(MOV)</span><span data-lang="en">Varistor (MOV)</span></h1>
                 <p class="subtitle"><span data-lang="ko">JVR · JVZ · JVT · JVT Automotive Metal Oxide Varistor
                         제품군</span><span data-lang="en">JVR · JVZ · JVT · JVT Automotive metal oxide varistor
                         families</span></p>
+                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <a href="/?pdcPart=Varistor%20%28MOV%29&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의</span><span data-lang="en">Ask us</span> <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
         <section>
@@ -484,7 +499,7 @@
                         applicable datasheet.</span></div>
             </div>
         </section>
-        <section class="alt">
+        <section id="series" class="alt">
             <div class="container">
                 <h2><span data-lang="ko">제품 시리즈 및 데이터시트</span><span data-lang="en">Product Series and Datasheets</span>
                 </h2>
@@ -556,30 +571,25 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application">Automotive</div>
-                    <div class="application">Industrial</div>
-                    <div class="application">Networking</div>
-                    <div class="application">Power Supply</div>
-                    <div class="application">Consumer Electronics</div>
+                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
+                    <div class="application"><span data-lang="ko">산업기기</span><span data-lang="en">Industrial</span></div>
+                    <div class="application"><span data-lang="ko">네트워크 장비</span><span data-lang="en">Networking</span></div>
+                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
+                    <div class="application"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span></div>
                 </div>
             </div>
         </section>
         <section class="alt">
             <div class="container">
-                <div class="contact-box">
-                    <h2><span data-lang="ko">제품 검색 및 문의</span><span data-lang="en">Product Search and Inquiry</span>
-                    </h2>
-                    <p><span data-lang="ko">사용 전압과 요구 서지 조건을 보내주시면 후보 선정 검토를 지원합니다.</span><span data-lang="en">Send
-                            operating-voltage and surge requirements for candidate selection review.</span></p><a
-                        class="btn" href="../../product-search.html?category=varistor">Product Search</a><a
-                        class="btn secondary" href="https://www.pdc.com.tw/varistor" rel="noopener noreferrer"
-                        target="_blank">PDC Official Page ↗</a>
-                </div>
+                <div class="contact-box"><h2><span data-lang="ko">제품 문의 및 자료 요청</span><span data-lang="en">Product inquiries and datasheets</span></h2><p><span data-lang="ko">사용 전압, 서지 조건과 설치 방식 등 필요한 조건을 알려주세요. 적합한 품번과 자료를 안내해 드립니다.</span><span data-lang="en">Share the details you know, such as operating voltage, surge requirements and mounting method. We can help identify suitable parts and provide documentation.</span></p>
+<div class="catalog-actions"><a class="btn" href="/?pdcPart=Varistor%20%28MOV%29&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a>
+<a class="btn catalog-alt" href="https://www.pdc.com.tw/varistor" target="_blank" rel="noopener noreferrer"><span data-lang="ko">PDC 공식 페이지 ↗</span><span data-lang="en">PDC website ↗</span></a></div>
+</div>
             </div>
         </section>
     </main>
     <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
-    <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const s = lang === 'en' ? 'en' : 'ko'; root.lang = s; document.title = 'CERANIX | Varistor (MOV)'; buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === s)); localStorage.setItem('ceranix-language', s) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(localStorage.getItem('ceranix-language') || 'ko');</script>
+    <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const s = lang === 'en' ? 'en' : 'ko'; root.lang = s; document.title = root.lang === 'en' ? "Varistor (MOV) | CERANIX" : "금속산화물 바리스터(MOV) | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === s)); window.ceranixLanguage?.write(s) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 
 </html>
