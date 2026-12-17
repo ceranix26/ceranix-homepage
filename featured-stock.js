@@ -1,5 +1,8 @@
 // Keep the Hub export read-only. Unlisted parts do not mean sold out.
-const stockLabels = new Map([['30,000+',6],['A',6],['20,000+',5],['10,000+',4],['1,000+',3],['500+',2],['100+',1],['소량',0]]);
+// The Hub publisher checks this single-line Set before updating inventory.
+const stockLevels = new Set(['30,000+', '20,000+', '10,000+', '1,000+', '500+', '100+', '소량', 'A']);
+const stockPriority = new Map([...stockLevels].map((level, index) => [level, index]));
+stockPriority.set('A', stockPriority.get('30,000+')); // Legacy top grade.
 async function loadStock() {
     const response = await fetch('./data/inventory-status.json', {cache:'no-cache'});
     if (!response.ok) throw new Error('Stock HTTP '+response.status);
@@ -10,8 +13,8 @@ async function loadStock() {
     if (new Date(date).toISOString().slice(0,10) !== date) throw new Error('Invalid stock date');
     const items = Object.entries(data.items).map(([part,value]) => [part,typeof value === 'string' ? value :
         data.source === 'ECOUNT' && value?.status === 'in-stock' ? value.stockLevel : null])
-        .filter(([part,level]) => /^[A-Z0-9][A-Z0-9._/+\-]*$/i.test(part) && stockLabels.has(level))
-        .sort(([a,x],[b,y]) => stockLabels.get(y)-stockLabels.get(x) || a.localeCompare(b));
+        .filter(([part,level]) => /^[A-Z0-9][A-Z0-9._/+\-]*$/i.test(part) && stockLevels.has(level))
+        .sort(([a,x],[b,y]) => stockPriority.get(x)-stockPriority.get(y) || a.localeCompare(b));
     return {date,items,levels:new Map(items)};
 }
 function stockText(level) {
