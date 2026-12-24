@@ -1,11 +1,18 @@
 'use strict';
 const MANIFEST_FILE = './data/product-manifest.csv';
+// Use the existing Samsung key in saved searches, public links and inquiries.
+function crossMaker(value = '') {
+    return /^(?:Samsung(?:[ -]*Electro[ -]*Mechanics)?|삼성\s*전기|삼성|SEMCO)$/i.test(value.trim()) ? 'Samsung' : value;
+}
+function makerLabel(value) {
+    return crossMaker(value)==='Samsung' ? tx('삼성전기 (Samsung)','Samsung Electro-Mechanics') : value;
+}
 async function crossIndex() {
     const res = await fetch('./data/cross-v2/index.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('Cross Reference index');
     const index = await res.json();
     if (!Array.isArray(index) || !index.length) throw new Error('Empty index');
-    return index;
+    return index.map(entry=>({...entry,CompetitorManufacturer:crossMaker(entry.CompetitorManufacturer)}));
 }
 async function crossChunks(index, manufacturer, query) {
     const files = index.filter(entry =>
@@ -19,9 +26,9 @@ async function crossChunks(index, manufacturer, query) {
         const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
         if (Array.from(digest, x => x.toString(16).padStart(2, '0')).join('') + '.json' !== entry.file)
             throw new Error('Cross Reference data mismatch');
-        return JSON.parse(new TextDecoder().decode(bytes)).flatMap(([part, candidates]) =>
+        return JSON.parse(new TextDecoder().decode(bytes)).flatMap(([part, candidates, spec]) =>
             candidates.map(PDCCandidate => ({CompetitorManufacturer:entry.CompetitorManufacturer,
-                CompetitorPartNumber:part, PDCCandidate, Status:'Published'})));
+                CompetitorPartNumber:part, PDCCandidate, spec, Status:'Published'})));
     }));
     return rows.flat();
 }
@@ -216,7 +223,7 @@ let queries = saved?.queries || {spec:mode==='cross' ? '' : param('part'), stock
 let pages = saved?.pages || {spec:1,stock:1,cross:1};
 if (!saved && /^[1-9][0-9]{0,4}$/.test(param('page'))) pages[mode] = Number(param('page'));
 let filters = saved?.filters || Object.fromEntries(FILTER_IDS.map(id => [id,param(id)]));
-let maker = saved?.maker ?? param('manufacturer');
+let maker = crossMaker(saved?.maker ?? param('manufacturer'));
 let unsupported = saved?.unsupported || '';
 let pending = saved?.pending || {spec:false,stock:false,cross:false};
 let compared = saved?.compared ?? Boolean(mode==='spec' && param('part') && maker && queries.cross);
@@ -260,7 +267,7 @@ function remember() {
 function options(id, values, selected, all = tx('전체','All')) {
     const select = $(id);
     const list = uniqueSorted(values);
-    select.replaceChildren(new Option(all,'') , ...list.map(v=>new Option(label(v),v)));
+    select.replaceChildren(new Option(all,'') , ...list.map(v=>new Option(id==='manufacturer' ? makerLabel(v) : label(v),v)));
     if (list.includes(selected)) select.value = selected;
     return select.value;
 }
@@ -284,6 +291,20 @@ function refreshFilters() {
         '<button type="button" class="filter-tag" data-remove="'+id+'" aria-label="'+
         esc(label(filters[id])+tx(' 필터 해제',' remove filter'))+'">'+esc(label(filters[id]))+' ×</button>').join('');
     maker = options('manufacturer',refs.map(x=>x.CompetitorManufacturer),maker);
+    updateCrossPlaceholder();
+}
+function updateCrossPlaceholder() {
+    $('competitorPart').placeholder=refs.find(x=>x.CompetitorManufacturer===maker)?.parts[0] || 'CL10B103KB8NNNC';
+}
+// Permit a pasted manufacturer and part number without treating the brand as part of the code.
+function parseCrossInput() {
+    const match=queries.cross.match(/^(Samsung(?:[ -]*Electro[ -]*Mechanics)?|삼성\s*전기|삼성|SEMCO)(?:[\s,·:]+(.*)|$)/i);
+    if (!match || !refs.some(x=>x.CompetitorManufacturer==='Samsung')) return;
+    maker='Samsung';
+    queries.cross=(match[2]||'').trim();
+    $('competitorPart').value=queries.cross;
+    $('manufacturer').value=maker;
+    updateCrossPlaceholder();
 }
 function mapLocation() {
     const requested = {...filters};
@@ -399,15 +420,47 @@ function productRowMarkup(row) {
 function headings() {
     return [tx('품번 및 문의','Part & inquiry'),tx('주요 사양','Specifications'),tx('용도 및 자료','Type & documents'),tx('공개 재고','Listed stock')];
 }
-function crossGroupMarkup({manufacturer,part,candidates}) {
+// Legacy rows contain only a part and PDC IDs. Never infer original specifications from a candidate.
+function sourceSpec(spec) {
+    return ['size','capacitance','ratedVoltage','dielectric','tolerance'].every(key=>
+        typeof spec?.[key]==='string' && spec[key].trim()) ? spec : null;
+}
+function sourceLink(manufacturer,part,spec) {
+    if (!spec?.source || !/^[A-Za-z0-9_-]+$/.test(part)) return '';
+    const url=manufacturer==='Samsung' && /^CL[0-9]{2}[A-Z0-9]{10,11}$/.test(part) ? 'https://product.samsungsem.com/mlcc/'+part.slice(0,14)+'.do' :
+        manufacturer==='Yageo' ? 'https://yageogroup.com/download/specsheet/'+part : '';
+    if (!url || spec.source!==url) return '';
+    return '<a class="document-link" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'" aria-label="'+
+        esc(part+tx(' 제조사 사양서 새 창',' manufacturer specifications (new tab)'))+'">'+tx('원품 사양서','Original part specs')+' ↗</a>';
+}
+function originalMarkup(spec) {
+    if (!spec) return '';
+    const values=[
+        [tx('크기','Size'),spec.size], [tx('용량','Capacitance'),spec.capacitance],
+        [tx('정격전압','Rated voltage'),spec.ratedVoltage], [tx('유전체','Dielectric'),spec.dielectric],
+        [tx('허용오차','Tolerance'),spec.tolerance]
+    ];
+    return '<dl class="cross-original">'+values.map(([name,value])=>
+        '<div><dt>'+name+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
+}
+function aecCandidate(row) {
+    return row.AutomotiveGrade==='AEC-Q200';
+}
+function crossGroupMarkup({manufacturer,part,candidates,spec}) {
     function candidate(row) {
         const q=new URLSearchParams({part:row.PartNumber,manufacturer,competitorPart:part});
         return '<li><div><a class="part-code" href="?'+esc(q.toString())+'">'+esc(row.PartNumber)+'</a>'+
             '<div class="cross-type">'+kind(row)+'</div></div><div>'+shortSpec(row)+'<div class="spec-detail">'+detailsFor(row)+'</div>'+
             docs(row)+'</div><div>'+stockValue(row.PartNumber,manufacturer,part)+inquiryLinks(row.PartNumber,manufacturer,part)+'</div></li>';
     }
-    return '<article class="cross-group"><h3>'+esc(manufacturer)+' · '+esc(part)+'</h3><ul>'+
-        candidates.map(candidate).join('')+'</ul></article>';
+    const firstAEC=(manufacturer==='Yageo' && part.startsWith('AC') || manufacturer==='Samsung' || spec?.automotive===true)
+        && candidates.some(aecCandidate) && candidates.some(row=>!aecCandidate(row));
+    if (firstAEC) candidates.sort((a,b)=>Number(aecCandidate(b))-Number(aecCandidate(a)));
+    const grade=spec?.automotive===true ? ' <span>· '+tx('자동차용','Automotive')+'</span>' : '';
+    const note=firstAEC ? tx(' · AEC-Q200 표기 제품 우선',' · AEC-Q200 listed first') : '';
+    return '<article class="cross-group"><h3><strong>'+esc(makerLabel(manufacturer))+' · '+esc(part)+grade+'</strong>'+
+        sourceLink(manufacturer,part,spec)+'</h3>'+originalMarkup(spec)+
+        '<h4>'+tx('PDC 비교 후보','PDC candidates')+note+'</h4><ul>'+candidates.map(candidate).join('')+'</ul></article>';
 }
 
 function help(part,withReset=false) {
@@ -465,7 +518,7 @@ function specResults(query) {
     const total=rows.length.toLocaleString();
     statusEl.textContent=tx('등록 품번 '+total+'개',total+' catalog parts')+
         (matches.length ? tx(' · FE 참고 규격 '+matches.length+'개',' · '+matches.length+' FE reference ratings') : '')+
-        (compared && query ? tx(' · 비교 품번 ',' · Compared with ')+source.manufacturer+' '+source.competitorPart : '');
+        (compared && query ? tx(' · 비교 품번 ',' · Compared with ')+makerLabel(source.manufacturer)+' '+source.competitorPart : '');
     renderRows(rows);
     if (matches.length) renderFeRanges(matches,Boolean(query || filters.series || filters.subcategory || !rows.length));
 }
@@ -499,9 +552,13 @@ async function crossResults(query,n) {
         const manufacturer=row.CompetitorManufacturer, part=row.CompetitorPartNumber;
         const key=manufacturer+':'+part;
         const product=byPart.get(normalizePart(row.PDCCandidate));
-        if (!product) continue;
+        // Competitors are inputs only. Candidates must resolve to exact, published PDC catalog rows.
+        if (product?.Status!=='Published' || product.Category!=='MLCC' || product.PartNumber!==row.PDCCandidate ||
+            !['','PDC','PROSPERITY DIELECTRICS'].includes((product.Manufacturer||'').trim().toUpperCase())) continue;
         if (!groups.has(key)) groups.set(key,{manufacturer,part,candidates:new Set()});
-        groups.get(key).candidates.add(product);
+        const group=groups.get(key);
+        group.spec ??= sourceSpec(row.spec);
+        group.candidates.add(product);
     }
     const rows=[...groups.values()].map(group=>({...group,candidates:[...group.candidates]}));
     if (!rows.length) {
@@ -514,6 +571,10 @@ async function crossResults(query,n) {
     const total=rows.reduce((sum,g)=>sum+g.candidates.length,0).toLocaleString();
     statusEl.textContent=tx('타사 품번 '+rows.length.toLocaleString()+'개 · 주요 사양이 같은 PDC 후보 '+total+'개. 적용 전에 용도와 인증, 상세 사양을 확인하세요.',
         rows.length.toLocaleString()+' competitor parts · '+total+' PDC candidates with similar key specs. Check the application, approvals and specifications before substitution.');
+    if (rows.some(group=>group.candidates.some(aecCandidate))) {
+        statusEl.textContent+=tx(' 후보의 AEC-Q200 표시는 해당 PDC 제품에만 적용됩니다.',
+            ' Each AEC-Q200 label applies only to the listed PDC part.');
+    }
     renderRows(rows,true);
 }
 async function render(jump=false) {
@@ -577,7 +638,10 @@ function submitSearch(jump=false) {
         if (normalizePart(queries.spec)!==normalizePart(source.part)) compared=false;
         if (jump && mobile.matches) $('catalogFilters').open=false;
     }
-    if (mode==='cross') allCross=true;
+    if (mode==='cross') {
+        parseCrossInput();
+        allCross=true;
+    }
     pages[mode]=1;
     render(jump);
 }
@@ -596,7 +660,7 @@ function events() {
     }
     FILTER_IDS.forEach(id=>$(id).onchange=()=>changeFilter(id));
     $('manufacturer').onchange=()=>{
-        maker=$('manufacturer').value; pages.cross=1; pending.cross=false; allCross=false; render();
+        maker=$('manufacturer').value; updateCrossPlaceholder(); pages.cross=1; pending.cross=false; allCross=false; render();
     };
     $('clearFilters').onclick=resetSpec;
     $('filterSearch').onclick=()=>submitSearch(true);
@@ -616,7 +680,7 @@ function events() {
             else $(data.remove).focus();
         } else if ('reset' in data) resetSpec();
         else if ('clearCross' in data) {
-            maker=''; $('manufacturer').value=''; $('competitorPart').value=''; queries.cross='';
+            maker=''; $('manufacturer').value=''; $('competitorPart').value=''; queries.cross=''; updateCrossPlaceholder();
             pages.cross=1; allCross=false; render(); $('competitorPart').focus();
         }
     });
@@ -657,6 +721,7 @@ async function initSearch() {
     byPart=new Map(catalog.map(row=>[row.key,row]));
     ranges=(await rangeRequest).map(row=>({...row,Category:'MLCC',Series:'FE',SubCategory:'Stacked Capacitors'}));
     facets=catalog.concat(ranges);
+    if (!saved && mode==='cross') parseCrossInput();
     if (saved) refreshFilters(); else mapLocation();
     ready=true;
     await render();
