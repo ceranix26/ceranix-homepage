@@ -189,6 +189,36 @@ html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
  .catalog .product-table td{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Dropdown counts are computed from the rest of the active search. */
+.catalog .catalog-filters{background:#fff}
+.catalog .value-entry{display:flex;gap:6px}
+.catalog .value-entry input{flex:1;min-width:0;font-variant-numeric:tabular-nums}
+.catalog .value-entry .btn{padding:5px 10px;font-size:14px;white-space:nowrap}
+.catalog #findValue{padding-bottom:13px;border-bottom:1px solid var(--line)}
+.catalog #valueHint:not(:empty){font-size:14px;color:#713708;line-height:1.5}
+.catalog #valueHint button{margin:6px 5px 0 0}
+.catalog .needs-check,.catalog .check-note{background:#fff5df;color:#713708;border-color:#e6b861}
+.catalog .check-note{font-size:14px;padding:7px 10px;border-left:3px solid #c58217;border-radius:4px;margin-top:6px;line-height:1.5;overflow-wrap:anywhere}
+.catalog .cross-group li .check-note{grid-column:1/-1}
+.catalog .catalog-filters select{font-variant-numeric:tabular-nums;text-overflow:ellipsis}
+.catalog .catalog-filters option:disabled{color:#737f8d}
+.catalog .filter-tag{max-width:100%;overflow-wrap:anywhere}
+.catalog .recovery{flex-wrap:wrap}
+.catalog #filterCount{font-size:13px;font-weight:700;color:#075c78;margin-inline-start:10px;line-height:1.35}
+@media(min-width:761px){
+ .catalog .catalog-filters{padding:14px}
+ .catalog .catalog-filters select{font-size:15px;padding-inline:7px}
+ .catalog .value-entry input{font-size:14px;padding-inline:7px}
+}
+@media(max-width:760px){
+ .catalog #catalogFilters summary{display:flex;align-items:center;justify-content:space-between;gap:6px;cursor:pointer;line-height:1.4;padding:8px 0}
+ .catalog #catalogFilters summary:after{content:'+';font-size:20px}
+ .catalog #catalogFilters[open] summary:after{content:'−'}
+ .catalog #catalogFilters[open] summary{position:sticky;top:65px;z-index:3;background:#fff;border-bottom:1px solid var(--line)}
+ .catalog #filterCount{margin-inline-start:auto;text-align:right}
+ .catalog .catalog-filters .field{margin-bottom:9px}
+}
 </style>    <link rel="stylesheet" href="/assets/site.css">
     <script src="/assets/site.js"></script>
 </head><body><a class="skip-content" href="#main-content"><span data-lang="ko">본문 바로가기</span><span data-lang="en">Skip to content</span></a>
@@ -225,7 +255,13 @@ html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
 </div>
 <div class="catalog-grid spec-active" id="catalogGrid">
 <details class="catalog-filters" id="catalogFilters" open>
-<summary><span data-lang="ko">검색 필터</span><span data-lang="en">Filters</span></summary>
+<summary><span data-lang="ko">검색 필터</span><span data-lang="en">Filters</span><span id="filterCount" aria-live="polite"></span></summary>
+<form id="findValue" class="field">
+<label for="specValue"><span data-lang="ko">사양값 바로 찾기</span><span data-lang="en">Find a value</span></label>
+<div class="value-entry"><input id="specValue" type="search" maxlength="60" placeholder="10 mΩ, 1 nF, 1 kV" aria-describedby="valueHint">
+<button type="submit" class="btn secondary"><span data-lang="ko">적용</span><span data-lang="en">Set</span></button></div>
+<div role="status" id="valueHint"></div>
+</form>
 <div class="field"><label for="category"><span data-lang="ko">제품군</span><span data-lang="en">Product family</span></label><select id="category"><option value="">All</option></select></div>
 <div class="field"><label for="subcategory"><span data-lang="ko">소분류</span><span data-lang="en">Subcategory</span></label><select id="subcategory"><option value="">All</option></select></div>
 <div class="field"><label for="series"><span data-lang="ko">시리즈</span><span data-lang="en">Series</span></label><select id="series"><option value="">All</option></select></div>
@@ -281,4 +317,4 @@ html[lang=en] .catalog-table td::before{content:attr(data-label-en)}
 </div></section></main>
 <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
 <script src="./featured-stock.js?v=catalog-20261217" defer></script>
-<script src="./data/ceranix-catalog.js?v=20261223a" defer></script></body></html>
+<script src="./data/ceranix-catalog.js?v=20261226b" defer></script></body></html>

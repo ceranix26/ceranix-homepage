@@ -142,6 +142,13 @@
             max-width: 820px
         }
 
+        .approval-note {
+            margin-top: 12px;
+            font-size: 14px;
+            text-wrap: balance;
+            color: #e0efff
+        }
+
         .subtitle-line {
             display: block
         }
@@ -441,32 +448,32 @@
             <div class="container"><span class="eyebrow"><span data-lang="ko">PDC MLCC</span><span data-lang="en">PDC
                         MLCC</span></span>
                 <h1><span data-lang="ko">안전 규격 MLCC</span><span data-lang="en">Safety MLCC</span></h1>
-                <p class="subtitle"><span data-lang="ko">FK Series X1/Y2 · FH Series X2 · 250Vac</span><span
-                        data-lang="en">FK Series X1/Y2 · FH Series X2 · 250Vac</span></p>
+                <p class="subtitle">FK / FH (250 VAC) · FH06 (2,500 VDC)</p>
                 <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
-                <a href="/product-search?category=mlcc&amp;subcategory=Safety"><span data-lang="ko">품번 검색</span><span data-lang="en">Find parts</span> <span aria-hidden="true">→</span></a></div>
+                <a href="/product-search?category=mlcc&amp;subcategory=Safety"><span data-lang="ko">250 VAC 품번 검색</span><span data-lang="en">Find 250 VAC parts</span> <span aria-hidden="true">→</span></a>
+                <a href="/product-search?category=mlcc&amp;series=FH&amp;package=1206" aria-describedby="fh06-approval"><span data-lang="ko">FH06 품번 검색</span><span data-lang="en">Find FH06 parts</span> <span aria-hidden="true">→</span></a></div>
+                <p class="approval-note" id="fh06-approval"><span data-lang="ko">FH06은 적용 전에 품번별 인증 범위를 확인하세요.</span><span
+                        data-lang="en">Check the certification scope for your exact FH06 part number before use.</span></p>
             </div>
         </section>
         <section>
             <div class="container">
                 <h2><span data-lang="ko">제품 소개</span><span data-lang="en">Product Introduction</span></h2>
-                <p class="lead"><span data-lang="ko">PDC FK/FH Series는 서지 및 낙뢰 내성이 필요한 회로를 위한 안전규격 MLCC입니다. FK Series는
-                        X1/Y2 Class, FH Series는 X2 Class에 대응하며, 무연·무카드뮴 친환경 재료와 Ni/Sn 도금 단자를 적용합니다. 일반 안전규격 제품과 자동차용
-                        Soft Termination 안전규격 제품군을 제공합니다.</span><span data-lang="en">PDC FK/FH Series are
-                        safety-certified MLCCs designed for circuits requiring surge or lightning immunity. FK Series
-                        complies with Class X1/Y2 and FH Series with Class X2. They use environmentally friendly lead-
-                        and cadmium-free materials with nickel and pure-tin plated terminations, and are available in
-                        general and automotive soft-termination safety-certified versions.</span></p>
-                <div class="notice"><span data-lang="ko">표준, 인증번호 및 적용 가능한 품번은 시리즈와 사양 조합에 따라 달라질 수 있습니다. 안전규격 회로 적용 전
-                        최신 데이터시트, 인증서 및 개별 품번의 승인 범위를 반드시 확인해야 합니다.</span><span data-lang="en">Applicable standards,
-                        certificate numbers and part numbers can vary by series and specification combination. Verify
-                        the latest datasheet, certificates and approval scope for the selected part number before use in
-                        a safety circuit.</span></div>
+                <p class="lead"><span data-lang="ko">PDC FK와 FH는 서지와 낙뢰에 대비하는 회로에 쓰이는 안전 규격 MLCC입니다.
+                        250 VAC 제품은 FK가 X1/Y2, FH가 X2 등급이며 일반용과 자동차용 소프트 터미네이션 제품이 있습니다.</span><span
+                        data-lang="en">PDC FK and FH safety MLCCs are designed for circuits exposed to surges and lightning.
+                        The 250 VAC range includes FK (X1/Y2) and FH (X2) in standard and automotive soft-termination versions.</span></p>
+                <div class="notice"><span data-lang="ko"><strong>FH06의 정격전압은 2,500 VDC입니다.</strong> 일반용 PDF 6쪽에서
+                        1206 크기, X7R 유전체, UL 62368-1 항목을 확인하세요. FH 250 VAC 제품의 2.5 kV는 임펄스 전압입니다.</span><span data-lang="en"><strong>FH06 is rated at 2,500 VDC.</strong>
+                        See the 1206 X7R column for UL 62368-1 on PDF page 6 of the standard datasheet. For 250 VAC FH parts,
+                        2.5 kV is the impulse voltage.</span></div>
             </div>
         </section>
         <section id="series" class="alt">
             <div class="container">
                 <h2><span data-lang="ko">시리즈 및 인증</span><span data-lang="en">Series and Certifications</span></h2>
+                <p class="lead"><span data-lang="ko">시리즈에 따라 적용 규격과 인증번호가 다릅니다. 설계 전에 최신 데이터시트와 인증서에서 해당 품번의 승인 범위를 확인하세요.</span><span
+                        data-lang="en">Standards and certificate numbers vary by series. Check the latest datasheet and certificates for your part before designing it in.</span></p>
                 <div class="card-grid">
                     <a class="card download-card" download=""
                         href="../../docu/datasheet/MLCC/FKFH_Auto_Series.pdf"><img alt="" aria-hidden="true"
@@ -478,7 +485,7 @@
                                     1808–2220</span></li>
                             <li><span data-lang="ko">유전체: C0G / X7R</span><span data-lang="en">Dielectric: C0G /
                                     X7R</span></li>
-                            <li><span data-lang="ko">정격: 250Vac</span><span data-lang="en">Rating: 250Vac</span></li>
+                            <li><span data-lang="ko">정격: 250 VAC</span><span data-lang="en">Rating: 250 VAC</span></li>
                         </ul>
                         <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
                                 Datasheet</span></span>
@@ -488,18 +495,16 @@
                             class="download-icon" src="../../images/download-button.png" />
                         <h3><span data-lang="ko">FK/FH · 일반용</span><span data-lang="en">FK/FH · Standard</span></h3>
                         <ul>
-                            <li>FK · X1/Y2, FH · X2</li>
-                            <li><span data-lang="ko">크기: 1808~2220</span><span data-lang="en">Case size:
-                                    1808–2220</span></li>
-                            <li><span data-lang="ko">유전체: C0G / X7R</span><span data-lang="en">Dielectric: C0G /
-                                    X7R</span></li>
-                            <li><span data-lang="ko">정격: 250Vac</span><span data-lang="en">Rating: 250Vac</span></li>
+                            <li>FK (X1/Y2) · FH (X2) · 250 VAC</li>
+                            <li>1808–2220 · C0G / X7R</li>
+                            <li><strong>FH06 · 2,500 VDC</strong></li>
+                            <li>1206 · X7R · UL 62368-1</li>
                         </ul>
                         <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
                                 Datasheet</span></span>
                     </a>
                     <article class="card">
-                        <h3><span data-lang="ko">안전규격 승인</span><span data-lang="en">Safety Approvals</span></h3>
+                        <h3><span data-lang="ko">규격 및 인증</span><span data-lang="en">Standards and approvals</span></h3>
                         <ul>
                             <li>EN 60384-14</li>
                             <li>IEC 60384-14</li>
@@ -514,6 +519,7 @@
                                     stability</span></li>
                             <li><span data-lang="ko">소형 크기와 높은 정전용량</span><span data-lang="en">Small size and high
                                     capacitance</span></li>
+                            <li><span data-lang="ko">무연·무카드뮴 소재와 Ni/Sn 도금 단자</span><span data-lang="en">Lead- and cadmium-free materials with Ni/Sn plated terminations</span></li>
                             <li><span data-lang="ko">RoHS 및 Halogen 규격 준수</span><span data-lang="en">RoHS and Halogen
                                     compliant</span></li>
                             <li><span data-lang="ko">자동차용 Soft Termination 모델 제공</span><span data-lang="en">Automotive
@@ -540,11 +546,11 @@
         </section>
         <section class="alt">
             <div class="container">
-                <div class="contact-box"><h2><span data-lang="ko">품번 검색 및 문의</span><span data-lang="en">Find parts or ask a question</span></h2><p><span data-lang="ko">통합 제품 검색에서 FK/FH Series의 상세 품번을 확인하거나, 안전등급, 정격전압, 정전용량, 유전체 및 자동차용 Soft
-                            Termination 요구사항을 보내주시면 후보 선정을 지원합니다.</span><span data-lang="en">Use the integrated search
+                <div class="contact-box"><h2><span data-lang="ko">품번 검색 및 문의</span><span data-lang="en">Find parts or ask a question</span></h2><p><span data-lang="ko">통합 제품 검색에서 FK/FH Series의 상세 품번을 확인하거나, 안전 등급, 정격전압, 정전용량, 유전체와 자동차용 소프트 터미네이션 요구사항을 보내주시면 후보 선정을 지원합니다.</span><span data-lang="en">Use the integrated search
                             to review FK/FH Series part numbers, or send safety class, voltage, capacitance, dielectric
                             and automotive soft-termination requirements for candidate selection support.</span></p>
-<div class="catalog-actions"><a class="btn" href="/product-search?category=mlcc&amp;subcategory=Safety"><span data-lang="ko">등록 품번 확인</span><span data-lang="en">Find listed parts</span></a>
+<div class="catalog-actions"><a class="btn" href="/product-search?category=mlcc&amp;subcategory=Safety"><span data-lang="ko">250 VAC 품번 검색</span><span data-lang="en">Find 250 VAC parts</span></a>
+<a class="btn" href="/product-search?category=mlcc&amp;series=FH&amp;package=1206" aria-describedby="fh06-approval"><span data-lang="ko">FH06 품번 검색</span><span data-lang="en">Find FH06 parts</span></a>
 <a class="btn catalog-alt" href="/?pdcPart=FK%20%2F%20FH%20MLCC&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a></div>
 </div>
             </div>

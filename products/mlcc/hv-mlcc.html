@@ -282,7 +282,7 @@
 
     .cross-grid {
       display: grid;
-      grid-template-columns: 220px 1fr auto;
+      grid-template-columns: 220px minmax(0,1fr) auto auto;
       gap: 12px;
       align-items: end
     }
@@ -468,6 +468,11 @@
     .hv-page .tab {font:inherit;font-size:15px;font-weight:700;min-height:44px}
     .hv-page .tabs {margin-bottom:16px}
     .hv-page .filter-field {grid-template-columns:minmax(0,1fr)}
+    .hv-page .filter-grid {grid-template-columns:216px repeat(5,minmax(0,1fr))}
+    .hv-page [aria-invalid="true"] {border-color:var(--danger)}
+    @media (max-width:1120px) {
+      .hv-page .filter-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+    }
     .hv-page .filter-field label {font-size:14px}
     .hv-page .search-actions button {font-size:15px}
     #product-search,#resultSummary {scroll-margin-top:8px}
@@ -477,7 +482,9 @@
       .hv-links {font-size:14px;gap:0 14px;margin-bottom:5px}
       .hv-page #product-search {padding-top:16px}
       .hv-page .filter-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-      .hv-page .cross-grid {grid-template-columns:minmax(0,1fr)}
+      .hv-page .cross-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hv-page .cross-grid .filter-field {grid-column:1 / -1}
+      .hv-page .cross-grid button {padding-inline:6px}
       .hv-page .tab {font-size:14px;padding:8px 12px;flex:1 1 auto}
       .hv-page .tabs {flex-wrap:nowrap}
       .hv-page .filter-grid select {padding-inline:6px}
@@ -489,11 +496,23 @@
     .hv-pages button:disabled {opacity:.45;cursor:default}
     #results table {min-width:0}
     #results td {padding:10px 8px;overflow-wrap:anywhere}
-    #results .document-link {align-items:center;justify-content:center;background:#006393;min-height:40px;font-size:14px;margin:3px}
+    #results .document-link {align-items:center;justify-content:center;background:#006393;min-height:44px;font-size:14px;margin:3px}
     #results .inquire {color:#004d77;background:#e6f5fd}
     #results th {padding:11px 8px}
-    #results .hv-actions {min-width:164px}
-    @media (max-width:960px) {
+    #results .hv-actions {min-width:190px}
+    #results [data-recover] {margin-bottom:6px}
+    .hv-page button {overflow-wrap:normal}
+    #specCount:not(:empty),#crossCount:not(:empty) {margin-inline-start:4px;white-space:nowrap}
+    #results th {overflow-wrap:normal}
+    @media (max-width:360px) {
+      .hv-page .tab {padding-inline:7px}
+    }
+    .hv-page .filter-field input,.hv-page .filter-field select {font-size:16px}
+    @media (max-width:400px) {
+      .hv-page .cross-grid button {font-size:14px}
+      .hv-page .search-actions .btn {padding-inline:12px}
+    }
+    @media (max-width:1200px) {
       #results table,#results tbody {display:block}
       #results thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
       #results tr {display:grid;grid-template-columns:1fr 1fr;gap:8px;border:1px solid #c2d3e1;padding:12px;border-radius:10px;margin-bottom:14px}
@@ -505,6 +524,8 @@
     }
     @media (max-width:560px) {
       .hero h1 {font-size:30px;word-break:keep-all}
+      .hv-page .filter-field:first-child {grid-column:1 / -1}
+      .hv-page .filter-field:last-child {grid-column:1 / -1}
       .search-panel {padding:14px}
       .hv-pages .btn {padding:0 10px}
     }
@@ -552,29 +573,30 @@
     <section id="product-search" class="alt" aria-labelledby="hv-title">
       <div class="container">
         <div class="hv-links">
-          <p><span data-lang="ko">FM·FV 전용 목록은 통합 검색과 수록 품번이 다를 수 있습니다.</span><span data-lang="en">The FM and FV catalog may list different parts from the main catalog.</span></p>
+          <p><span data-lang="ko">FM·FV 시리즈 참고 목록입니다. 통합 검색과 수록 품번이 다르며, 주문 전 최신 데이터시트와 공급 가능 여부를 확인하세요.</span><span data-lang="en">This FM and FV reference list differs from the main catalog. Confirm specifications and availability before ordering.</span></p>
           <a href="/product-search"><span data-lang="ko">통합 제품 검색</span><span data-lang="en">All products</span></a>
           <a href="high-voltage-mlcc.html#series"><span data-lang="ko">FM·FV 데이터시트</span><span data-lang="en">FM &amp; FV datasheets</span></a>
         </div>
         <div class="search-panel">
-          <div class="tabs"><button class="tab active" type="button" aria-pressed="true" aria-controls="specPane" data-tab="spec"><span data-lang="ko">사양
-                검색</span><span data-lang="en">Specifications</span></button><button class="tab" type="button"
+          <div class="tabs" role="group"><button class="tab active" type="button" aria-pressed="true" aria-controls="specPane" data-tab="spec"><span data-lang="ko">사양
+                검색</span><span data-lang="en">Specs</span></button><button class="tab" type="button"
               aria-pressed="false" aria-controls="crossPane" data-tab="cross"><span data-lang="ko">타사 품번</span><span data-lang="en">Cross reference</span></button></div>
           <div class="tab-pane active" id="specPane">
             <div class="filter-grid">
+              <div class="filter-field"><label for="hvPart"><span data-lang="ko">PDC 전체 품번</span><span data-lang="en">Exact PDC part</span></label>
+                <input id="hvPart" type="search" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="100" placeholder="FV31N101J102PXG"></div>
               <div class="filter-field"><label for="seriesFilter"><span data-lang="ko">시리즈</span><span
                     data-lang="en">Series</span></label><select id="seriesFilter"></select></div>
               <div class="filter-field"><label for="packageFilter"><span data-lang="ko">패키지</span><span
                     data-lang="en">Package</span></label><select id="packageFilter"></select></div>
-              <div class="filter-field"><label for="voltageFilter"><span data-lang="ko">전압</span><span
-                    data-lang="en">Voltage</span></label><select id="voltageFilter"></select></div>
+              <div class="filter-field"><label for="voltageFilter"><span data-lang="ko">정격전압 (DC)</span><span
+                    data-lang="en">DC voltage</span></label><select id="voltageFilter"></select></div>
               <div class="filter-field"><label for="dielectricFilter"><span data-lang="ko">유전체</span><span
                     data-lang="en">Dielectric</span></label><select id="dielectricFilter"></select></div>
-              <div class="filter-field"><label for="capacitanceFilter"><span data-lang="ko">용량</span><span
+              <div class="filter-field"><label for="capacitanceFilter"><span data-lang="ko">정전용량</span><span
                     data-lang="en">Capacitance</span></label><select id="capacitanceFilter"></select></div>
             </div>
-            <div class="search-actions"><button class="btn" type="button" id="specSearch"><span data-lang="ko">제품
-                  검색</span><span data-lang="en">Search Products</span></button><button class="btn secondary"
+            <div class="search-actions"><button class="btn" type="button" id="specSearch"><span data-lang="ko">결과 보기</span><span data-lang="en">View results</span><span id="specCount"></span></button><button class="btn secondary"
                 type="button" id="specReset"><span data-lang="ko">초기화</span><span data-lang="en">Reset</span></button>
             </div>
           </div>
@@ -584,12 +606,12 @@
                     data-lang="en">Manufacturer</span></label><select id="manufacturerFilter"></select></div>
               <div class="filter-field"><label for="competitorPart"><span data-lang="ko">타사 품번</span><span data-lang="en">Competitor Part
                     Number</span></label><input id="competitorPart" maxlength="100" placeholder="GA342DR7GF102KW02"></div><button class="btn"
-                type="button" id="crossSearch"><span data-lang="ko">대체 후보 찾기</span><span data-lang="en">Cross
-                  Search</span></button>
+                type="button" id="crossSearch"><span data-lang="ko">후보 보기</span><span data-lang="en">Show</span><span id="crossCount"></span></button>
+              <button class="btn secondary" type="button" id="crossReset"><span data-lang="ko">초기화</span><span data-lang="en">Reset</span></button>
             </div>
           </div>
           <p role="status" class="status" id="loadStatus"></p>
-          <p id="resultSummary" role="status" tabindex="-1"></p>
+          <p id="resultSummary" role="status" aria-atomic="true" tabindex="-1"></p>
           <div id="results"></div>
           <p class="result-note"><span data-lang="ko">대체 후보는 참고용입니다. 적용 전 최신 데이터시트에서 전기적 특성, DC 바이어스, 온도, 단자 구조와 인증을 확인하세요.</span><span data-lang="en">Cross-references are preliminary candidates. Check electrical characteristics, DC bias, temperature, termination and approvals in the latest datasheet before use.</span> <a class="btn secondary" href="/?pdcPart=FM%20%2F%20FV%20MLCC&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Request technical support</span></a></p>
         </div>
@@ -636,42 +658,216 @@
     function norm(v) { return String(v || '').toUpperCase().replace(/[\s\-_.]/g, '') }
     function unique(rows, key) { return [...new Set(rows.map(r => String(r[key] || '').trim()).filter(Boolean))].sort(window.ceranixCompare) }
     function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
-    function safeUrl(v) { if (!v) return ''; try { const url = new URL(String(v || ''), location.href); return ['http:', 'https:'].includes(url.protocol) ? url.href : '' } catch { return '' } }
-    function optionHTML(values) { return `<option value="">${tr('전체', 'All')}</option>` + values.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join('') }
-    function currentFilters(except = '') { return Object.entries(FILTER_MAP).filter(([key]) => key !== except).reduce((out, [key, id]) => { out[key] = document.getElementById(id).value; return out }, {}) }
-    function applyFilters(rows, filters) { return rows.filter(row => Object.entries(filters).every(([key, value]) => !value || String(row[key] || '') === value)) }
-    function refreshFilters() { Object.entries(FILTER_MAP).forEach(([key, id]) => { const el = document.getElementById(id); const old = el.value; const available = applyFilters(products, currentFilters(key)); el.innerHTML = optionHTML(unique(available, key)); if ([...el.options].some(option => option.value === old)) el.value = old }) }
+    function seriesDocument(row) {
+      const file = '/docu/datasheet/MLCC/' + row.Series + '_Series.pdf';
+      return row.DatasheetURL === file ? file : '';
+    }
 
+    const keys = Object.keys(FILTER_MAP);
+    let active = 'spec';
+    const selections = {spec:null, cross:null};
     const byId = id => document.getElementById(id);
     const pageSize = 24;
     let page = 0;
     let loadFailed = false;
     const partIndex = new Map();
+    const filterValues = new Map();
+
+    // FM/FV Table 6 lists DC ratings. Do not apply this default outside these two series.
+    // Integer digits and a decimal exponent avoid float comparisons and case folding SI prefixes.
+    function physicalKey(key, raw) {
+      const m = key === 'Voltage'
+        ? /^(\d+)(?:\.(\d+))?\s*([mk]?)V(?:\s*[Dd][Cc])?$/.exec(raw)
+        : /^(\d+)(?:\.(\d+))?\s*([pnµμum]?)F$/.exec(raw);
+      if (!m) return null;
+      const digits = (m[1] + (m[2] || '')).replace(/^0+/, '');
+      if (!digits) return null;
+      const base = digits.replace(/0+$/, '');
+      const exponent = {'':0,p:-12,n:-9,u:-6,'µ':-6,'μ':-6,m:-3,k:3}[m[3]];
+      return base + 'e' + (exponent - (m[2] || '').length + digits.length - base.length);
+    }
+    function fromLink(key, value) {
+      if (!value) return '';
+      const values = filterValues.get(key);
+      if (values.includes(value)) return value;
+      if (key === 'Capacitance' || key === 'Voltage') {
+        const token = physicalKey(key, value);
+        return (token && values.find(v => physicalKey(key, v) === token)) || value;
+      }
+      if (key === 'Dielectric' && /^(?:C[0O]G|NP[0O])$/i.test(value)) return 'C0G';
+      return key === 'Package' ? value : value.toUpperCase();
+    }
+    function currentFilters() {
+      return Object.fromEntries(keys.map(key => [key,byId(FILTER_MAP[key]).value]));
+    }
+    function matches(row, selected, except) {
+      return keys.every(key => key === except || !selected[key] || row[key] === selected[key]);
+    }
+    function listedParts() {
+      const part = byId('hvPart').value.trim();
+      if (!part) return products;
+      const item = partIndex.get(norm(part));
+      return item ? [item] : [];
+    }
+    function populate(select, values, selected, counts) {
+      const invalid = selected && !values.includes(selected);
+      const options = [new Option(tr('전체','All'),'')];
+      if (invalid) options.push(new Option(selected + ' (0)',selected));
+      for (const v of values) {
+        const label = counts ? v + ' (' + counts.get(v).toLocaleString() + ')' : v;
+        options.push(new Option(label, v));
+      }
+      select.replaceChildren(...options);
+      select.value = selected;
+      select.setAttribute('aria-invalid',String(Boolean(invalid)));
+    }
+    function refreshFilters(selected = currentFilters()) {
+      const source = listedParts();
+      // A facet depends on the other four, never its own current value.
+      for (const key of keys) {
+        const counts = new Map();
+        for (const row of source) {
+          if (matches(row,selected,key)) counts.set(row[key],(counts.get(row[key]) || 0) + 1);
+        }
+        const values = filterValues.get(key).filter(v => counts.has(v));
+        populate(byId(FILTER_MAP[key]),values,selected[key],counts);
+      }
+    }
+    function refreshMaker(value = byId('manufacturerFilter').value) {
+      const names = unique(crossRows,'CompetitorManufacturer');
+      if (/^(Samsung(?:[ -]*Electro[ -]*Mechanics)?|SEMCO|삼성\s*전기|삼성)$/i.test(value)) value = 'Samsung';
+      populate(byId('manufacturerFilter'),names,names.find(v=>v.toUpperCase()===value.toUpperCase()) || value);
+    }
+    function selectPane(tab) {
+      active = tab;
+      document.querySelectorAll('.tab').forEach(button => {
+        const selected = button.dataset.tab === active;
+        button.classList.toggle('active',selected);
+        button.setAttribute('aria-pressed',String(selected));
+        byId(button.dataset.tab+'Pane').classList.toggle('active',selected);
+      });
+    }
+    function saveSearch(push = false) {
+      if (!products.length) return;
+      const url = new URL(location.href), p = url.searchParams;
+      for (const key of [...keys.map(k=>k.toLowerCase()),'part','mode','competitorPart','manufacturer','page','all']) p.delete(key);
+      const spec = currentFilters(), part = byId('hvPart').value.trim();
+      const manufacturer = byId('manufacturerFilter').value, competitor = byId('competitorPart').value.trim();
+      if (active === 'cross') {
+        p.set('mode','cross');
+        if (manufacturer) p.set('manufacturer',manufacturer);
+        if (competitor) p.set('competitorPart',competitor);
+      } else {
+        for (const key of keys) if (spec[key]) p.set(key.toLowerCase(),spec[key]);
+        if (part) p.set('part',part);
+        if (lastResultMode === 'products' && !part && !Object.values(spec).some(Boolean)) p.set('all','1');
+      }
+      if (page) p.set('page',String(page+1));
+      if (p.has('lang') || root.lang === 'en') p.set('lang',root.lang);
+      const hv = {spec,part,manufacturer,competitor,selections:{...selections},scroll:scrollY};
+      try {
+        const method = push && location.href !== url.href ? 'pushState' : 'replaceState';
+        history[method]({...history.state,hv},'',url);
+      } catch { /* Filtering still works if history access is restricted. */ }
+    }
+    function restoreSearch() {
+      const saved = history.state?.hv;
+      const p = new URLSearchParams(location.search);
+      // Do not arbitrarily select one of two conflicting values in a shared link.
+      const read = k => [...new Set(p.getAll(k).map(v=>v.trim()).filter(Boolean))].join(' / ');
+      const cross = read('mode')==='cross' || (!read('mode') && (read('competitorPart') || read('manufacturer')));
+      selectPane(cross ? 'cross' : 'spec');
+      const selected = Object.fromEntries(keys.map(k => [k, fromLink(k,cross ? saved?.spec[k] : read(k.toLowerCase()))]));
+      byId('hvPart').value = cross ? saved?.part || '' : read('part');
+      byId('competitorPart').value = cross ? read('competitorPart') : saved?.competitor || '';
+      refreshMaker(cross ? read('manufacturer') : saved?.manufacturer || '');
+      refreshFilters(selected);
+      Object.assign(selections,{spec:null,cross:null},saved?.selections);
+      const find = cross ? byId('manufacturerFilter').value || byId('competitorPart').value
+        : byId('hvPart').value || Object.values(selected).some(Boolean) || read('all')==='1';
+      selections[active] = find ? Math.max(0,Number(read('page'))-1 || 0) : null;
+      showSelection();
+      saveSearch();
+      if (saved?.scroll) requestAnimationFrame(()=>scrollTo({top:saved.scroll,behavior:'instant'}));
+    }
+    function showSelection() {
+      const requested = selections[active];
+      if (requested === null) {
+        lastResultMode = 'empty';
+        lastRows = [];
+      } else if (active === 'spec') {
+        const selected = currentFilters();
+        lastResultMode = 'products';
+        lastRows = listedParts().filter(row => matches(row,selected));
+      } else {
+        const manufacturer = byId('manufacturerFilter').value;
+        const text = byId('competitorPart').value.trim(), query = norm(text);
+        lastResultMode = 'cross';
+        lastRows = crossRows.filter(row =>
+          (!manufacturer || row.CompetitorManufacturer === manufacturer) &&
+          (!text || (query && norm(row.CompetitorPartNumber).includes(query))));
+        const exact = lastRows.filter(row => norm(row.CompetitorPartNumber) === query);
+        if (exact.length) lastRows = exact;
+      }
+      page = Math.min(Number.isSafeInteger(requested) ? requested : 0,Math.max(0,Math.ceil(lastRows.length/pageSize)-1));
+      if (requested !== null) selections[active] = page;
+      renderLastResult();
+    }
+    function jumpToResults() {
+      byId('resultSummary').focus({preventScroll:true});
+      byId('resultSummary').scrollIntoView({block:'start'});
+    }
+    function updateSearch(jump = false, push = true) {
+      if (!products.length) return;
+      if (active === 'spec') {
+        refreshFilters();
+        selections.spec = jump || byId('hvPart').value.trim() || Object.values(currentFilters()).some(Boolean) ? 0 : null;
+      } else {
+        if (byId('manufacturerFilter').getAttribute('aria-invalid') === 'true') refreshMaker();
+        selections.cross = byId('manufacturerFilter').value || byId('competitorPart').value.trim() ? 0 : null;
+      }
+      showSelection();
+      saveSearch(push);
+      if (jump && selections[active] !== null) jumpToResults();
+      else if (jump) byId('competitorPart').focus();
+    }
 
     function renderLastResult() {
       const summary = byId('resultSummary');
       const target = byId('results');
       const cross = lastResultMode === 'cross';
+      byId(active+'Count').textContent = lastResultMode==='empty' ? '' : ' (' + lastRows.length.toLocaleString() + ')';
+      byId('hvPart').setAttribute('aria-invalid',String(Boolean(byId('hvPart').value.trim() && !listedParts().length)));
       if (lastResultMode === 'empty') {
         summary.textContent = byId('crossPane').classList.contains('active')
           ? tr('제조사를 선택하거나 타사 품번을 입력하세요.', 'Choose a manufacturer or enter a competitor part number.')
-          : tr('원하는 사양을 선택한 뒤 제품 검색을 누르세요.', 'Choose specifications and select Search Products.');
+          : tr('품번을 입력하거나 사양을 선택하세요. 괄호 안 숫자는 조건에 맞는 품번 수입니다.', 'Enter a full part number or select specifications. Counts in parentheses show matching parts.');
         target.replaceChildren();
         return;
       }
       if (!lastRows.length) {
+        const search = new URL('/product-search',location.origin);
+        if (cross) {
+          search.searchParams.set('mode','cross');
+          if (byId('competitorPart').value.trim()) search.searchParams.set('competitorPart',byId('competitorPart').value.trim());
+          if (byId('manufacturerFilter').value) search.searchParams.set('manufacturer',byId('manufacturerFilter').value);
+        } else if (byId('hvPart').value.trim()) {
+          search.searchParams.set('part',byId('hvPart').value.trim());
+        }
         summary.textContent = tr('일치하는 품번이 없습니다. 조건을 줄이거나 통합 제품 검색을 이용하세요.', 'No matching parts. Try fewer filters or the main catalog.');
-        target.innerHTML = '<a class="btn secondary" href="/product-search">' + tr('통합 제품 검색', 'Search all products') + '</a>';
+        target.innerHTML = '<button class="btn secondary" type="button" data-recover>' + tr('검색 초기화','Reset search') + '</button> ' +
+          '<a class="btn secondary" href="' + escapeHtml(search.href) + '">' + tr('통합 제품 검색', 'Search all products') + '</a>';
         return;
       }
+      const pages = Math.ceil(lastRows.length/pageSize);
       const start = page * pageSize;
       const visible = lastRows.slice(start, start + pageSize);
       const count = lastRows.length.toLocaleString();
-      summary.textContent = tr('검색 결과 ' + count + '건', count + ' results') + ' · ' + (start + 1) + '–' + (start + visible.length);
+      summary.textContent = tr('검색 결과 ' + count + '건', count + (lastRows.length === 1 ? ' result' : ' results')) + (pages > 1 ? ' · ' + (start + 1) + '–' + (start + visible.length) : '');
       const labels = [
         ...(cross ? [tr('제조사', 'Manufacturer'),tr('타사 품번', 'Competitor part')] : []),
         cross ? tr('PDC 후보', 'PDC candidate') : tr('PDC 품번', 'PDC part'),
-        tr('시리즈', 'Series'), tr('패키지', 'Package'), tr('전압', 'Voltage'), tr('정전용량', 'Capacitance'),
+        tr('시리즈', 'Series'), tr('패키지', 'Package'), tr('정격전압 (DC)', 'DC voltage'), tr('정전용량', 'Capacitance'),
         tr('유전체', 'Dielectric'), tr('허용오차', 'Tolerance'), tr('자료·문의', 'Documents &amp; inquiries')
       ];
       const body = visible.map(row => {
@@ -682,8 +878,11 @@
           params.set('manufacturer',row.CompetitorManufacturer);
           params.set('competitorPart',row.CompetitorPartNumber);
         }
-        const url = safeUrl(data.DatasheetURL);
+        const url = seriesDocument(data);
+        const quote = new URLSearchParams(params);
+        quote.set('inquiry','Quotation');
         const actions = (url ? '<a class="document-link" download aria-label="' + escapeHtml(part) + ' PDF" href="' + escapeHtml(url) + '">PDF ↓</a>' : '')
+          + '<a class="document-link inquire" aria-label="' + escapeHtml(part) + tr(' 견적 문의',' request a quote') + '" href="/?' + escapeHtml(quote.toString()) + '#contact">' + tr('견적 문의','Quote') + '</a>'
           + '<a class="document-link inquire" aria-label="' + escapeHtml(part) + tr(' 기술 문의',' technical inquiry') + '" href="/?' + escapeHtml(params.toString()) + '#contact">' + tr('기술 문의','Ask us') + '</a>';
         const fields = [...(cross ? [row.CompetitorManufacturer,row.CompetitorPartNumber] : []),
           part, data.Series,data.Package,data.Voltage,data.Capacitance,data.Dielectric,data.Tolerance];
@@ -691,20 +890,23 @@
           '<td class="' + (v === part || (cross && i===1) ? 'part' : '') + '" data-label="' + labels[i] + '">' + escapeHtml(v || '—') + '</td>'
         ).join('') + '<td class="hv-actions" data-label="' + labels.at(-1) + '">' + actions + '</td></tr>';
       }).join('');
-      const pages = Math.ceil(lastRows.length / pageSize);
       const pager = pages > 1 ? '<div class="hv-pages"><button type="button" class="btn secondary" data-step="-1" ' +
         (page === 0 ? 'disabled' : '') + '>' + tr('이전','Prev') + '</button>' + (page + 1) + ' / ' + pages +
         '<button type="button" class="btn secondary" data-step="1" ' + (page + 1 >= pages ? 'disabled' : '') + '>' + tr('다음','Next') + '</button></div>' : '';
-      target.innerHTML = '<div class="table-wrap"><table><thead><tr>' + labels.map(t => '<th scope="col">' + t + '</th>').join('') +
+      target.innerHTML = '<div class="table-wrap"><table aria-describedby="resultSummary"><thead><tr>' + labels.map(t => '<th scope="col">' + t + '</th>').join('') +
         '</tr></thead><tbody>' + body + '</tbody></table></div>' + pager;
     }
     byId('results').addEventListener('click',event => {
+      if (event.target.closest('[data-recover]')) {
+        byId(active+'Reset').click();
+        return;
+      }
       const button = event.target.closest('button[data-step]');
       if (!button || button.disabled) return;
-      page += Number(button.dataset.step);
-      selections[lastResultMode==='cross'?'cross':'spec'] = page;
-      renderLastResult();
-      byId('resultSummary').focus();
+      selections[active] = page + Number(button.dataset.step);
+      showSelection();
+      saveSearch(true);
+      jumpToResults();
     });
     function updateStatus() {
       byId('loadStatus').textContent = loadFailed
@@ -713,99 +915,94 @@
           ? tr('FM·FV 품번 ' + products.length.toLocaleString() + '개', products.length.toLocaleString() + ' FM and FV parts')
           : tr('제품 정보를 불러오는 중입니다.', 'Loading product data.');
     }
+    function enableSearch(enabled) {
+      document.querySelectorAll('.tab-pane input,.tab-pane select,.tab-pane button,.tab').forEach(el=>el.disabled = !enabled);
+    }
     async function loadCatalog() {
-      updateStatus();
       try {
         const response = await fetch(DATA_FILE, { cache: 'no-cache' });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (!response.ok) throw new Error('HTTP '+response.status);
         const catalog = await response.json();
-        if (!Array.isArray(catalog.products) || !catalog.products.length || !Array.isArray(catalog.crossReferences)) {
+        if (!Array.isArray(catalog.products) || !Array.isArray(catalog.crossReferences)) {
           throw new Error('Invalid high-voltage MLCC catalog');
         }
-        products = catalog.products;
-        products.forEach(p => partIndex.set(norm(p.PartNumber),p));
-        byId('specSearch').disabled = byId('crossSearch').disabled = false;
-        crossRows = catalog.crossReferences;
-        refreshFilters();
-        document.getElementById('manufacturerFilter').innerHTML = optionHTML(unique(crossRows, 'CompetitorManufacturer'));
-
-        updateStatus();
-        renderLastResult();
+        // This static series list has no general approval flag. Keep its scope local.
+        products = catalog.products.filter(p => (!('Status' in p) || p.Status === 'Published') &&
+          ['FM','FV'].includes(p.Series) && p.PartNumber?.startsWith(p.Series));
+        if (!products.length) throw new Error('Empty series catalog');
+        for (const row of products) {
+          const key = norm(row.PartNumber);
+          if (partIndex.has(key)) throw new Error('Duplicate part number');
+          partIndex.set(key,row);
+        }
+        crossRows = catalog.crossReferences.filter(r => r.ReviewStatus === 'SourceVerified' &&
+          r.MatchType === 'FiveSpecMatch' && r.PDCCandidate && partIndex.get(norm(r.PDCCandidate))?.PartNumber === r.PDCCandidate);
+        for (const key of keys) filterValues.set(key,unique(products,key));
+        restoreSearch();
+        enableSearch(true);
       } catch (error) {
-
-        loadFailed = true; updateStatus();
+        loadFailed = true;
+        products = [];
+        byId('resultSummary').textContent = '';
+        byId('results').replaceChildren();
         console.error(error);
       }
+      updateStatus();
     }
-    const selections = {spec:null, cross:null};
-    function clearSelection(tab) {
-      selections[tab] = null;
-      lastRows = [];
-      lastResultMode = 'empty';
-      page = 0;
-      renderLastResult();
-    }
-    function runSearch(tab, jump=true) {
-      const manufacturer = byId('manufacturerFilter').value;
-      const query = norm(byId('competitorPart').value);
-      if (tab === 'cross' && !manufacturer && !query) {
-        clearSelection('cross');
-        byId('competitorPart').focus();
-        return;
-      }
-      page = jump ? 0 : selections[tab] || 0;
-      selections[tab] = page;
-      lastResultMode = tab === 'cross' ? 'cross' : 'products';
-      lastRows = tab === 'cross' ? crossRows.filter(r =>
-        (!manufacturer || String(r.CompetitorManufacturer || '') === manufacturer) &&
-        (!query || norm(r.CompetitorPartNumber).includes(query) || norm(r.NormalizedCompetitorPart).includes(query))
-      ) : applyFilters(products, currentFilters());
-      renderLastResult();
-      if (jump) {
-        byId('resultSummary').focus({preventScroll:true});
-        byId('resultSummary').scrollIntoView({block:'start'});
-      }
-    }
-    Object.values(FILTER_MAP).forEach(id => byId(id).addEventListener('change', () => {
-      refreshFilters();
-      clearSelection('spec');
-    }));
-    byId('specSearch').addEventListener('click', () => runSearch('spec'));
-    byId('specReset').addEventListener('click', () => {
-      Object.values(FILTER_MAP).forEach(id => byId(id).value = '');
-      refreshFilters();
-      clearSelection('spec');
-      byId('seriesFilter').focus();
-    });
-    byId('crossSearch').addEventListener('click', () => runSearch('cross'));
-    byId('manufacturerFilter').addEventListener('change', () => clearSelection('cross'));
-    byId('competitorPart').addEventListener('input', () => clearSelection('cross'));
-    byId('competitorPart').addEventListener('keydown', event => {
-      if (event.key === 'Enter' && !event.isComposing) byId('crossSearch').click();
-    });
-    document.querySelectorAll('.tab').forEach(button => button.addEventListener('click', () => {
-      const tab = button.dataset.tab;
-      document.querySelectorAll('.tab').forEach(x => {
-        x.classList.toggle('active',x === button);
-        x.setAttribute('aria-pressed',String(x === button));
-        byId(x.dataset.tab + 'Pane').classList.toggle('active',x === button);
+    for (const id of Object.values(FILTER_MAP)) byId(id).addEventListener('change',()=>updateSearch());
+    byId('manufacturerFilter').addEventListener('change',()=>updateSearch());
+    for (const id of ['hvPart','competitorPart']) {
+      const input = byId(id);
+      input.addEventListener('input',()=>updateSearch(false,false));
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.isComposing) updateSearch(true);
       });
-      if (selections[tab] === null) clearSelection(tab);
-      else runSearch(tab,false);
+    }
+    for (const tab of ['spec','cross']) {
+      byId(tab+'Search').addEventListener('click',()=>updateSearch(true));
+      byId(tab+'Reset').addEventListener('click',()=>{
+        if (tab === 'spec') {
+          for (const id of Object.values(FILTER_MAP)) byId(id).value = '';
+          byId('hvPart').value = '';
+        } else {
+          byId('manufacturerFilter').value = byId('competitorPart').value = '';
+          refreshMaker();
+        }
+        updateSearch();
+        byId(tab==='spec'?'seriesFilter':'manufacturerFilter').focus();
+      });
+    }
+    document.querySelectorAll('.tab').forEach(button=>button.addEventListener('click',()=>{
+      selectPane(button.dataset.tab);
+      showSelection();
+      saveSearch(true);
     }));
-    function setLanguage(lang) { root.lang = lang === 'en' ? 'en' : 'ko'; document.title = root.lang === 'en' ? "FM & FV Series Search | CERANIX" : "FM·FV 전용 사양 검색 | 세라닉스";  langButtons.forEach(button => button.classList.toggle('active', button.dataset.setLang === root.lang)); window.ceranixLanguage?.write(root.lang); if (products.length) {
+    function setLanguage(lang) {
+      root.lang = lang === 'en' ? 'en' : 'ko';
+      document.title = tr('FM·FV 전용 사양 검색 | 세라닉스','FM & FV Series Search | CERANIX');
+      langButtons.forEach(button => {
+        const selected = button.dataset.setLang === root.lang;
+        button.classList.toggle('active',selected);
+        button.setAttribute('aria-pressed',String(selected));
+      });
+      document.querySelector('.tabs').setAttribute('aria-label',tr('검색 방법','Search mode'));
+      window.ceranixLanguage?.write(root.lang);
+      if (products.length) {
         refreshFilters();
-        const select = byId('manufacturerFilter');
-        const value = select.value;
-        select.innerHTML = optionHTML(unique(crossRows, 'CompetitorManufacturer'));
-        select.value = value;
+        refreshMaker();
+        renderLastResult();
+        saveSearch();
       }
       updateStatus();
-      renderLastResult() }
-    langButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.setLang)));
-    setLanguage(window.ceranixLanguage?.read() || 'ko');
-    byId('specSearch').disabled = byId('crossSearch').disabled = true;
+    }
+    langButtons.forEach(button => button.addEventListener('click',()=>setLanguage(button.dataset.setLang)));
+    addEventListener('popstate',()=>{if (products.length) requestAnimationFrame(restoreSearch);});
+    addEventListener('pagehide',()=>saveSearch());
+    document.addEventListener('click',e=>{if (e.target.closest('a[href]')) saveSearch();},true);
+    setLanguage(new URLSearchParams(location.search).get('lang') || window.ceranixLanguage?.read() || 'ko');
+    enableSearch(false);
     loadCatalog();
+
   </script>
 </body>
 

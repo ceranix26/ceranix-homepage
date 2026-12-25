@@ -120,12 +120,12 @@ async function loadProductFile(fileName) {
     if (!fileCache.has(fileName)) {
         fileCache.set(fileName, fetchCSV(`./data/${fileName}`).then(rows => rows.map(row => {
             const primary = row.PrimarySpec || '';
-            const dielectric = primary.match(/\b(?:C0G|NP0|NPO|[XYZ]\d[A-Z])\b/i)?.[0]?.toUpperCase();
-            const tolerance = primary.match(/(?:-\d+(?:\.\d+)?%?\s*(?:\/|~)\s*\+\d+(?:\.\d+)?%|±\s*\d+(?:\.\d+)?\s*(?:%|pF|nF|µF|nH|µH))/i)?.[0];
+            const dielectric = primary.match(/\b(?:C[0O]G|NP0|NPO|[XYZ]\d[A-Z])\b/i)?.[0]?.toUpperCase();
+            const tolerance = primary.match(/(?:-\d+(?:\.\d+)?%?\s*(?:\/|~)\s*\+\d+(?:\.\d+)?%|±\s*\d+(?:\.\d+)?\s*(?:%|pF|nF|[uµμ]F|nH|[uµμ]H))/i)?.[0];
             return {...row, Package: normalizePackage(row.Package),
-                Inductance: (row.Inductance || '').replace(/\buH\b/g, 'µH'),
-                Dielectric: row.Dielectric || (dielectric === 'NP0' || dielectric === 'NPO' ? 'C0G' : dielectric || ''),
-                Tolerance: row.Tolerance || tolerance || ''};
+                Inductance: (row.Inductance || '').replace(/[μu]H\b/g, 'µH'),
+                Dielectric: row.Dielectric || (/^(?:NP[0O]|COG)$/.test(dielectric) ? 'C0G' : dielectric || ''),
+                Tolerance: (row.Tolerance || tolerance || '').replace(/[μu]([FH])$/,'µ$1')};
         })).catch(error => {
             fileCache.delete(fileName);
             throw error;
@@ -210,6 +210,226 @@ const terms = {
 };
 const label = value => root.lang === 'ko' && Object.hasOwn(terms,value) ? terms[value] : value;
 const slug = value => String(value).trim().toLowerCase().replace(/[\s_-]+/g,'-');
+// Keep category slugs separate from case-sensitive SI prefixes. Only a small set
+// of distinct labels is parsed; raw part numbers and catalog strings stay intact.
+const SI_SHIFT = {p:-12,n:-9,u:-6,m:-3,'':0,k:3,M:6};
+const dimensions = {F:'capacitance',H:'inductance','Ω':'resistance',V:'voltage'};
+const electrical = ['voltage','capacitance','inductance','resistance','tolerance'];
+function decimalRatio(text, prefix='') {
+    const [number,den='1']=text.split('/');
+    const [a,b='']=number.split('.');
+    let numerator=BigInt(a+b), denominator=BigInt(den);
+    if (!denominator) return null;
+    const shift=SI_SHIFT[prefix]-b.length;
+    if (shift>0) numerator*=10n**BigInt(shift);
+    else denominator*=10n**BigInt(-shift);
+    let x=numerator, y=denominator;
+    while (y) [x,y]=[y,x%y];
+    return String(numerator/x)+'/'+String(denominator/x);
+}
+function measurement(id, raw) {
+    if(typeof raw!=='string' || raw.length>100) return null;
+    const s=raw.trim().replace(/([fhv])(?=\s*(?:[da]c)?$)/i,c=>c.toUpperCase()).replace(/[µμ]/g,'u').replace(/(?:ohms?|옴|Ω)$/i,'Ω');
+    if (!s || s.length>80) return null;
+    if (id==='tolerance') {
+        const pair=/^-(\d+(?:\.\d+)?)%?\s*[/~]\s*\+(\d+(?:\.\d+)?)%$/.exec(s);
+        if (pair) return {key:'asym:'+decimalRatio(pair[1])+':'+decimalRatio(pair[2]),group:3,amount:Number(pair[1])};
+        const t=/^(?:±|\+\/-)?\s*(\d+(?:\.\d+)?)\s*(%|[pnum]?[FH])$/.exec(s);
+        if (!t) return null;
+        if (t[2]==='%') return {key:'pct:'+decimalRatio(t[1]),group:0,amount:Number(t[1])};
+        const abs=measurement(dimensions[t[2].at(-1)],t[1]+t[2]);
+        return abs && {...abs,group:t[2].endsWith('F')?1:2};
+    }
+    const m=/^(\d+(?:\.\d+)?(?:\/\d+)?)\s*([pnumkM]?)([FHΩV])(?:\s*([dDaA][cC]))?$/.exec(s);
+    if (!m || dimensions[m[3]]!==id || (m[4] && id!=='voltage')) return null;
+    if (!({V:'mk',F:'pnum',H:'pnum','Ω':'mkM'})[m[3]].includes(m[2])) return null;
+    if (m[1].includes('/') && id!=='resistance') return null;
+    const ratio=decimalRatio(m[1],m[2]);
+    if (!ratio || (ratio==='0/1' && id!=='resistance')) return null;
+    const kind=(m[4]||'').toUpperCase(), [n,d]=ratio.split('/');
+    return {key:m[3]+kind+':'+ratio,kind,ratio,group:0,amount:Number(n)/Number(d)};
+}
+function valueKey(id,raw) {
+    if (electrical.includes(id)) return measurement(id,raw)?.key ?? 'raw:'+raw;
+    if (id==='dielectric' && /^(?:C[0O]G|NP[0O])$/i.test(raw)) return 'c0g';
+    return id==='package' ? normalizePackage(raw.toUpperCase()) : slug(raw);
+}
+function orderValues(id,values) {
+    const parsed=new Map(values.map(v=>[v,measurement(id,v)]));
+    return values.sort((a,b)=>{
+        const left=parsed.get(a),right=parsed.get(b);
+        if (left && right) return left.group-right.group || left.amount-right.amount || window.ceranixCompare(a,b);
+        return window.ceranixCompare(a,b);
+    });
+}
+
+// Each value owns a bit per catalog or FE row. Count matches against the other
+// active filters without rescanning the catalog once per option.
+const lists=new Map();
+let words=0, allBits, productBits, emptyBits, selectedBits;
+function setBit(mask,i) { mask[i>>>5]|=1<<(i&31); }
+function hasBit(mask,i) { return mask[i>>>5] & (1<<(i&31)); }
+function buildFilters() {
+    lists.clear();
+    words=Math.ceil(facets.length/32);
+    allBits=new Uint32Array(words); productBits=new Uint32Array(words); emptyBits=new Uint32Array(words);
+    for(let i=0;i<facets.length;i++) {
+        setBit(allBits,i);
+        if(i<catalog.length) setBit(productBits,i);
+    }
+    for (const id of FILTER_IDS) {
+        const masks=new Map(), aliases=new Map(), labels=new Map();
+        function add(value,i) {
+            if(!value) return;
+            let mask=masks.get(value);
+            if(!mask) {
+                const key=valueKey(id,value);
+                if(!labels.has(key)) labels.set(key,value);
+                const canonical=labels.get(key);
+                aliases.set(value,canonical);
+                mask=masks.get(canonical) || new Uint32Array(words);
+                masks.set(value,mask);
+            }
+            setBit(mask,i);
+        }
+        for (let i=0;i<facets.length;i++) {
+            const r=facets[i];
+            add(r[FIELDS[id]],i);
+            if(id==='subcategory'){
+                if(/^Safety X/.test(r.SubCategory)) add('Safety',i);
+                if(r.sense) add('Current Sense',i);
+            }
+        }
+        lists.set(id,{masks,aliases,labels,values:orderValues(id,[...labels.values()])});
+    }
+}
+function resolveFilter(id,raw) {
+    if(!raw) return '';
+    const {aliases,labels}=lists.get(id);
+    const exact=aliases.get(raw) || labels.get(valueKey(id,raw));
+    if(exact) return exact;
+    // Only the FM/FV manufacturer tables explicitly establish a DC scope.
+    if(id==='voltage' && ['FM','FV'].includes(filters.series) && measurement(id,raw)?.kind==='') {
+        return labels.get(valueKey(id,raw+'DC')) || '';
+    }
+    return '';
+}
+function bitCount(n) {
+    n-= (n>>>1)&0x55555555;
+    n=(n&0x33333333)+((n>>>2)&0x33333333);
+    return (((n+(n>>>4))&0x0f0f0f0f)*0x01010101)>>>24;
+}
+function intersections(a,b) {
+    let count=0,ref=0;
+    for(let i=0;i<words;i++) {
+        const word=a[i]&b[i];
+        if(!word) continue;
+        if(i<(catalog.length>>>5)) count+=bitCount(word);
+        else {
+            count+=bitCount(word&productBits[i]);
+            ref+=bitCount(word&~productBits[i]);
+        }
+    }
+    return [count,ref];
+}
+function intersect(a,b) {
+    const out=a.slice();
+    for(let i=0;i<words;i++) out[i]&=b[i];
+    return out;
+}
+function searchMask() {
+    if(!queries.spec || pending.spec) return allBits;
+    const q=normalizePart(queries.spec),pattern=feSearchPattern(queries.spec);
+    const mask=new Uint32Array(words);
+    if(q) {
+        catalog.forEach((row,i)=>{if(row.key.includes(q)) setBit(mask,i);});
+        ranges.forEach((row,i)=>{if(matchesFeRange(row,pattern)) setBit(mask,catalog.length+i);});
+    }
+    return mask;
+}
+function countLabel(n,fe) {
+    return (n||!fe?n.toLocaleString():'')+(fe?(n?' + ':'')+'FE '+fe:'');
+}
+function countText(n,fe) {
+    return tx('품번 '+n.toLocaleString()+'개',n.toLocaleString()+' parts')+(fe?' · FE '+fe:'');
+}
+
+
+// Manufacturer ordering tables take precedence over generic suffix keys.
+// Keep the SKU searchable while the two code/table conflicts are reviewed.
+function applyPartNotes(row) {
+    const part=row.PartNumber;
+    if (part==='0402CP-2N4J-LRH' || part==='CSN054D-470L-LRH') {
+        row.pendingTolerance=row.Tolerance;
+        row.checkTolerance=true;
+        row.Tolerance='';
+    }
+    if (part==='0402CP-4N3W-LRH') row.Tolerance='±0.5 nH'; // 0402CP Rev.N, p.2
+    if (part==='FCF02JV-000' || part==='FCF06JT-000') {
+        row.jumperAmps=part==='FCF02JV-000'?1:2; // FCF Rev.18.0, p.3
+        row.Tolerance='';
+    }
+    if(row.Series==='FH' && row.Package==='1206' && row.Voltage==='2500 VDC' && !row.SafetyClass) {
+        row.SubCategory='FH 2500 VDC';
+        row.checkSafety=true;
+    }
+    if(row.Series==='FBF' && row.Category==='Chip Resistors' && row.SubCategory==='High Power') row.sense=true;
+}
+function checkNote(row) {
+    let note='';
+    if(row.checkTolerance) note=tx('허용오차 코드 확인 필요 · 제조사 규격표의 해당 행과 다릅니다. 주문 전에 문의해 주세요.',
+        'Verify the tolerance code before ordering. It differs from the manufacturer’s row for this value.');
+    if(row.checkSafety) note=tx('인증 범위 확인 필요 · 250 VAC X2 조건으로 사용하기 전에 개별 승인을 확인하세요.',
+        'Verify approval for this part before considering it for a 250 VAC X2 application.');
+    return note?'<div class="check-note">'+note+'</div>':'';
+}
+function verifiedSupplement(source,part,spec) {
+    return source.datasheet==='docu/datasheet/MLCC/FV_Series.pdf' &&
+        /^[a-f0-9]{64}$/.test(source.sourceSha256||'') && source.sourceRevision &&
+        /^FV[A-Z0-9]+$/.test(part) && spec?.verified===true && Number.isInteger(spec.sourcePage) &&
+        spec.sourcePage>0 && /^\d{4}$/.test(spec.Package) && /^(?:X7R|C0G)$/.test(spec.Dielectric) &&
+        measurement('voltage',spec.Voltage||'')?.kind==='DC' &&
+        measurement('capacitance',spec.Capacitance||'') && measurement('tolerance',spec.Tolerance||'');
+}
+function eligibleCatalog(chunks,source) {
+    const items=new Map(),conflicts=new Set();
+    for(const rows of chunks) for(const row of rows) {
+        const part=row.PartNumber;
+        if(row.Status!=='Published' || !part || conflicts.has(part)) continue;
+        const prior=items.get(part);
+        if(prior && JSON.stringify(prior)!==JSON.stringify(row)) {
+            items.delete(part); conflicts.add(part); partial=true;
+        } else if(!prior) items.set(part,row);
+    }
+    for(const [part,r] of Object.entries(source?.items||{})) {
+        if(conflicts.has(part)) continue;
+        if(!verifiedSupplement(source,part,r)) {partial=true; continue;}
+        const prior=items.get(part);
+        if(prior) {
+            if(['package','voltage','capacitance','dielectric','tolerance'].some(id=>
+                valueKey(id,prior[FIELDS[id]]||'')!==valueKey(id,r[FIELDS[id]]||''))) {
+                items.delete(part); partial=true;
+            }
+            continue;
+        }
+        // A verified specification survives inventory updates. It does not
+        // authorize a new automated CrossRef mapping.
+        const {Package,Capacitance,Voltage,Dielectric,Tolerance,PrimarySpec,sourcePage}=r;
+        items.set(part,{Package,Capacitance,Voltage,Dielectric,Tolerance,PrimarySpec,sourcePage,
+            PartNumber:part,Category:'MLCC',SubCategory:'High Voltage',Series:'FV',supplement:true});
+    }
+    for(const r of items.values()) applyPartNotes(r);
+    return [...items.values()];
+}
+function lookupOriginal(part) {
+    const product=byPart.get(normalizePart(part));
+    return product?.PartNumber===part ? product : null;
+}
+function stockOnlyRow(part) {
+    return {PartNumber:part,stockOnly:true,PrimarySpec:tx('재고 등록 품번 · 사양 확인 필요','Listed stock · specifications pending verification')};
+}
+
+
 const mobile = matchMedia('(max-width:760px)');
 const modes = ['spec','stock','cross'];
 const inputs = {spec:'partNumber',stock:'stockPartNumber',cross:'competitorPart'};
@@ -222,7 +442,14 @@ let mode = saved?.mode || (modes.includes(param('mode')) ? param('mode') : param
 let queries = saved?.queries || {spec:mode==='cross' ? '' : param('part'), stock:mode==='stock'?param('part'):'', cross:param('competitorPart') || (mode==='cross' ? param('part') : '')};
 let pages = saved?.pages || {spec:1,stock:1,cross:1};
 if (!saved && /^[1-9][0-9]{0,4}$/.test(param('page'))) pages[mode] = Number(param('page'));
-let filters = saved?.filters || Object.fromEntries(FILTER_IDS.map(id => [id,param(id)]));
+function filterParam(id) {
+    const values=[...new Set(params.getAll(id).map(s=>s.trim()).filter(Boolean))];
+    if(!values.length) return '';
+    if(values.some(v=>v.length>100)) return values[0].slice(0,95)+'…';
+    if(values.some(v=>valueKey(id,v)!==valueKey(id,values[0]))) return values.join(' / ').slice(0,100);
+    return values[0];
+}
+let filters = saved?.filters || Object.fromEntries(FILTER_IDS.map(id => [id,filterParam(id)]));
 let maker = crossMaker(saved?.maker ?? param('manufacturer'));
 let unsupported = saved?.unsupported || '';
 let pending = saved?.pending || {spec:false,stock:false,cross:false};
@@ -246,7 +473,7 @@ function resultAddress() {
     } else if (queries[mode] || (mode==='spec' && browseAll)) out.set('part',queries[mode]);
     if (mode==='spec') {
         for (const id of FILTER_IDS) {
-            const value=unsupported ? param(id) : filters[id];
+            const value=filters[id];
             if (value) out.set(id,value);
         }
         if (compared && queries.spec) {
@@ -271,28 +498,98 @@ function options(id, values, selected, all = tx('전체','All')) {
     if (list.includes(selected)) select.value = selected;
     return select.value;
 }
-function matchesFilter(row,id,value) {
-    if (!value) return true;
-    if (id==='subcategory' && value==='Safety') return /^Safety X/.test(row.SubCategory);
-    return row[FIELDS[id]]===value;
-}
 function refreshFilters() {
-    // Build each list from currently available published rows, never Draft-only families.
-    let subset = facets;
-    for (const id of FILTER_IDS) {
-        const values = new Set(subset.map(row=>row[FIELDS[id]]).filter(Boolean));
-        if (id==='subcategory' && [...values].some(x=>/^Safety X/.test(x))) values.add('Safety');
-        filters[id] = options(id,[...values],filters[id]);
-        $(id).closest('.field').hidden = !values.size;
-        if (filters[id] && ['category','subcategory','series','package'].includes(id))
-            subset = subset.filter(row=>matchesFilter(row,id,filters[id]));
+    if(!lists.size) return;
+    const active=FILTER_IDS.filter(id=>filters[id]);
+    const unknown=active.filter(id=>!lists.get(id).masks.has(filters[id]));
+    unsupported=unknown.map(id=>filters[id]).join(' · ');
+    const query=searchMask();
+    const masks=new Map(active.map(id=>[id,lists.get(id).masks.get(filters[id])||emptyBits]));
+    const matchingExcept=except=>{
+        let out=query;
+        for(const [id,mask] of masks) if(id!==except) out=intersect(out,mask);
+        return out;
+    };
+    selectedBits=matchingExcept('');
+    const counts=intersections(selectedBits,allBits);
+    $('filterCount').textContent=countText(...counts);
+    $('filterSearch').textContent=tx('결과 보기','View results');
+    for(const id of FILTER_IDS) {
+        const {values,masks:sets}=lists.get(id);
+        const select=$(id),selected=filters[id]||'';
+        // Category changes explicitly start a new family. Other edits never
+        // silently broaden the search, including removal of a single chip.
+        const base=id==='category'?allBits:(masks.has(id)?matchingExcept(id):selectedBits);
+        const items=[];
+        let available=0;
+        for(const value of values) {
+            const [count,fe]=intersections(base,sets.get(value));
+            if(count||fe) available++;
+            items.push([value,label(value)+'  ('+countLabel(count,fe)+')',!count&&!fe&&selected!==value]);
+        }
+        const field=select.closest('.field');
+        field.hidden= !selected && !available && id!=='category';
+        if(field.hidden) { select.value=''; continue; }
+        if(selected && !sets.has(selected)) items.unshift([selected+'' ,tx('확인 필요 · ','Check · ')+selected,false]);
+        items.unshift(['',tx('전체','All'),false]);
+        for(let i=0;i<items.length;i++) {
+            const [value,text,disabled]=items[i];
+            let opt=select.options[i];
+            if(!opt) {opt=new Option(text,value);select.add(opt);}
+            if(opt.value!==value) opt.value=value;
+            if(opt.text!==text) opt.text=text;
+            if(opt.disabled!==disabled) opt.disabled=disabled;
+        }
+        if(select.length>items.length) select.length=items.length;
+        select.value=selected;
+        select.title=selected ? label(selected) : '';
     }
-    $('appliedFilters').innerHTML = FILTER_IDS.filter(id=>filters[id]).map(id=>
-        '<button type="button" class="filter-tag" data-remove="'+id+'" aria-label="'+
+    $('appliedFilters').innerHTML = active.map(id=>
+        '<button type="button" class="filter-tag'+(unknown.includes(id)?' needs-check':'')+'" data-remove="'+id+'" aria-label="'+
         esc(label(filters[id])+tx(' 필터 해제',' remove filter'))+'">'+esc(label(filters[id]))+' ×</button>').join('');
-    maker = options('manufacturer',refs.map(x=>x.CompetitorManufacturer),maker);
+    const key=root.lang+'|'+refs.length;
+    if($('manufacturer').dataset.catalog!==key){
+        maker=options('manufacturer',refs.map(x=>x.CompetitorManufacturer),maker);
+        $('manufacturer').dataset.catalog=key;
+    }
     updateCrossPlaceholder();
 }
+function voltageChoices(value) {
+    const q=measurement('voltage',value);
+    if(!q || q.kind) return [];
+    return lists.get('voltage').values.filter(v=>measurement('voltage',v)?.ratio===q.ratio);
+}
+function alternatives(id,values) {
+    return values.map(value=>'<button class="page-btn" type="button" data-choose="'+id+'" data-value="'+esc(value)+'">'+
+        esc(value)+tx(' 적용',' · Apply')+'</button>').join('');
+}
+function valueSearch(e) {
+    e.preventDefault();
+    const value=$('specValue').value.trim(),hint=$('valueHint');
+    hint.replaceChildren();
+    if(!value || !ready) return;
+    const ids=electrical.filter(id=>measurement(id,value) &&
+        (id!=='tolerance'||/^(?:±|\+\/-|-)|%$/.test(value)));
+    const id=ids[0],found=id && resolveFilter(id,value);
+    if(found) return chooseFilter(id,found);
+    if(id) {
+        changeFilter(id,value);
+        const choices=id==='voltage'?voltageChoices(value):[];
+        if(choices.length) {
+            hint.innerHTML=tx('전압 종류를 선택하세요.','Choose a voltage rating.')+alternatives('voltage',choices);
+            return;
+        }
+    }
+    hint.textContent=tx('일치하는 사양이 없습니다. 단위와 대소문자를 확인하세요.','No matching value. Check the unit and letter case.');
+}
+function chooseFilter(id,value) {
+    if(!lists.get(id)?.masks.has(value)) return;
+    $('specValue').value='';
+    $('valueHint').replaceChildren();
+    changeFilter(id,value);
+}
+
+
 function updateCrossPlaceholder() {
     $('competitorPart').placeholder=refs.find(x=>x.CompetitorManufacturer===maker)?.parts[0] || 'CL10B103KB8NNNC';
 }
@@ -307,39 +604,51 @@ function parseCrossInput() {
     updateCrossPlaceholder();
 }
 function mapLocation() {
-    const requested = {...filters};
-    for (const id of FILTER_IDS) {
-        if (!requested[id]) continue;
-        const known = facets.find(row=>row[FIELDS[id]] && slug(row[FIELDS[id]])===slug(requested[id]));
-        if (known) filters[id] = known[FIELDS[id]];
+    // Old family labels are aliases. SI symbols are never passed through slug().
+    for(const id of FILTER_IDS) {
+        if(!filters[id]) continue;
+        filters[id]=resolveFilter(id,filters[id])||filters[id];
     }
-    if (filters.category==='MLCC' && slug(filters.subcategory)==='automotive') filters.subcategory='Automotive General';
-    if (filters.category==='MLCC' && slug(filters.subcategory)==='safety') filters.subcategory='Safety';
-    if (filters.category==='Inductors' && !filters.series) {
-        if (filters.subcategory==='Molding Power Choke') Object.assign(filters,{subcategory:'Power Inductor',series:'MCS'});
-        if (filters.subcategory==='Wire-Wound RF') Object.assign(filters,{subcategory:'RF / Chip Inductor',series:'CP'});
+    const sub=slug(filters.subcategory||'');
+    if(filters.category==='MLCC' && sub==='automotive') filters.subcategory='Automotive General';
+    if(filters.category==='MLCC' && sub==='safety') filters.subcategory='Safety';
+    if(filters.category==='Inductors' && !filters.series) {
+        if(sub==='molding-power-choke') Object.assign(filters,{subcategory:'Power Inductor',series:'MCS'});
+        if(sub==='wire-wound-rf') Object.assign(filters,{subcategory:'RF / Chip Inductor',series:'CP'});
     }
-    const original={...filters};
     refreshFilters();
-    if (FILTER_IDS.some(id=>original[id] && !filters[id])) {
-        unsupported = [original.category,requested.subcategory,requested.series].filter(Boolean).join(' · ');
-        if (!unsupported) unsupported = Object.values(requested).filter(Boolean).join(' · ');
-    }
 }
-function changeFilter(id) {
-    filters[id]=$(id).value;
-    if (['category','subcategory','series','package'].includes(id))
-        for (const other of FILTER_IDS.slice(FILTER_IDS.indexOf(id)+1)) filters[other]='';
-    unsupported='';
+function changeFilter(id,value=$(id).value) {
+    if(!ready) return;
+    if(id==='category' && value && value!==filters.category) {
+        const different=filters.category || (queries.spec && !catalog.some(r=>
+            r.Category===value && r.key.includes(normalizePart(queries.spec))));
+        if(different) {
+            filters={};
+            queries.spec=''; $('partNumber').value=''; compared=false;
+        } else {
+            // Selecting the first family should keep compatible electrical choices.
+            const family=lists.get('category').masks.get(value);
+            if(family) for(const other of FILTER_IDS) {
+                const mask=lists.get(other).masks.get(filters[other]);
+                if(mask && !intersections(mask,family).some(Boolean)) filters[other]='';
+            }
+        }
+    }
+    if(id==='voltage'||id==='category') $('valueHint').replaceChildren();
+    filters[id]=value;
     pending.spec=false;
     pages.spec=1;
     refreshFilters();
     render();
 }
 function resetSpec() {
-    filters={}; browseAll=false; queries.spec=''; compared=false; unsupported=''; $('partNumber').value='';
+    filters={};browseAll=false; queries.spec=''; compared=false; unsupported=''; $('partNumber').value='';
+    $('specValue').value=''; $('valueHint').replaceChildren();
     pages.spec=1; pending.spec=false; refreshFilters(); render(); $('partNumber').focus();
 }
+
+
 function partDocument(row) {
     if (row.DatasheetURL) return row.DatasheetURL;
     const {Series:s,Category:c,PartNumber:p} = row;
@@ -380,6 +689,9 @@ function docs(row) {
 }
 // Surface values once. Retain thickness, packing and other non-repeated catalog details.
 function detailsFor(row) {
+    if(row.checkTolerance) return '';
+    if(row.jumperAmps) return tx('점퍼 · 최대 저항 50 mΩ · 정격 ','Jumper · 50 mΩ max · rated ')+row.jumperAmps+' A';
+    if(row.PartNumber==='0402CP-4N3W-LRH') return tx('제조사 W 코드 · 250 MHz 측정','Manufacturer code W · measured at 250 MHz');
     const fields = [row.Dielectric,row.Tolerance,row.SubCategory].filter(Boolean).map(s=>s.replaceAll(' ',''));
     return esc((row.PrimarySpec || '').split(/[;,]\s*/).filter(v=>!fields.includes(v.trim().replaceAll(' ',''))).map(label).join(' · '));
 }
@@ -388,7 +700,7 @@ function shortSpec(row) {
         .filter(Boolean).map(esc).join(' · ');
 }
 function kind(row) {
-    return [label(row.SubCategory),row.AutomotiveGrade && row.AutomotiveGrade!=='No' ? row.AutomotiveGrade:'',row.SafetyClass]
+    return [label(row.SubCategory),row.sense?label('Current Sense'):'',row.AutomotiveGrade && row.AutomotiveGrade!=='No' ? row.AutomotiveGrade:'',row.SafetyClass]
         .filter(Boolean).map(esc).join(' · ');
 }
 function stockValue(part,manufacturer='',competitorPart='') {
@@ -403,6 +715,11 @@ function stockValue(part,manufacturer='',competitorPart='') {
     return (!stock ? '<small>'+tx('재고 조회 오류','Stock lookup failed')+'</small><br>' : '')+
         '<a class="document-link" aria-label="'+esc(part+' '+text)+'" href="/?'+esc(q.toString())+'#contact">'+text+'</a>';
 }
+function requestDocument(row) {
+    if(!row.PartNumber || row.stockOnly || partDocument(row)) return '';
+    const q=new URLSearchParams({inquiry:'Technical',pdcPart:row.PartNumber});
+    return '<a class="document-link" href="/?'+esc(q.toString())+'#contact">'+tx('규격서 요청','Request datasheet')+'</a>';
+}
 function productRowMarkup(row) {
     const part = row.PartNumber;
     const match = compared && mode==='spec' && normalizePart(part)===normalizePart(source.part);
@@ -411,8 +728,8 @@ function productRowMarkup(row) {
     const values = [
         '<strong class="part-code">'+esc(part)+'</strong>'+links,
         '<strong>'+shortSpec(row)+'</strong>'+(detail?'<div class="spec-detail">'+detail+'</div>':'')+
-        (row.supplement ? '<div class="spec-detail">'+tx('데이터시트 기준','From datasheet')+'</div>':''),
-        kind(row)+(docs(row) ? '<div>'+docs(row)+'</div>':''),
+        (row.supplement ? '<div class="spec-detail">'+tx('제조사 자료 ','Manufacturer PDF · p. ')+row.sourcePage+tx('쪽','')+'</div>':''),
+        kind(row)+checkNote(row)+(docs(row) ? '<div>'+docs(row)+'</div>':requestDocument(row)),
         match ? stockValue(part,source.manufacturer,source.competitorPart) : stockValue(part)
     ];
     return '<tr>'+values.map((v,i)=>'<td data-label="'+headings()[i]+'">'+v+'</td>').join('')+'</tr>';
@@ -440,9 +757,26 @@ function originalMarkup(spec) {
         [tx('정격전압','Rated voltage'),spec.ratedVoltage], [tx('유전체','Dielectric'),spec.dielectric],
         [tx('허용오차','Tolerance'),spec.tolerance]
     ];
+    if(spec.height && spec.heightMaxMm) values.push([tx('원품 높이','Original height'),spec.height]);
+    const note=/(?:[mk]?V)$/i.test(spec.ratedVoltage.trim()) ?
+        '<div class="check-note">'+tx('원품의 AC/DC 구분이 명시되지 않았습니다. 정격 종류를 확인하세요.',
+            'The original voltage does not specify AC or DC. Verify the rating before use.')+'</div>':'';
     return '<dl class="cross-original">'+values.map(([name,value])=>
-        '<div><dt>'+name+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
+        '<div><dt>'+name+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>'+note;
 }
+function heightNote(row,spec) {
+    if(!spec?.heightMaxMm || !/^\d+(?:\.\d+)?$/.test(spec.heightMaxMm)) return '';
+    const m=/(?:^|;\s*)T\s*=\s*(\d+(?:\.\d+)?)\s*[±+]\s*(\d+(?:\.\d+)?)(?:\s*\/\s*-\s*\d+(?:\.\d+)?)?\s*mm\b/.exec(row.PrimarySpec||'');
+    if(!m) return '';
+    // Compare integer micrometres; avoid warning on equal decimal bounds.
+    const toUm=n=>Math.round(Number(n)*1000);
+    const limit=toUm(m[1])+toUm(m[2]);
+    if(limit<=toUm(spec.heightMaxMm)) return '';
+    return '<div class="check-note">'+tx('장착 높이 확인 · 두께 상한 ', 'Check clearance · maximum thickness ')+
+        (limit/1000)+' mm'+tx(' (원품 상한 ',' (original maximum ')+esc(spec.heightMaxMm)+' mm)</div>';
+}
+
+
 function aecCandidate(row) {
     return row.AutomotiveGrade==='AEC-Q200';
 }
@@ -451,7 +785,7 @@ function crossGroupMarkup({manufacturer,part,candidates,spec}) {
         const q=new URLSearchParams({part:row.PartNumber,manufacturer,competitorPart:part});
         return '<li><div><a class="part-code" href="?'+esc(q.toString())+'">'+esc(row.PartNumber)+'</a>'+
             '<div class="cross-type">'+kind(row)+'</div></div><div>'+shortSpec(row)+'<div class="spec-detail">'+detailsFor(row)+'</div>'+
-            docs(row)+'</div><div>'+stockValue(row.PartNumber,manufacturer,part)+inquiryLinks(row.PartNumber,manufacturer,part)+'</div></li>';
+            heightNote(row,spec)+docs(row)+'</div><div>'+stockValue(row.PartNumber,manufacturer,part)+inquiryLinks(row.PartNumber,manufacturer,part)+'</div></li>';
     }
     const firstAEC=(manufacturer==='Yageo' && part.startsWith('AC') || manufacturer==='Samsung' || spec?.automotive===true)
         && candidates.some(aecCandidate) && candidates.some(row=>!aecCandidate(row));
@@ -489,30 +823,51 @@ function renderRows(rows,cross=false) {
 }
 function specResults(query) {
     if (unsupported) {
-        const name=unsupported.split(' · ').map(label).join(' · ');
-        statusEl.textContent=tx('선택하신 분류는 현재 품번 검색을 지원하지 않습니다. ','No searchable parts in this group yet. ')+name;
-        resultsEl.innerHTML=help(name,true);
+        const choices=voltageChoices(filters.voltage||'');
+        statusEl.textContent=choices.length ?
+            tx('정격전압의 AC 또는 DC 구분을 확인하고 선택하세요. ','Choose the AC or DC rating for ')+unsupported :
+            tx('지원하지 않는 조건입니다. 단위와 값을 확인하거나 해당 필터를 해제하세요. ',
+               'Check the units and value or remove this unsupported filter. ')+unsupported;
+        // Old URLs can still lead to a conflicting SKU without claiming a match.
+        const pendingPart=filters.tolerance && catalog.find((r,i)=>r.pendingTolerance &&
+            valueKey('tolerance',r.pendingTolerance)===valueKey('tolerance',filters.tolerance) &&
+            (!query||r.key.includes(query)) && FILTER_IDS.every(id=>id==='tolerance'||!filters[id]||
+                hasBit(lists.get(id).masks.get(filters[id])||emptyBits,i)));
+        const review=pendingPart ? '<div class="check-note">'+
+            tx('기존 허용오차는 제조사 확인 중으로 검색 결과에서 제외했습니다. ','Previous tolerance under review. Excluded from matches. ')+
+            '<a href="?part='+encodeURIComponent(pendingPart.PartNumber)+'">'+esc(pendingPart.PartNumber)+' ↗</a></div>' : '';
+        resultsEl.innerHTML=review+(choices.length?'<div class="recovery">'+alternatives('voltage',choices)+'</div>':'')+help(unsupported,true);
         return;
     }
-    if (!query && !browseAll && !Object.values(filters).some(Boolean)) {
+    if(!query && !browseAll && !Object.values(filters).some(Boolean)) {
         statusEl.textContent=tx('품번의 일부를 입력하거나 필터를 선택하세요.','Enter part of a number or select a filter.');
         return;
     }
-    const selected = Object.entries(filters).filter(([,v])=>v);
-    const fits = row=>selected.every(([id,value])=>matchesFilter(row,id,value));
-    const rows = catalog.filter(row=>fits(row) && (!query || row.key.includes(query)));
+    const selected=Object.entries(filters).filter(([,v])=>v);
+    const rows=catalog.filter((_,i)=>hasBit(selectedBits,i));
     if (query) rows.sort((a,b)=>Number(b.key===query)-Number(a.key===query));
     const pattern=feSearchPattern(queries.spec);
-    const matches = ranges.filter(row=>fits(row)&&matchesFeRange(row,pattern)).map(row=>{
+    const matches=ranges.filter((_,i)=>hasBit(selectedBits,catalog.length+i)).map(row=>{
         const code=pattern[13];
         if (!code||code==='*') return row;
         return {...row,Codes:code,Thickness:row.Thickness.split(' / ')[row.Codes.indexOf(code)]};
     });
-    if (!rows.length && !matches.length) {
+    const listed=query ? (stock?.items||[]).filter(([part])=>normalizePart(part)===query && !lookupOriginal(part)) : [];
+    if(listed.length && !selected.length) {
+        statusEl.textContent=tx('공개 재고에서 찾았습니다. 사양이 확인되기 전에는 필터 결과에 포함되지 않습니다.',
+            'Found in listed stock. This part is excluded from specification filters pending verification.');
+        renderRows(listed.map(([part])=>stockOnlyRow(part)));
+        return;
+    }
+    if(!rows.length && !matches.length) {
         statusEl.textContent=partial ? tx('일부 자료를 불러오지 못했습니다. 다시 시도해 주세요.','Some data could not be loaded. Please retry.') :
-            tx('일치하는 등록 품번이 없습니다. 조건을 줄이거나 미등록 품번을 문의하세요.','No listed parts match. Try fewer filters or ask about an unlisted part.');
-        resultsEl.innerHTML=(query?'<button type="button" class="page-btn stock-check-btn" data-stock="'+esc(queries.spec)+'">'+
-            tx('같은 품번으로 재고 확인','Check stock for this number')+'</button>':'')+help(queries.spec||selected.map(([,v])=>v).join(' '),true);
+            tx('일치하는 등록 품번이 없습니다. 조건 하나를 해제하거나 필요한 사양을 문의하세요.',
+               'No listed parts match. Remove one filter or ask about your requirements.');
+        const relax=selected.map(([id,value])=>'<button type="button" class="page-btn" data-remove="'+id+'">'+
+                esc(label(value))+tx(' 해제',' · Remove')+'</button>');
+        if(query) relax.unshift('<button class="page-btn" type="button" data-clear-part>'+tx('품번 지우기','Clear part number')+'</button>',
+            '<button type="button" class="page-btn" data-stock="'+esc(queries.spec)+'">'+tx('같은 품번으로 재고 확인','Check stock for this number')+'</button>');
+        resultsEl.innerHTML='<div class="recovery">'+relax.join('')+'</div>'+help(queries.spec||selected.map(([,v])=>v).join(' '),true);
         return;
     }
     const total=rows.length.toLocaleString();
@@ -520,8 +875,10 @@ function specResults(query) {
         (matches.length ? tx(' · FE 참고 규격 '+matches.length+'개',' · '+matches.length+' FE reference ratings') : '')+
         (compared && query ? tx(' · 비교 품번 ',' · Compared with ')+makerLabel(source.manufacturer)+' '+source.competitorPart : '');
     renderRows(rows);
-    if (matches.length) renderFeRanges(matches,Boolean(query || filters.series || filters.subcategory || !rows.length));
+    if(matches.length) renderFeRanges(matches,Boolean(query||filters.series||filters.subcategory||!rows.length));
 }
+
+
 function stockResults(query) {
     if (!stock) {
         statusEl.textContent=tx('재고 정보를 불러오지 못했습니다.','Stock information is unavailable.');
@@ -538,7 +895,7 @@ function stockResults(query) {
         return;
     }
     statusEl.textContent=tx('공개 재고 '+matches.length+'건',matches.length+' listed items')+' · '+date;
-    renderRows(matches.map(([part])=>byPart.get(normalizePart(part))||{PartNumber:part,PrimarySpec:tx('사양 문의','Ask for specifications')}));
+    renderRows(matches.map(([part])=>lookupOriginal(part)||stockOnlyRow(part)));
 }
 async function crossResults(query,n) {
     if (!refs.length) throw Error('Cross index unavailable');
@@ -564,8 +921,12 @@ async function crossResults(query,n) {
     if (!rows.length) {
         statusEl.textContent=tx('일치하는 타사 품번이 없습니다. 제조사를 전체로 바꾸거나 품번을 짧게 입력하세요.',
             'No matching competitor parts. Try all manufacturers or a shorter number.');
-        resultsEl.innerHTML='<button type="button" class="page-btn" data-clear-cross>'+tx('검색 초기화','Reset search')+'</button>'+
-            help([maker,queries.cross].filter(Boolean).join(' '));
+        const hv=new URLSearchParams({mode:'cross',competitorPart:queries.cross,lang:root.lang});
+        if(maker) hv.set('manufacturer',maker);
+        const alternate=query ? '<a class="page-btn" href="/products/mlcc/hv-mlcc.html?'+esc(hv.toString())+'#product-search">'+
+            tx('같은 품번으로 FM·FV 고전압 비교','Check this part in FM / FV high voltage')+'</a>' : '';
+        resultsEl.innerHTML='<div class="recovery"><button type="button" class="page-btn" data-clear-cross>'+tx('검색 초기화','Reset search')+'</button>'+
+            alternate+'</div>'+help([maker,queries.cross].filter(Boolean).join(' '));
         return;
     }
     const total=rows.reduce((sum,g)=>sum+g.candidates.length,0).toLocaleString();
@@ -633,7 +994,7 @@ function submitSearch(jump=false) {
     queries[mode]=$(inputs[mode]).value.trim();
     pending[mode]=false;
     if (mode==='spec') {
-        unsupported='';
+        refreshFilters();
         browseAll=!queries.spec && !Object.values(filters).some(Boolean);
         if (normalizePart(queries.spec)!==normalizePart(source.part)) compared=false;
         if (jump && mobile.matches) $('catalogFilters').open=false;
@@ -653,7 +1014,7 @@ function events() {
         input.oninput=()=>{
             queries[name]=input.value.trim(); pending[name]=Boolean(queries[name]);
             if (name==='cross') allCross=false;
-            if (name==='spec') {unsupported=''; compared=false; browseAll=false;}
+            if (name==='spec') {compared=false; browseAll=false; if(!pending.spec && ready) refreshFilters();}
             pages[name]=1; render();
         };
         $(forms[name]).onsubmit=e=>{e.preventDefault(); submitSearch(mobile.matches);};
@@ -662,6 +1023,8 @@ function events() {
     $('manufacturer').onchange=()=>{
         maker=$('manufacturer').value; updateCrossPlaceholder(); pages.cross=1; pending.cross=false; allCross=false; render();
     };
+    $('findValue').onsubmit=valueSearch;
+    $('specValue').oninput=()=>{$('valueHint').replaceChildren();};
     $('clearFilters').onclick=resetSpec;
     $('filterSearch').onclick=()=>submitSearch(true);
     document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{activate(tab.dataset.pane);render();});
@@ -670,7 +1033,12 @@ function events() {
         const button=event.target.closest('button');
         if (!button) return;
         const data=button.dataset;
-        if ('stock' in data) {
+        if ('choose' in data) {
+            chooseFilter(data.choose,data.value);
+        } else if ('clearPart' in data) {
+            $('partNumber').value='';
+            submitSearch();$('partNumber').focus();
+        } else if ('stock' in data) {
             activate('stock'); $('stockPartNumber').value=data.stock; submitSearch(); $('stockPartNumber').focus();
         } else if (data.step) {
             pages[mode]+=Number(data.step); render(true);
@@ -695,11 +1063,12 @@ async function initSearch() {
     activate(mode);
     $('catalogFilters').open=!mobile.matches || Boolean(saved?.open && saved?.mobile);
     $('featuredStock').open=saved?.mobile===mobile.matches ? saved.featured : !mobile.matches;
+    $('findValue').inert=true;
     events();
     statusEl.textContent=tx('제품 정보를 불러오고 있습니다.','Loading catalog.');
     const stockRequest=loadStock().catch(()=>null);
     const crossRequest=crossIndex().catch(()=>[]);
-    const supplementRequest=fetch('./data/datasheet-specifications.json').then(r=>r.json()).catch(()=>null);
+    const supplementRequest=fetch('./data/datasheet-specifications.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
     const rangeRequest=loadProductFile('fe-ranges.csv').catch(()=>{partial=true;return [];});
     const manifest=await fetchCSV(MANIFEST_FILE).catch(()=>{partial=true;return [];});
     const files=manifest.filter(r=>r.File!=='products-csr.csv');
@@ -707,23 +1076,17 @@ async function initSearch() {
     const supplement=await supplementRequest;
     stock=await stockRequest;
     refs=await crossRequest;
-    const available=new Map();
-    for (const chunk of rows) for (const row of chunk) {
-        if (row.Status==="Published" && !available.has(row.PartNumber)) available.set(row.PartNumber,row);
-    }
-    if (!supplement) partial=true;
-    for (const [part,spec] of Object.entries(supplement?.items||{})) {
-        if (!available.has(part) && part.startsWith('FV') && stock?.levels.has(part))
-            available.set(part,{...spec,PartNumber:part,Category:'MLCC',SubCategory:'High Voltage',Series:'FV',supplement:true});
-    }
-    catalog=[...available.values()];
+    if(!supplement) partial=true;
+    catalog=eligibleCatalog(rows,supplement);
     for (const row of catalog) row.key=normalizePart(row.PartNumber);
     byPart=new Map(catalog.map(row=>[row.key,row]));
     ranges=(await rangeRequest).map(row=>({...row,Category:'MLCC',Series:'FE',SubCategory:'Stacked Capacitors'}));
     facets=catalog.concat(ranges);
     if (!saved && mode==='cross') parseCrossInput();
-    if (saved) refreshFilters(); else mapLocation();
+    buildFilters();
+    mapLocation();
     ready=true;
+    $('findValue').inert=false;
     await render();
     if (saved?.scroll) requestAnimationFrame(()=>scrollTo({top:saved.scroll,behavior:'instant'}));
 }
