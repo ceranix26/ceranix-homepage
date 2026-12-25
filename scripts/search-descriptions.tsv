@@ -1,0 +1,30 @@
+index	CERANIX supplies PDC MLCCs, chip resistors, inductors, NTC thermistors and varistors in Korea. Check stock, compare parts and request samples or a quote.
+product-search	Search PDC components by part number or specification, check public stock and compare PDC candidates for Samsung, Murata, Yageo and other part numbers.
+ceramic-powders	Review PDC dielectric ceramic powders for MLCCs, LTCC substrates and microwave components. Ask CERANIX for material data.
+anti-surge-resistors	Review PDC chip resistors for surge and high-power applications. Compare series and download the manufacturer’s datasheets.	과도 전압과 높은 부하가 걸리는 회로에 사용할 PDC 내서지·고전력 칩 저항의 시리즈별 특성과 데이터시트를 확인하세요.
+automotive-resistors	Find PDC FWF thick-film chip resistors for automotive and anti-sulfur applications. Check the datasheet for each series.	PDC FWF 자동차용 후막 칩 저항의 내황 특성과 시리즈별 사양을 확인하고 제조사 데이터시트를 내려받으세요.
+chip-resistors	Compare PDC chip resistors for current sensing, high power, surge protection and precision circuits. Browse series and datasheets.	전류 감지, 고전력, 내서지, 고전압, 정밀 회로용 PDC 칩 저항을 비교하고 시리즈별 데이터시트와 등록 품번을 확인하세요.
+current-sense-resistors	Compare PDC FBF and FMF current sense resistors. Check low resistance values, package sizes and series datasheets.	PDC FBF·FMF 전류 감지용 칩 저항의 저항값과 패키지를 확인하세요. 시리즈별 제조사 자료와 등록 품번을 함께 볼 수 있습니다.
+high-voltage-resistors	Review PDC high-voltage chip resistor series and check voltage limits in the manufacturer’s datasheets.	PDC 고전압 칩 저항의 시리즈별 특징을 살펴보고 데이터시트에서 패키지와 사용 전압 조건을 확인하세요.
+precision-low-tcr-resistors	Review PDC precision chip resistor series for low temperature coefficients. Check tolerance and TCR in each datasheet.	PDC 정밀·저 TCR 칩 저항을 비교하고 제조사 데이터시트에서 저항값 허용오차와 저항 온도계수를 각각 확인하세요.
+wide-terminal-resistors	Explore PDC wide-terminal resistors, compare package options and check rated power in the series datasheets.	PDC 광단자 칩 저항의 단자 구조와 적용 분야를 살펴보고 시리즈 자료에서 패키지와 정격전력을 확인하세요.
+inductors	Find PDC air-core coils, RF chip inductors, common mode chokes and power inductors. Browse series and manufacturer datasheets.	공심 코일, RF 칩 인덕터, 공통 모드 초크, 차폐형·비차폐형 파워 인덕터 등 PDC 인덕터의 용도와 시리즈 자료를 확인하세요.
+air-wound-coils	Explore PDC air wound coils for RF circuits. Check inductance, package dimensions and series datasheets.
+common-mode-chokes	Review PDC common mode chokes for noise suppression. Compare series and check electrical characteristics in each datasheet.
+molding-power-chokes	Explore PDC high-current molded power chokes. Check MCS series specifications, part numbers and datasheets.
+power-inductors	Compare PDC CSM and CSS shielded power inductors with CSN unshielded types. Download the datasheet for each series.
+wire-wound-rf-inductors	Find PDC wire-wound ceramic chip inductors for RF designs. Review inductance and the test conditions for each series.
+automotive-mlcc	Explore PDC automotive MLCCs and soft termination options. Check AEC-Q200 coverage for the specific part before ordering.	PDC 자동차용 MLCC와 소프트 터미네이션 제품의 특징을 비교하고 품번별 AEC-Q200 적용 범위와 기술 자료를 확인하세요.
+high-capacitance-mlcc	Review PDC FS high-capacitance MLCCs by package, capacitance and voltage. Find listed parts and technical documents.	PDC FS 고용량 MLCC의 적용 분야와 패키지를 살펴보고 정전용량과 정격전압으로 등록 품번을 찾아보세요.
+high-voltage-mlcc	Compare PDC FM and FV medium- and high-voltage MLCCs. Browse package and voltage ranges, product specifications and datasheets.
+hv-mlcc	Search the PDC FM and FV reference catalog by DC voltage, package, dielectric and capacitance, or compare a competitor part number.
+mlcc	Compare PDC multilayer ceramic capacitors for high voltage, safety, high capacitance and automotive applications. Find datasheets by series.
+safety-mlcc	Review PDC FK X1/Y2 and FH X2 MLCCs for 250 VAC. Verify FH06 approvals separately for the exact part number.	PDC FK(X1/Y2)와 FH(X2) 250 VAC 안전 규격 MLCC의 시리즈별 자료를 확인하세요. FH06은 적용 전에 품번별 인증 범위를 별도로 확인해야 합니다.
+ntc-thermistor	Compare PDC leaded NTC thermistors for temperature sensing and compensation. Review series datasheets and contact CERANIX.	온도 감지와 보상에 사용하는 PDC 리드형 NTC 서미스터의 종류와 용도를 살펴보고 시리즈별 제조사 자료를 확인하세요.
+ntc-thermistors	Find PDC NTC thermistors and temperature sensors. Browse leaded and surface-mount options and compare series applications.	PDC 리드형·표면실장형 NTC 서미스터와 온도 센서를 비교하세요. 온도 감지와 보상 등 용도별 시리즈와 기술 자료를 안내합니다.
+smd-ntc-thermistors	Explore surface-mount PDC NTC thermistors for compact temperature-sensing circuits. Review series data and package options.	소형 기판의 온도 감지에 쓰이는 PDC 표면실장형 NTC 서미스터의 패키지와 시리즈별 자료를 확인하세요.
+temperature-sensors	Browse PDC temperature sensor types and technical documents. Ask CERANIX to review the operating temperature and mounting conditions.	PDC 온도 센서의 제품 유형과 기술 자료를 확인하세요. 필요한 측정 온도와 장착 조건을 기준으로 제품 선정을 문의할 수 있습니다.
+jmv-series	Review PDC JMV multilayer chip varistors for transient protection. Check package and electrical limits in the series documentation.	과도 전압으로부터 회로를 보호하는 PDC JMV 적층 칩 바리스터의 용도와 패키지별 전기적 특성을 시리즈 자료에서 확인하세요.
+mov-varistors	Find PDC metal oxide varistors for surge protection. Review the available series and electrical limits in the datasheets.	서지 보호용 PDC 금속산화물 바리스터(MOV)의 시리즈별 특징을 비교하고 제조사 자료에서 전압과 서지 조건을 확인하세요.
+varistors	Compare PDC metal oxide and multilayer chip varistors. Check JVR, JVZ, JVT and JMV series information for surge protection.	PDC 금속산화물 바리스터와 적층 칩 바리스터를 비교하세요. 서지 보호 회로에 쓰이는 JVR·JVZ·JVT·JMV 시리즈별 자료를 제공합니다.
+special	Review PDC passive component applications for aerospace, healthcare and specialized equipment. Confirm requirements for each individual part.

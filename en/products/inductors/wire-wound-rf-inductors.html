@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="description" content="Find PDC wire-wound ceramic chip inductors for RF designs. Review inductance and the test conditions for each series." data-ko="고주파 회로에 쓰이는 PDC 권선형 RF 인덕터의 제품 시리즈와 데이터시트를 확인하세요." data-en="Find PDC wire-wound ceramic chip inductors for RF designs. Review inductance and the test conditions for each series.">
+    <title data-ko="권선형 세라믹 칩 인덕터 | 세라닉스" data-en="Wire-Wound Ceramic Chip Inductors | CERANIX">Wire-Wound Ceramic Chip Inductors | CERANIX</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/en/products/inductors/wire-wound-rf-inductors">
+    <style>
+        :root {
+            --navy: #062b63;
+            --blue: #009fe3;
+            --light: #f6f9fc;
+            --text: #1a1a1a;
+            --muted: #667085;
+            --line: #d9e2ec
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: "Pretendard", "Noto Sans KR", "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: #fff
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, .96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(10px)
+        }
+
+        nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            min-width: 180px
+        }
+
+        .logo {
+            display: block;
+            width: 210px;
+            max-width: 100%;
+            max-height: 48px;
+            object-fit: contain;
+            object-position: left center
+        }
+
+        .logo-fallback {
+            display: none;
+            color: var(--navy);
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: .5px
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--blue)
+        }
+
+        .lang-switch {
+            display: flex;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 3px;
+            background: #f7f9fc
+        }
+
+        .lang-btn {
+            border: 0;
+            background: transparent;
+            padding: 7px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 800;
+            color: var(--muted)
+        }
+
+        .lang-btn.active {
+            color: #fff;
+            background: var(--navy)
+        }
+
+        .hero {
+            color: #fff;
+            padding: 105px 20px;
+            text-align: center;
+            background: radial-gradient(circle at 15% 20%, rgba(0, 184, 255, .34), transparent 36%), linear-gradient(135deg, #041c43, #073979 65%, #086ca4)
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7vw, 72px);
+            line-height: 1.1
+        }
+
+        .subtitle {
+            font-size: clamp(18px, 2.3vw, 24px);
+            color: #dcecff;
+            margin: 18px auto 0;
+            max-width: 820px
+        }
+
+        .subtitle-line {
+            display: block
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 7px 14px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            font-weight: 800
+        }
+
+        section {
+            padding: 78px 0
+        }
+
+        section.alt {
+            background: var(--light)
+        }
+
+        h2 {
+            color: var(--navy);
+            margin-bottom: 18px;
+            font-size: clamp(29px, 4vw, 38px)
+        }
+
+        .lead {
+            color: var(--muted);
+            max-width: 900px
+        }
+
+        .notice {
+            margin-top: 22px;
+            padding: 16px 18px;
+            border-left: 4px solid var(--blue);
+            background: #f7fbfe;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 32px
+        }
+
+        .product-link {
+            display: block;
+            height: 100%;
+            border-radius: 12px
+        }
+
+        .product-link:focus-visible {
+            outline: 3px solid rgba(0, 159, 227, .35);
+            outline-offset: 3px
+        }
+
+        .card {
+            height: 100%;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(25, 52, 84, .06);
+            transition: transform .25s, border-color .25s, box-shadow .25s
+        }
+
+        .product-link:hover .card,
+        .product-link:focus-visible .card {
+            transform: translateY(-4px);
+            border-color: var(--blue);
+            box-shadow: 0 14px 30px rgba(25, 52, 84, .11)
+        }
+
+        .card h3 {
+            color: var(--navy);
+            margin-bottom: 12px
+        }
+
+        .card ul {
+            padding-left: 20px;
+            color: var(--muted)
+        }
+
+        .card-action {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--blue);
+            font-weight: 800;
+            font-size: 14px
+        }
+
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 28px
+        }
+
+        .application {
+            background: linear-gradient(135deg, var(--navy), #0a5f9e);
+            color: #fff;
+            padding: 22px 18px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 800
+        }
+
+        .contact-box {
+            background: var(--light);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 42px;
+            text-align: center
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            max-width: 680px;
+            margin: auto
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 24px;
+            background: var(--blue);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 7px;
+            font-weight: 800
+        }
+
+        .btn:hover {
+            background: #0089c4
+        }
+
+        footer {
+            background: #03172f;
+            color: #c9d5e3;
+            text-align: center;
+            padding: 26px
+        }
+
+        [data-lang] {
+            display: none
+        }
+
+        html[lang="ko"] [data-lang="ko"],
+        html[lang="en"] [data-lang="en"] {
+            display: initial
+        }
+
+        @media(max-width:860px) {
+            .nav-links {
+                display: none
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:480px) {
+            .container {
+                width: min(100% - 26px, 1120px)
+            }
+
+            .logo {
+                width: 170px
+            }
+
+            section {
+                padding: 62px 0
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr
+            }
+
+            .contact-box {
+                padding: 28px 20px
+            }
+
+            .subtitle-line {
+                display: inline
+            }
+
+            .subtitle-line+.subtitle-line::before {
+                content: " "
+            }
+        }
+
+        .series-directory {background:#f4f8fc;padding-block:clamp(30px,5vw,60px)}
+        .pdf-family {scroll-margin-top:110px}
+        .pdf-family + .pdf-family {margin-top:32px}
+        .pdf-family:target h3 {color:#005d87;border-left:4px solid currentColor;padding-inline-start:12px}
+        .catalog-files {display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));list-style:none;margin:16px 0 0;padding:0}
+        .catalog-files li {margin:0;padding:0}
+        .catalog-files a {display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 14px;min-height:48px;height:100%;background:white;color:#143956;border:1px solid #bed0de;border-radius:9px;font-size:15px;font-weight:700;overflow-wrap:anywhere;text-decoration:none}
+        .catalog-files a small {white-space:nowrap;font-size:13px;color:#006490}
+        .catalog-files a:hover,.catalog-files a:focus-visible {background:#edf9ff;border-color:#00719c;text-decoration:underline}
+        .catalog-files a:focus-visible {outline:3px solid #005b85;outline-offset:2px}
+
+        .catalog-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+        .catalog-actions .btn {margin:0;min-height:46px;padding:12px 19px;text-align:center}
+        .catalog-actions .catalog-alt {color:#00557d;background:#fff;border:1px solid #7babc1}
+        .catalog-actions .catalog-alt:hover {background:#e4f5ff;color:#003851}
+        .hero h1 {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+        .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+        @media (max-width:540px) {.catalog-actions .btn {width:100%}}
+    </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/site.js?v=20261226a"></script>
+<!-- discovery -->
+<link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/inductors/wire-wound-rf-inductors">
+<link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/inductors/wire-wound-rf-inductors">
+<link rel="alternate" hreflang="x-default" href="https://www.ceranix.co.kr/products/inductors/wire-wound-rf-inductors">
+<meta property="og:site_name" content="CERANIX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wire-Wound Ceramic Chip Inductors | CERANIX">
+<meta property="og:description" content="Find PDC wire-wound ceramic chip inductors for RF designs. Review inductance and the test conditions for each series.">
+<meta property="og:url" content="https://www.ceranix.co.kr/en/products/inductors/wire-wound-rf-inductors">
+<meta property="og:image" content="https://www.ceranix.co.kr/LOGO.png">
+<meta property="og:image:alt" content="CERANIX">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ceranix.co.kr/en/"},{"@type":"ListItem","position":2,"name":"PDC Inductors","item":"https://www.ceranix.co.kr/en/products/inductors/inductors"},{"@type":"ListItem","position":3,"name":"Wire-Wound Ceramic Chip Inductors","item":"https://www.ceranix.co.kr/en/products/inductors/wire-wound-rf-inductors"}]}</script>
+<!-- /discovery -->
+</head>
+
+<body>
+    <a class="skip-content" href="#main-content"><span data-lang="ko">본문 바로가기</span><span data-lang="en">Skip to content</span></a>
+    <header>
+        <nav class="container site-nav" aria-label="Main navigation">
+            <a class="brand" href="/en/" aria-label="CERANIX home"><img class="logo" src="/LOGO.png" alt="CERANIX"></a>
+            <a class="nav-search" href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Search</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-bars" aria-hidden="true"></span>
+                <span data-lang="ko">메뉴</span><span data-lang="en">Menu</span>
+            </button>
+            <div class="site-panel" id="site-menu">
+                <ul class="nav-links">
+                    <li><a href="/en/#about"><span data-lang="ko">회사 소개</span><span data-lang="en">About</span></a></li>
+                    <li><a href="/en/#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li>
+                    <li><a href="/en/#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li>
+                    <li><a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li>
+                    <li><a href="/en/#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
+                    <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1" class="product-page">
+        <section class="hero">
+            <div class="container"><span class="eyebrow"><span data-lang="ko">PDC Inductors</span><span
+                        data-lang="en">PDC Inductors</span></span>
+                <h1><span data-lang="ko">권선형 세라믹 칩 인덕터</span><span data-lang="en">Wire-Wound Ceramic Chip Inductors</span></h1>
+                <p class="subtitle"><span data-lang="ko">RF 및 통신 회로용 0402CP·0805F·1008F·FEC 시리즈</span><span data-lang="en">0402CP, 0805F, 1008F and FEC series for RF and communications circuits</span></p>
+                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <a href="/en/product-search?category=inductors&amp;subcategory=Wire-Wound%20RF"><span data-lang="ko">품번 검색</span><span data-lang="en">Find parts</span> <span aria-hidden="true">→</span></a></div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <h2><span data-lang="ko">제품 소개</span><span data-lang="en">Product Introduction</span></h2>
+                <p class="lead"><span data-lang="ko">고주파 회로에 쓰이는 권선형 세라믹 칩 인덕터입니다. 사용 주파수와 실장 크기에 맞춰 0402CP, 0805F, 1008F와 FEC 시리즈를 비교하세요.</span><span data-lang="en">Compare 0402CP, 0805F, 1008F and FEC wire-wound ceramic chip inductors by frequency and package size.</span></p>
+                <div class="notice"><span data-lang="ko">인덕턴스와 정격전류는 모델별로 다릅니다. 회로에 적용하기 전에 제품별 데이터시트와 인증 범위를 확인하세요.</span><span data-lang="en">Ratings vary by model. Check the individual datasheet and certification scope before use.</span></div>
+            </div>
+        </section>
+        <section id="series" class="series-directory"><div class="container"><h2><span data-lang="ko">시리즈별 데이터시트</span><span data-lang="en">Series datasheets</span></h2>
+<div class="pdf-family" id="wire-wound"><h3><span data-lang="ko">권선형 세라믹 칩 인덕터</span><span data-lang="en">Wire-wound ceramic chip inductors</span></h3>
+<ul class="catalog-files">
+<li><a href="/docu/datasheet/ind/Wire-Wound%20Ceramic%20Chip%20Inductor/0402CP.pdf" download>0402CP <small>PDF ↓</small></a></li>
+<li><a href="/docu/datasheet/ind/Wire-Wound%20Ceramic%20Chip%20Inductor/0805F.pdf" download>0805F <small>PDF ↓</small></a></li>
+<li><a href="/docu/datasheet/ind/Wire-Wound%20Ceramic%20Chip%20Inductor/1008F.pdf" download>1008F <small>PDF ↓</small></a></li>
+<li><a href="/docu/datasheet/ind/Wire-Wound%20Ceramic%20Chip%20Inductor/FEC0603CP.pdf" download>FEC0603CP <small>PDF ↓</small></a></li>
+<li><a href="/docu/datasheet/ind/Wire-Wound%20Ceramic%20Chip%20Inductor/FEC0805CP.pdf" download>FEC0805CP <small>PDF ↓</small></a></li>
+<li><a href="/docu/datasheet/ind/Wire-Wound%20Ceramic%20Chip%20Inductor/FEC1008CP.pdf" download>FEC1008CP <small>PDF ↓</small></a></li>
+</ul></div>
+</div></section>
+
+        <section>
+            <div class="container">
+                <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
+                <div class="application-grid">
+                    <div class="application">5G</div>
+                    <div class="application"><span data-lang="ko">네트워크 장비</span><span data-lang="en">Networking</span></div>
+                    <div class="application"><span data-lang="ko">AI 서버</span><span data-lang="en">AI Server</span></div>
+                    <div class="application">DC/DC</div>
+                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
+                    <div class="application"><span data-lang="ko">산업기기</span><span data-lang="en">Industrial</span></div>
+                    <div class="application"><span data-lang="ko">의료기기</span><span data-lang="en">Medical</span></div>
+                    <div class="application"><span data-lang="ko">스마트 전력</span><span data-lang="en">Smart Power</span></div>
+                </div>
+            </div>
+        </section>
+        <section class="alt">
+            <div class="container">
+                <div class="contact-box"><h2><span data-lang="ko">품번 검색 및 문의</span><span data-lang="en">Find parts or ask a question</span></h2><p><span data-lang="ko">사용 주파수, 인덕턴스, 전류와 크기 등 필요한 조건을 알려주세요. 적합한 품번과 자료를 안내해 드립니다.</span><span data-lang="en">Share the details you know, such as operating frequency, inductance, current and dimensions. We can help identify suitable parts and provide documentation.</span></p>
+<div class="catalog-actions"><a class="btn" href="/en/product-search?category=inductors&amp;subcategory=Wire-Wound%20RF"><span data-lang="ko">등록 품번 확인</span><span data-lang="en">Find listed parts</span></a>
+<a class="btn catalog-alt" href="/en/?pdcPart=Wire-Wound%20Ceramic%20Chip%20Inductors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a></div>
+</div>
+            </div>
+        </section>
+    </main>
+    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safeLang = lang === 'en' ? 'en' : 'ko'; root.lang = safeLang; document.title = root.lang === 'en' ? "Wire-Wound Ceramic Chip Inductors | CERANIX" : "권선형 세라믹 칩 인덕터 | 세라닉스";  buttons.forEach(button => button.classList.toggle('active', button.dataset.setLang === safeLang)); window.ceranixLanguage?.write(safeLang) } buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
+</body>
+
+</html>

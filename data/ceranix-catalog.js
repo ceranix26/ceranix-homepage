@@ -1,5 +1,5 @@
 'use strict';
-const MANIFEST_FILE = './data/product-manifest.csv';
+const MANIFEST_FILE = '/data/product-manifest.csv';
 // Use the existing Samsung key in saved searches, public links and inquiries.
 function crossMaker(value = '') {
     return /^(?:Samsung(?:[ -]*Electro[ -]*Mechanics)?|삼성\s*전기|삼성|SEMCO)$/i.test(value.trim()) ? 'Samsung' : value;
@@ -8,7 +8,7 @@ function makerLabel(value) {
     return crossMaker(value)==='Samsung' ? tx('삼성전기 (Samsung)','Samsung Electro-Mechanics') : value;
 }
 async function crossIndex() {
-    const res = await fetch('./data/cross-v2/index.json', { cache: 'no-cache' });
+    const res = await fetch('/data/cross-v2/index.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error('Cross Reference index');
     const index = await res.json();
     if (!Array.isArray(index) || !index.length) throw new Error('Empty index');
@@ -20,7 +20,8 @@ async function crossChunks(index, manufacturer, query) {
         (!query || entry.parts.some(part => normalizePart(part).includes(query))));
     const rows = await Promise.all(files.map(async entry => {
         if (!/^[a-f0-9]{64}\.json$/.test(entry.file)) throw new Error('Invalid file');
-        const res = await fetch('./data/cross-v2/' + entry.file);
+        const base = /^https?:$/.test(location.protocol) ? '' : '.';
+        const res = await fetch(base + '/data/cross-v2/' + entry.file);
         if (!res.ok) throw new Error('Missing Cross Reference data');
         const bytes = await res.arrayBuffer();
         const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
@@ -98,14 +99,32 @@ function parseCSV(text) {
         ));
 }
 
-async function fetchCSV(path) {
+// Keep the manifest live. Only the CSV bodies are bundled, with a build-time
+// digest so a corrupt response or mixed release reverts to separate requests.
+const PACK_SHA256 = '5fa1043ea7564817f800dd146f20e9596389be5baf771d239bacfc767e2dffc0';
+async function loadPack() {
+    if (!globalThis.crypto?.subtle || typeof DecompressionStream !== 'function') return null;
+    const response = await fetch('/assets/catalog-pack.json', {
+        cache:'no-cache', signal:globalThis.AbortSignal?.timeout?.(5000)
+    });
+    if (!response.ok) return null;
+    const {gzip} = await response.json();
+    const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(gzip) :
+        Uint8Array.from(atob(gzip), c => c.charCodeAt(0));
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') !== PACK_SHA256) return null;
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).json();
+}
+
+async function fetchText(path) {
     const response = await fetch(path, { cache: 'no-cache' });
 
     if (!response.ok) {
         throw new Error(`${path}: HTTP ${response.status}`);
     }
 
-    return parseCSV(await response.text());
+    return response.text();
 }
 
 function uniqueSorted(values) {
@@ -116,9 +135,10 @@ function normalizePackage(value) {
     return /^\d{3}$/.test(value) ? value.padStart(4, '0') : value;
 }
 
-async function loadProductFile(fileName) {
+async function loadProductFile(fileName, pack) {
     if (!fileCache.has(fileName)) {
-        fileCache.set(fileName, fetchCSV(`./data/${fileName}`).then(rows => rows.map(row => {
+        const text = pack ? Promise.resolve(pack[fileName]) : fetchText('/data/' + fileName);
+        fileCache.set(fileName, text.then(parseCSV).then(rows => rows.map(row => {
             const primary = row.PrimarySpec || '';
             const dielectric = primary.match(/\b(?:C[0O]G|NP0|NPO|[XYZ]\d[A-Z])\b/i)?.[0]?.toUpperCase();
             const tolerance = primary.match(/(?:-\d+(?:\.\d+)?%?\s*(?:\/|~)\s*\+\d+(?:\.\d+)?%|±\s*\d+(?:\.\d+)?\s*(?:%|pF|nF|[uµμ]F|nH|[uµμ]H))/i)?.[0];
@@ -350,8 +370,11 @@ function searchMask() {
 function countLabel(n,fe) {
     return (n||!fe?n.toLocaleString():'')+(fe?(n?' + ':'')+'FE '+fe:'');
 }
+function englishCount(n, unit) {
+    return n.toLocaleString('en')+' '+unit+(n===1?'':'s');
+}
 function countText(n,fe) {
-    return tx('품번 '+n.toLocaleString()+'개',n.toLocaleString()+' parts')+(fe?' · FE '+fe:'');
+    return tx('품번 '+n.toLocaleString()+'개',englishCount(n,'part'))+(fe?' · FE '+fe:'');
 }
 
 
@@ -720,13 +743,19 @@ function requestDocument(row) {
     const q=new URLSearchParams({inquiry:'Technical',pdcPart:row.PartNumber});
     return '<a class="document-link" href="/?'+esc(q.toString())+'#contact">'+tx('규격서 요청','Request datasheet')+'</a>';
 }
+const DETAIL_PARTS = new Set([
+    'FV31X102K102PXG', 'FV31X221K102PXG', 'FV31X222K102ECG', 'FV31X682K102ECG',
+    'FV31N101J102PXG', 'FV31X471K102ECG', 'FV31X472K102ECG', 'FV43X102K202ECG', 'FV43X103K202EGG'
+]);
 function productRowMarkup(row) {
     const part = row.PartNumber;
     const match = compared && mode==='spec' && normalizePart(part)===normalizePart(source.part);
     const detail=detailsFor(row);
     const links = match ? inquiryLinks(part,source.manufacturer,source.competitorPart) : inquiryLinks(part);
+    const label = mode==='spec' && !row.stockOnly && DETAIL_PARTS.has(part)
+        ? '<a href="/parts/'+part+'">'+esc(part)+'</a>' : esc(part);
     const values = [
-        '<strong class="part-code">'+esc(part)+'</strong>'+links,
+        '<strong class="part-code">'+label+'</strong>'+links,
         '<strong>'+shortSpec(row)+'</strong>'+(detail?'<div class="spec-detail">'+detail+'</div>':'')+
         (row.supplement ? '<div class="spec-detail">'+tx('제조사 자료 ','Manufacturer PDF · p. ')+row.sourcePage+tx('쪽','')+'</div>':''),
         kind(row)+checkNote(row)+(docs(row) ? '<div>'+docs(row)+'</div>':requestDocument(row)),
@@ -871,8 +900,8 @@ function specResults(query) {
         return;
     }
     const total=rows.length.toLocaleString();
-    statusEl.textContent=tx('등록 품번 '+total+'개',total+' catalog parts')+
-        (matches.length ? tx(' · FE 참고 규격 '+matches.length+'개',' · '+matches.length+' FE reference ratings') : '')+
+    statusEl.textContent=tx('등록 품번 '+total+'개',englishCount(rows.length,'catalog part'))+
+        (matches.length ? tx(' · FE 참고 규격 '+matches.length+'개',' · '+englishCount(matches.length,'FE reference rating')) : '')+
         (compared && query ? tx(' · 비교 품번 ',' · Compared with ')+makerLabel(source.manufacturer)+' '+source.competitorPart : '');
     renderRows(rows);
     if(matches.length) renderFeRanges(matches,Boolean(query||filters.series||filters.subcategory||!rows.length));
@@ -894,7 +923,7 @@ function stockResults(query) {
         resultsEl.innerHTML='<button type="button" class="page-btn" data-stock="">'+tx('공개 재고 전체 보기','All listed stock')+'</button>'+help(queries.stock);
         return;
     }
-    statusEl.textContent=tx('공개 재고 '+matches.length+'건',matches.length+' listed items')+' · '+date;
+    statusEl.textContent=tx('공개 재고 '+matches.length+'건',englishCount(matches.length,'listed item'))+' · '+date;
     renderRows(matches.map(([part])=>lookupOriginal(part)||stockOnlyRow(part)));
 }
 async function crossResults(query,n) {
@@ -929,9 +958,9 @@ async function crossResults(query,n) {
             alternate+'</div>'+help([maker,queries.cross].filter(Boolean).join(' '));
         return;
     }
-    const total=rows.reduce((sum,g)=>sum+g.candidates.length,0).toLocaleString();
-    statusEl.textContent=tx('타사 품번 '+rows.length.toLocaleString()+'개 · 주요 사양이 같은 PDC 후보 '+total+'개. 적용 전에 용도와 인증, 상세 사양을 확인하세요.',
-        rows.length.toLocaleString()+' competitor parts · '+total+' PDC candidates with similar key specs. Check the application, approvals and specifications before substitution.');
+    const total=rows.reduce((sum,g)=>sum+g.candidates.length,0);
+    statusEl.textContent=tx('타사 품번 '+rows.length.toLocaleString()+'개 · 주요 사양이 같은 PDC 후보 '+total.toLocaleString()+'개. 적용 전에 용도와 인증, 상세 사양을 확인하세요.',
+        englishCount(rows.length,'competitor part')+' · '+englishCount(total,'PDC candidate')+' with similar key specs. Check the application, approvals and specifications before substitution.');
     if (rows.some(group=>group.candidates.some(aecCandidate))) {
         statusEl.textContent+=tx(' 후보의 AEC-Q200 표시는 해당 PDC 제품에만 적용됩니다.',
             ' Each AEC-Q200 label applies only to the listed PDC part.');
@@ -1057,9 +1086,7 @@ function events() {
     mobile.addEventListener('change',()=>{$('catalogFilters').open=!mobile.matches;$('featuredStock').open=!mobile.matches;});
 }
 async function initSearch() {
-    let language='ko';
-    try {language=localStorage.getItem('ceranix-language') || 'ko';} catch {}
-    setLanguage(language);
+    setLanguage(window.ceranixLanguage.read());
     activate(mode);
     $('catalogFilters').open=!mobile.matches || Boolean(saved?.open && saved?.mobile);
     $('featuredStock').open=saved?.mobile===mobile.matches ? saved.featured : !mobile.matches;
@@ -1068,11 +1095,18 @@ async function initSearch() {
     statusEl.textContent=tx('제품 정보를 불러오고 있습니다.','Loading catalog.');
     const stockRequest=loadStock().catch(()=>null);
     const crossRequest=crossIndex().catch(()=>[]);
-    const supplementRequest=fetch('./data/datasheet-specifications.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
-    const rangeRequest=loadProductFile('fe-ranges.csv').catch(()=>{partial=true;return [];});
-    const manifest=await fetchCSV(MANIFEST_FILE).catch(()=>{partial=true;return [];});
-    const files=manifest.filter(r=>r.File!=='products-csr.csv');
-    const rows=await Promise.all(files.map(row=>loadProductFile(row.File).catch(()=>{partial=true;return [];})));
+    const supplementRequest=fetch('/data/datasheet-specifications.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
+    const [manifest, bundle] = await Promise.all([
+        fetchText(MANIFEST_FILE).catch(()=>{partial=true;return '';}),
+        loadPack().catch(()=>null)
+    ]);
+    const files=parseCSV(manifest).filter(r=>r.File!=='products-csr.csv');
+    const pack = bundle?.['product-manifest.csv']?.replace(/^\uFEFF/,'')===manifest &&
+        typeof bundle['fe-ranges.csv']==='string' && files.every(r=>typeof bundle[r.File]==='string')
+        ? bundle : null;
+    const load = file => loadProductFile(file,pack).catch(()=>{partial=true;return [];});
+    const rangeRequest=load('fe-ranges.csv');
+    const rows=await Promise.all(files.map(row=>load(row.File)));
     const supplement=await supplementRequest;
     stock=await stockRequest;
     refs=await crossRequest;

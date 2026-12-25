@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Review PDC chip resistors for surge and high-power applications. Compare series and download the manufacturer’s datasheets." data-ko="과도 전압과 높은 부하가 걸리는 회로에 사용할 PDC 내서지·고전력 칩 저항의 시리즈별 특성과 데이터시트를 확인하세요." data-en="Review PDC chip resistors for surge and high-power applications. Compare series and download the manufacturer’s datasheets.">
+    <title data-ko="내서지·고전력 칩 저항 | 세라닉스" data-en="Anti-Surge &amp; High-Power Resistors | CERANIX">Anti-Surge &amp; High-Power Resistors | CERANIX</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/en/products/chip-resistors/anti-surge-resistors">
+    <style>
+        :root {
+            --navy: #062b63;
+            --blue: #009fe3;
+            --light: #f6f9fc;
+            --text: #1a1a1a;
+            --muted: #667085;
+            --line: #d9e2ec
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: "Pretendard", "Noto Sans KR", "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.65
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto
+        }
+
+        [data-lang] {
+            display: none
+        }
+
+        html[lang="ko"] [data-lang="ko"],
+        html[lang="en"] [data-lang="en"] {
+            display: initial
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, .96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(10px)
+        }
+
+        nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center
+        }
+
+        .logo {
+            width: 210px;
+            max-height: 48px;
+            object-fit: contain
+        }
+
+        .logo-fallback {
+            display: none;
+            color: var(--navy);
+            font-size: 25px;
+            font-weight: 900
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--blue)
+        }
+
+        .lang-switch {
+            display: flex;
+            padding: 3px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #f7f9fc
+        }
+
+        .lang-btn {
+            padding: 7px 11px;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--muted);
+            font-weight: 800;
+            cursor: pointer
+        }
+
+        .lang-btn.active {
+            color: #fff;
+            background: var(--navy)
+        }
+
+        .hero {
+            padding: 105px 20px;
+            color: #fff;
+            text-align: center;
+            background: radial-gradient(circle at 15% 20%, rgba(0, 184, 255, .34), transparent 36%), linear-gradient(135deg, #041c43, #073979 65%, #086ca4)
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 7px 14px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            font-weight: 800
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 68px);
+            line-height: 1.1
+        }
+
+        .subtitle {
+            max-width: 850px;
+            margin: 18px auto 0;
+            color: #dcecff;
+            font-size: clamp(18px, 2.3vw, 24px)
+        }
+
+        section {
+            padding: 78px 0
+        }
+
+        section.alt {
+            background: var(--light)
+        }
+
+        h2 {
+            margin-bottom: 18px;
+            color: var(--navy);
+            font-size: clamp(29px, 4vw, 38px)
+        }
+
+        .lead {
+            max-width: 930px;
+            color: var(--muted)
+        }
+
+        .lead+.lead {
+            margin-top: 14px
+        }
+
+        .notice {
+            margin-top: 22px;
+            padding: 16px 18px;
+            border-left: 4px solid var(--blue);
+            background: #f7fbfe;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .family-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 28px
+        }
+
+        .family {
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff
+        }
+
+        .family h3 {
+            color: var(--navy);
+            font-size: 18px
+        }
+
+        .family p {
+            margin-top: 7px;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .series-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 32px
+        }
+
+        .series-card {
+            position: relative;
+            display: block;
+            height: 100%;
+            padding: 30px 78px 30px 30px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 18px 38px rgba(25, 52, 84, .12);
+            transform: translateY(-6px);
+            transition: .25s
+        }
+
+        .series-card:hover,
+        .series-card:focus-visible {
+            border-color: var(--blue);
+            box-shadow: 0 26px 48px rgba(25, 52, 84, .22);
+            transform: translateY(-13px);
+            outline: none
+        }
+
+        .series-card h3 {
+            margin-bottom: 4px;
+            color: var(--navy);
+            font-size: 22px
+        }
+
+        .series-type {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 800
+        }
+
+        .series-card ul {
+            padding-left: 20px;
+            color: var(--muted)
+        }
+
+        .series-card li+li {
+            margin-top: 5px
+        }
+
+        .download-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            transition: .25s
+        }
+
+        .series-card:hover .download-icon {
+            transform: translateY(3px) scale(1.06)
+        }
+
+        .download-label {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 800
+        }
+
+        .table-wrap {
+            margin-top: 28px;
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse
+        }
+
+        th,
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top
+        }
+
+        th {
+            color: #fff;
+            background: var(--navy);
+            font-size: 14px
+        }
+
+        td {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        tr:last-child td {
+            border-bottom: 0
+        }
+
+        td strong {
+            color: var(--navy)
+        }
+
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 28px
+        }
+
+        .application {
+            padding: 22px 18px;
+            border-radius: 10px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--navy), #0a5f9e);
+            text-align: center;
+            font-weight: 800
+        }
+
+        .contact-box {
+            padding: 42px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #fff;
+            text-align: center
+        }
+
+        .contact-box p {
+            max-width: 700px;
+            margin: auto;
+            color: var(--muted)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 24px;
+            padding: 13px 26px;
+            border-radius: 7px;
+            color: #fff;
+            background: var(--blue);
+            font-weight: 800
+        }
+
+        .btn:hover {
+            background: #0089c4
+        }
+
+        footer {
+            padding: 26px;
+            color: #c9d5e3;
+            background: #03172f;
+            text-align: center
+        }
+
+        @media(max-width:860px) {
+            .nav-links {
+                display: none
+            }
+
+            .series-grid,
+            .family-strip {
+                grid-template-columns: 1fr
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:480px) {
+            .container {
+                width: min(100% - 26px, 1120px)
+            }
+
+            .logo {
+                width: 170px
+            }
+
+            section {
+                padding: 62px 0
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr
+            }
+
+            .series-card {
+                padding: 72px 24px 26px;
+                transform: none
+            }
+
+            .series-card:hover {
+                transform: translateY(-5px)
+            }
+
+            .contact-box {
+                padding: 28px 20px
+            }
+        }
+
+        .catalog-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+        .catalog-actions .btn {margin:0;min-height:46px;padding:12px 19px;text-align:center}
+        .catalog-actions .catalog-alt {color:#00557d;background:#fff;border:1px solid #7babc1}
+        .catalog-actions .catalog-alt:hover {background:#e4f5ff;color:#003851}
+        .hero h1 {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+        .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+        @media (max-width:540px) {.catalog-actions .btn {width:100%}}
+    </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/site.js?v=20261226a"></script>
+<!-- discovery -->
+<link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/chip-resistors/anti-surge-resistors">
+<link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/chip-resistors/anti-surge-resistors">
+<link rel="alternate" hreflang="x-default" href="https://www.ceranix.co.kr/products/chip-resistors/anti-surge-resistors">
+<meta property="og:site_name" content="CERANIX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anti-Surge &amp; High-Power Resistors | CERANIX">
+<meta property="og:description" content="Review PDC chip resistors for surge and high-power applications. Compare series and download the manufacturer’s datasheets.">
+<meta property="og:url" content="https://www.ceranix.co.kr/en/products/chip-resistors/anti-surge-resistors">
+<meta property="og:image" content="https://www.ceranix.co.kr/LOGO.png">
+<meta property="og:image:alt" content="CERANIX">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ceranix.co.kr/en/"},{"@type":"ListItem","position":2,"name":"PDC Chip Resistors","item":"https://www.ceranix.co.kr/en/products/chip-resistors/chip-resistors"},{"@type":"ListItem","position":3,"name":"Anti-Surge & High-Power Resistors","item":"https://www.ceranix.co.kr/en/products/chip-resistors/anti-surge-resistors"}]}</script>
+<!-- /discovery -->
+</head>
+
+<body>
+    <a class="skip-content" href="#main-content"><span data-lang="ko">본문 바로가기</span><span data-lang="en">Skip to content</span></a>
+    <header>
+        <nav class="container site-nav" aria-label="Main navigation">
+            <a class="brand" href="/en/" aria-label="CERANIX home"><img class="logo" src="/LOGO.png" alt="CERANIX"></a>
+            <a class="nav-search" href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Search</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-bars" aria-hidden="true"></span>
+                <span data-lang="ko">메뉴</span><span data-lang="en">Menu</span>
+            </button>
+            <div class="site-panel" id="site-menu">
+                <ul class="nav-links">
+                    <li><a href="/en/#about"><span data-lang="ko">회사 소개</span><span data-lang="en">About</span></a></li>
+                    <li><a href="/en/#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li>
+                    <li><a href="/en/#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li>
+                    <li><a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li>
+                    <li><a href="/en/#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
+                    <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1" class="product-page">
+        <section class="hero">
+            <div class="container"><span class="eyebrow">PDC CHIP RESISTORS</span>
+                <h1><span data-lang="ko">내서지·고전력 칩 저항</span><span data-lang="en">Anti-Surge &amp; High-Power Resistors</span></h1>
+                <p class="subtitle"><span data-lang="ko">서지·펄스·고전력·내황 환경을 위한 후막 칩 저항기</span><span
+                        data-lang="en">Thick-film chip resistors for surge, pulse, high-power and anti-sulfur
+                        environments</span></p>
+                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <a href="/en/product-search?category=chip-resistors&amp;subcategory=High%20Power"><span data-lang="ko">고전력 품번 검색</span><span data-lang="en">High-power parts</span> <span aria-hidden="true">→</span></a></div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <h2><span data-lang="ko">제품 소개</span><span data-lang="en">Product Introduction</span></h2>
+                <p class="lead"><span data-lang="ko">PDC 특수 저항기 제품군은 서지 내성 FPS·FNF, 고전력 FPF, Triple Power FPS·FPF, 내황
+                        FPF-ME와 고저항 FHF로 구성됩니다. 회로의 순간 펄스, 높은 정격전력, 자동차용 신뢰성, 황화 환경 및 초고저항 요구에 따라 시리즈를 구분해 검토할 수
+                        있습니다.</span><span data-lang="en">PDC specialty resistor families include surge-resistant FPS and
+                        FNF, high-power FPF, Triple Power FPS and FPF, anti-sulfur FPF-ME, and high-ohmic FHF series.
+                        Select a family according to pulse, power, automotive reliability, sulfur exposure and
+                        high-resistance requirements.</span></p>
+                <div class="family-strip">
+                    <div class="family">
+                        <h3>Anti-Surge</h3>
+                        <p>FPS / FPS Triple / FNF</p>
+                    </div>
+                    <div class="family">
+                        <h3>High Power</h3>
+                        <p>FPF / FPF Triple / FPF-ME</p>
+                    </div>
+                    <div class="family">
+                        <h3>High Ohmic</h3>
+                        <p>FHF 10MΩ~100MΩ</p>
+                    </div>
+                </div>
+                <div class="notice"><span data-lang="ko">서지 내량은 파형, 펄스 폭, 반복 주기, 저항값, 패키지, PCB 패턴과 주위 온도에 따라 달라집니다. 최종
+                        설계에서는 데이터시트의 Surge Performance와 Derating 조건을 실제 회로에서 검증하세요.</span><span data-lang="en">Surge
+                        capability varies with waveform, pulse width, repetition, resistance, package, PCB trace and
+                        ambient temperature. Verify datasheet surge curves and derating conditions in the actual
+                        circuit.</span></div>
+            </div>
+        </section>
+        <section id="series" class="alt">
+            <div class="container">
+                <h2><span data-lang="ko">시리즈별 사양 및 데이터시트</span><span data-lang="en">Series Specifications and
+                        Datasheets</span></h2>
+                <p class="lead"><span data-lang="ko">카드 전체를 클릭하면 해당 데이터시트를 다운로드합니다.</span><span data-lang="en">Select a
+                        card to download the corresponding datasheet.</span></p>
+                <div class="series-grid"><a class="series-card" download
+                        href="/docu/datasheet/Chip-R/PDC_Speciality/FPS.pdf"
+                       >
+                        <img class="download-icon" src="/images/download-button.png" alt="" aria-hidden="true">
+                        <h3>FPS Series</h3><span class="series-type">High-Power &amp; Anti-Surge</span>
+                        <ul>
+                            <li><b>Size:</b> 0603~2512</li>
+                            <li><b>Resistance:</b> 1Ω~1MΩ / 0Ω jumper</li>
+                            <li><b>Power:</b> 1/8W~2W</li>
+                            <li><b>Tolerance:</b> ±1% / ±5%</li>
+                            <li>AEC-Q200 · Anti-Sulfur option</li>
+                        </ul>
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
+                                Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/PDC_Speciality/FPS_Triple.pdf"
+                       >
+                        <img class="download-icon" src="/images/download-button.png" alt="" aria-hidden="true">
+                        <h3>FPS Triple Power</h3><span class="series-type">Triple Rated Power &amp; Anti-Surge</span>
+                        <ul>
+                            <li><b>Size:</b> 0603 / 0805 / 1206</li>
+                            <li><b>Resistance:</b> 1Ω~1MΩ</li>
+                            <li><b>Power:</b> 1/3W~3/4W</li>
+                            <li><b>Tolerance:</b> ±1% / ±5%</li>
+                            <li>AEC-Q200 · Anti-Sulfur option</li>
+                        </ul>
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
+                                Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/PDC_Speciality/FNF.pdf"
+                       >
+                        <img class="download-icon" src="/images/download-button.png" alt="" aria-hidden="true">
+                        <h3>FNF Series</h3><span class="series-type">Anti-Surge Thick Film</span>
+                        <ul>
+                            <li><b>Size:</b> 0603~2512</li>
+                            <li><b>Resistance:</b> 1Ω~1MΩ</li>
+                            <li><b>Power:</b> 1/10W~1W</li>
+                            <li><b>Tolerance:</b> ±5% / ±10% / ±15% / ±20%</li>
+                            <li>AEC-Q200 option</li>
+                        </ul>
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
+                                Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/PDC_Speciality/FPF.pdf"
+                       >
+                        <img class="download-icon" src="/images/download-button.png" alt="" aria-hidden="true">
+                        <h3>FPF Series</h3><span class="series-type">High Rated Power Thick Film</span>
+                        <ul>
+                            <li><b>Size:</b> 0402~2512</li>
+                            <li><b>Resistance:</b> 1Ω~1MΩ / 0Ω jumper</li>
+                            <li><b>Power:</b> 1/8W~2W</li>
+                            <li><b>Tolerance:</b> ±1% / ±5%</li>
+                            <li>AEC-Q200 · High precision</li>
+                        </ul>
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
+                                Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/PDC_Speciality/FPF_Triple.pdf"
+                       >
+                        <img class="download-icon" src="/images/download-button.png" alt="" aria-hidden="true">
+                        <h3>FPF Triple Power</h3><span class="series-type">Triple Rated Power Thick Film</span>
+                        <ul>
+                            <li><b>Size:</b> 0603~2512</li>
+                            <li><b>Resistance:</b> 1Ω~1MΩ / 0Ω jumper</li>
+                            <li><b>Power:</b> 1/3W~3W</li>
+                            <li><b>Tolerance:</b> ±1% / ±5%</li>
+                            <li>AEC-Q200 · High-current jumper</li>
+                        </ul>
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
+                                Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/PDC_Speciality/FPF_ME.pdf"
+                       >
+                        <img class="download-icon" src="/images/download-button.png" alt="" aria-hidden="true">
+                        <h3>FPF-ME Series</h3><span class="series-type">High Power Anti-Sulfur</span>
+                        <ul>
+                            <li><b>Size:</b> 0402~2512</li>
+                            <li><b>Resistance:</b> 1Ω~1MΩ / 0Ω jumper</li>
+                            <li><b>Power:</b> 1/8W~2W</li>
+                            <li><b>Tolerance:</b> ±1% / ±5%</li>
+                            <li>AEC-Q200 · ASTM B-809</li>
+                        </ul>
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
+                                Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/PDC_Speciality/FHF.pdf"
+                       >
+                        <img class="download-icon" src="/images/download-button.png" alt="" aria-hidden="true">
+                        <h3>FHF Series</h3><span class="series-type">High Ohmic Lead Free</span>
+                        <ul>
+                            <li><b>Size:</b> 0402~1206</li>
+                            <li><b>Resistance:</b> 10MΩ~100MΩ</li>
+                            <li><b>Power:</b> 1/16W~1/4W</li>
+                            <li><b>Tolerance:</b> ±1% / ±5%</li>
+                            <li>RoHS · Halogen Free</li>
+                        </ul>
+                        <span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span data-lang="en">Download
+                                Datasheet</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <h2><span data-lang="ko">시리즈 비교</span><span data-lang="en">Series Comparison</span></h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Series</th>
+                                <th>Type</th>
+                                <th>Size</th>
+                                <th>Resistance</th>
+                                <th>Power</th>
+                                <th>Key Feature</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>FPS Series</strong></td>
+                                <td>High-Power &amp; Anti-Surge</td>
+                                <td>0603~2512</td>
+                                <td>1Ω~1MΩ / 0Ω jumper</td>
+                                <td>1/8W~2W</td>
+                                <td>AEC-Q200 · Anti-Sulfur option</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FPS Triple Power</strong></td>
+                                <td>Triple Rated Power &amp; Anti-Surge</td>
+                                <td>0603 / 0805 / 1206</td>
+                                <td>1Ω~1MΩ</td>
+                                <td>1/3W~3/4W</td>
+                                <td>AEC-Q200 · Anti-Sulfur option</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FNF Series</strong></td>
+                                <td>Anti-Surge Thick Film</td>
+                                <td>0603~2512</td>
+                                <td>1Ω~1MΩ</td>
+                                <td>1/10W~1W</td>
+                                <td>AEC-Q200 option</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FPF Series</strong></td>
+                                <td>High Rated Power Thick Film</td>
+                                <td>0402~2512</td>
+                                <td>1Ω~1MΩ / 0Ω jumper</td>
+                                <td>1/8W~2W</td>
+                                <td>AEC-Q200 · High precision</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FPF Triple Power</strong></td>
+                                <td>Triple Rated Power Thick Film</td>
+                                <td>0603~2512</td>
+                                <td>1Ω~1MΩ / 0Ω jumper</td>
+                                <td>1/3W~3W</td>
+                                <td>AEC-Q200 · High-current jumper</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FPF-ME Series</strong></td>
+                                <td>High Power Anti-Sulfur</td>
+                                <td>0402~2512</td>
+                                <td>1Ω~1MΩ / 0Ω jumper</td>
+                                <td>1/8W~2W</td>
+                                <td>AEC-Q200 · ASTM B-809</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FHF Series</strong></td>
+                                <td>High Ohmic Lead Free</td>
+                                <td>0402~1206</td>
+                                <td>10MΩ~100MΩ</td>
+                                <td>1/16W~1/4W</td>
+                                <td>RoHS · Halogen Free</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="notice"><span data-lang="ko">FPF/FPS 제품은 동일 시리즈 안에서도 Standard, AEC-Q200, Anti-Sulfur 및 전력
+                        코드가 구분됩니다. 정확한 품번은 각 데이터시트의 Part Number 표를 확인하세요.</span><span data-lang="en">FPF/FPS products
+                        use separate standard, AEC-Q200, anti-sulfur and power codes. Verify the exact ordering code in
+                        each datasheet's Part Number table.</span></div>
+            </div>
+        </section>
+        <section class="alt">
+            <div class="container">
+                <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
+                <div class="application-grid">
+                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
+                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
+                    <div class="application"><span data-lang="ko">LED 조명</span><span data-lang="en">LED Lighting</span></div>
+                    <div class="application"><span data-lang="ko">산업용 제어</span><span data-lang="en">Industrial Control</span></div>
+                    <div class="application"><span data-lang="ko">디지털 계측기</span><span data-lang="en">Digital Meter</span></div>
+                    <div class="application"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span></div>
+                    <div class="application"><span data-lang="ko">메인보드</span><span data-lang="en">Motherboard</span></div>
+                    <div class="application"><span data-lang="ko">통신 장비</span><span data-lang="en">Telecom</span></div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <div class="contact-box"><h2><span data-lang="ko">품번 검색 및 문의</span><span data-lang="en">Find parts or ask a question</span></h2><p><span data-lang="ko">저항값, 정격전력, 패키지, 펄스 조건, AEC-Q200 및 내황 요구사항을 알려주시면 시리즈와 후보 품번 검토를
+                            지원합니다.</span><span data-lang="en">Send resistance, power, package, pulse, AEC-Q200 and
+                            anti-sulfur requirements for series and candidate part-number review.</span></p>
+<div class="catalog-actions"><a class="btn" href="/en/product-search?category=chip-resistors&amp;subcategory=High%20Power"><span data-lang="ko">고전력 품번 검색</span><span data-lang="en">Find high-power parts</span></a>
+<a class="btn catalog-alt" href="/en/?pdcPart=Anti-Surge%20%26%20High-Power%20Resistors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a></div>
+</div>
+            </div>
+        </section>
+    </main>
+    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safe = lang === 'en' ? 'en' : 'ko'; root.lang = safe; document.title = root.lang === 'en' ? "Anti-Surge & High-Power Resistors | CERANIX" : "내서지·고전력 칩 저항 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safe)); window.ceranixLanguage?.write(safe) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
+</body>
+
+</html>

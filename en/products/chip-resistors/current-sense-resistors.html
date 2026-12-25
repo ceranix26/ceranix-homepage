@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Compare PDC FBF and FMF current sense resistors. Check low resistance values, package sizes and series datasheets." data-ko="PDC FBF·FMF 전류 감지용 칩 저항의 저항값과 패키지를 확인하세요. 시리즈별 제조사 자료와 등록 품번을 함께 볼 수 있습니다." data-en="Compare PDC FBF and FMF current sense resistors. Check low resistance values, package sizes and series datasheets.">
+    <title data-ko="전류 감지 저항 | 세라닉스" data-en="Current Sense Resistors | CERANIX">Current Sense Resistors | CERANIX</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/en/products/chip-resistors/current-sense-resistors">
+    <style>
+        :root {
+            --navy: #062b63;
+            --blue: #009fe3;
+            --light: #f6f9fc;
+            --text: #1a1a1a;
+            --muted: #667085;
+            --line: #d9e2ec
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: "Pretendard", "Noto Sans KR", "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            line-height: 1.65
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto
+        }
+
+        [data-lang] {
+            display: none
+        }
+
+        html[lang="ko"] [data-lang="ko"],
+        html[lang="en"] [data-lang="en"] {
+            display: initial
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, .96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(10px)
+        }
+
+        nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center
+        }
+
+        .logo {
+            display: block;
+            width: 210px;
+            max-height: 48px;
+            object-fit: contain
+        }
+
+        .logo-fallback {
+            display: none;
+            color: var(--navy);
+            font-size: 25px;
+            font-weight: 900
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            list-style: none;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--blue)
+        }
+
+        .lang-switch {
+            display: flex;
+            padding: 3px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #f7f9fc
+        }
+
+        .lang-btn {
+            padding: 7px 11px;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: var(--muted);
+            font-weight: 800;
+            cursor: pointer
+        }
+
+        .lang-btn.active {
+            color: #fff;
+            background: var(--navy)
+        }
+
+        .hero {
+            padding: 105px 20px;
+            color: #fff;
+            text-align: center;
+            background: radial-gradient(circle at 15% 20%, rgba(0, 184, 255, .34), transparent 36%), linear-gradient(135deg, #041c43, #073979 65%, #086ca4)
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 7px 14px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            font-weight: 800
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7vw, 72px);
+            line-height: 1.1
+        }
+
+        .subtitle {
+            max-width: 850px;
+            margin: 18px auto 0;
+            color: #dcecff;
+            font-size: clamp(18px, 2.3vw, 24px)
+        }
+
+        section {
+            padding: 78px 0
+        }
+
+        section.alt {
+            background: var(--light)
+        }
+
+        h2 {
+            margin-bottom: 18px;
+            color: var(--navy);
+            font-size: clamp(29px, 4vw, 38px)
+        }
+
+        .lead {
+            max-width: 920px;
+            color: var(--muted)
+        }
+
+        .lead+.lead {
+            margin-top: 14px
+        }
+
+        .notice {
+            margin-top: 22px;
+            padding: 16px 18px;
+            border-left: 4px solid var(--blue);
+            background: #f7fbfe;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .series-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 32px
+        }
+
+        .series-card {
+            position: relative;
+            display: block;
+            height: 100%;
+            padding: 30px 78px 30px 30px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 18px 38px rgba(25, 52, 84, .12);
+            transform: translateY(-6px);
+            transition: .25s
+        }
+
+        .series-card:hover,
+        .series-card:focus-visible {
+            border-color: var(--blue);
+            box-shadow: 0 26px 48px rgba(25, 52, 84, .22);
+            transform: translateY(-13px);
+            outline: none
+        }
+
+        .series-card h3 {
+            margin-bottom: 4px;
+            color: var(--navy);
+            font-size: 22px
+        }
+
+        .series-type {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 800
+        }
+
+        .spec-list {
+            padding-left: 20px;
+            color: var(--muted)
+        }
+
+        .spec-list li+li {
+            margin-top: 5px
+        }
+
+        .download-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            transition: .25s
+        }
+
+        .series-card:hover .download-icon {
+            transform: translateY(3px) scale(1.06)
+        }
+
+        .download-label {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 800
+        }
+
+        .catalog-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            margin-top: 30px;
+            padding: 25px 28px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff
+        }
+
+        .catalog-box p {
+            color: var(--muted)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 24px;
+            padding: 13px 26px;
+            border-radius: 7px;
+            color: #fff;
+            background: var(--blue);
+            font-weight: 800
+        }
+
+        .catalog-box .btn {
+            margin-top: 0;
+            white-space: nowrap
+        }
+
+        .btn:hover {
+            background: #0089c4
+        }
+
+        .table-wrap {
+            margin-top: 28px;
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 12px
+        }
+
+        .comparison {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse
+        }
+
+        .comparison th,
+        .comparison td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top
+        }
+
+        .comparison th {
+            color: #fff;
+            background: var(--navy)
+        }
+
+        .comparison td {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .comparison tr:last-child td {
+            border: 0
+        }
+
+        .comparison strong {
+            color: var(--navy)
+        }
+
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 28px
+        }
+
+        .application {
+            padding: 22px 18px;
+            border-radius: 10px;
+            color: #fff;
+            background: linear-gradient(135deg, var(--navy), #0a5f9e);
+            text-align: center;
+            font-weight: 800
+        }
+
+        .contact-box {
+            padding: 42px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #fff;
+            text-align: center
+        }
+
+        .contact-box p {
+            max-width: 700px;
+            margin: auto;
+            color: var(--muted)
+        }
+
+        footer {
+            padding: 26px;
+            color: #c9d5e3;
+            background: #03172f;
+            text-align: center
+        }
+
+        @media(max-width:860px) {
+            .nav-links {
+                display: none
+            }
+
+            .series-grid {
+                grid-template-columns: 1fr
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .catalog-box {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .catalog-box .btn {
+                width: 100%
+            }
+        }
+
+        @media(max-width:480px) {
+            .container {
+                width: min(100% - 26px, 1120px)
+            }
+
+            .logo {
+                width: 170px
+            }
+
+            section {
+                padding: 62px 0
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr
+            }
+
+            .series-card {
+                padding: 72px 24px 26px;
+                transform: none
+            }
+
+            .series-card:hover {
+                transform: translateY(-5px)
+            }
+
+            .contact-box {
+                padding: 28px 20px
+            }
+        }
+
+        .catalog-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+        .catalog-actions .btn {margin:0;min-height:46px;padding:12px 19px;text-align:center}
+        .catalog-actions .catalog-alt {color:#00557d;background:#fff;border:1px solid #7babc1}
+        .catalog-actions .catalog-alt:hover {background:#e4f5ff;color:#003851}
+        .hero h1 {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+        .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+        @media (max-width:540px) {.catalog-actions .btn {width:100%}}
+    </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/site.js?v=20261226a"></script>
+<!-- discovery -->
+<link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/chip-resistors/current-sense-resistors">
+<link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/chip-resistors/current-sense-resistors">
+<link rel="alternate" hreflang="x-default" href="https://www.ceranix.co.kr/products/chip-resistors/current-sense-resistors">
+<meta property="og:site_name" content="CERANIX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Current Sense Resistors | CERANIX">
+<meta property="og:description" content="Compare PDC FBF and FMF current sense resistors. Check low resistance values, package sizes and series datasheets.">
+<meta property="og:url" content="https://www.ceranix.co.kr/en/products/chip-resistors/current-sense-resistors">
+<meta property="og:image" content="https://www.ceranix.co.kr/LOGO.png">
+<meta property="og:image:alt" content="CERANIX">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ceranix.co.kr/en/"},{"@type":"ListItem","position":2,"name":"PDC Chip Resistors","item":"https://www.ceranix.co.kr/en/products/chip-resistors/chip-resistors"},{"@type":"ListItem","position":3,"name":"Current Sense Resistors","item":"https://www.ceranix.co.kr/en/products/chip-resistors/current-sense-resistors"}]}</script>
+<!-- /discovery -->
+</head>
+
+<body>
+    <a class="skip-content" href="#main-content"><span data-lang="ko">본문 바로가기</span><span data-lang="en">Skip to content</span></a>
+    <header>
+        <nav class="container site-nav" aria-label="Main navigation">
+            <a class="brand" href="/en/" aria-label="CERANIX home"><img class="logo" src="/LOGO.png" alt="CERANIX"></a>
+            <a class="nav-search" href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Search</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-bars" aria-hidden="true"></span>
+                <span data-lang="ko">메뉴</span><span data-lang="en">Menu</span>
+            </button>
+            <div class="site-panel" id="site-menu">
+                <ul class="nav-links">
+                    <li><a href="/en/#about"><span data-lang="ko">회사 소개</span><span data-lang="en">About</span></a></li>
+                    <li><a href="/en/#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li>
+                    <li><a href="/en/#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li>
+                    <li><a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li>
+                    <li><a href="/en/#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
+                    <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1" class="product-page">
+        <section class="hero">
+            <div class="container"><span class="eyebrow">PDC CHIP RESISTORS</span>
+                <h1><span data-lang="ko">전류 감지 저항</span><span data-lang="en">Current Sense Resistors</span></h1>
+                <p class="subtitle"><span data-lang="ko">Metal Strip · Metal Foil · Metal Paste · Thick Film 전류 감지
+                        저항기</span><span data-lang="en">Metal Strip · Metal Foil · Metal Paste · Thick Film current-sense
+                        resistors</span></p>
+                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <a href="/en/product-search?category=chip-resistors&amp;subcategory=Current%20Sense"><span data-lang="ko">등록 품번 검색</span><span data-lang="en">Find listed parts</span> <span aria-hidden="true">→</span></a>
+                <a href="/en/product-search?category=chip-resistors&amp;series=FBF"><span data-lang="ko">FBF 품번 검색</span><span data-lang="en">Find FBF parts</span> <span aria-hidden="true">→</span></a></div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <h2><span data-lang="ko">제품 소개</span><span data-lang="en">Product Introduction</span></h2>
+                <p class="lead"><span data-lang="ko">전류 감지 저항 양단의 전압과 저항값으로 회로에 흐르는 전류를 계산할 수 있습니다.
+                        금속 스트립 FMF, 금속 포일 FOF, 금속 페이스트 FBF, 고출력 후막 FPF-L, 범용 후막 FCF-E의 사양을 비교해 보세요.</span><span
+                        data-lang="en">PDC current-sense resistors let you measure current from the voltage drop across a low resistance.
+                        Compare FMF metal strip, FOF metal foil, FBF metal paste, FPF-L high-power thick film and FCF-E general-purpose thick film.</span></p>
+                <p class="lead"><span data-lang="ko">제품 검색에서 ‘전류 감지’와 ‘고전력’ 중 어느 쪽을 선택해도 등록된 FBF 품번을 찾을 수 있습니다.
+                        예를 들어 FBF06FT-R082의 저항값은 82 mΩ(0.082 Ω)입니다.</span><span data-lang="en">Listed FBF parts appear under both
+                        Current Sense and High Power. For example, FBF06FT-R082 has a resistance of 82 mΩ (0.082 Ω).</span></p>
+                <div class="notice"><span data-lang="ko">시리즈별 표는 비교용입니다. 주문 전에 데이터시트의 정격표와 품번표에서 정격전력, 허용오차,
+                        저항 온도계수(TCR)와 사용 온도를 확인하세요.</span><span data-lang="en">Use the series table for comparison.
+                        Before ordering, check the datasheet rating and part number tables for power, tolerance, temperature coefficient of resistance (TCR)
+                        and operating temperature.</span>
+                </div>
+            </div>
+        </section>
+        <section id="series" class="alt">
+            <div class="container">
+                <h2><span data-lang="ko">시리즈별 사양 및 데이터시트</span><span data-lang="en">Series Specifications and
+                        Datasheets</span></h2>
+                <p class="lead"><span data-lang="ko">카드 전체를 클릭하면 해당 데이터시트를 다운로드합니다.</span><span data-lang="en">Select a
+                        card to download the corresponding datasheet.</span></p>
+                <div class="series-grid">
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/cs/FMF.pdf"><img
+                            class="download-icon" src="/images/download-button.png" alt="">
+                        <h3>FMF Series</h3><span class="series-type">Metal Strip · AEC-Q200</span>
+                        <ul class="spec-list">
+                            <li>1206 / 2512</li>
+                            <li>0Ω jumper, 0.5mΩ~100mΩ</li>
+                            <li>0.5W~3W</li>
+                            <li>±0.5% / ±1% / ±2% / ±5%</li>
+                            <li>Low EMF, low-inductance options</li>
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
+                                data-lang="en">Download Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/cs/FOF.pdf"><img
+                            class="download-icon" src="/images/download-button.png" alt="">
+                        <h3>FOF Series</h3><span class="series-type">Metal Foil · Anti-Sulfur</span>
+                        <ul class="spec-list">
+                            <li>0402 / 0603 / 0805 / 1206 / 2512</li>
+                            <li>2mΩ~700mΩ</li>
+                            <li>1/3W~2W</li>
+                            <li>±0.5% / ±1% / ±5%</li>
+                            <li>ASTM B-809 compliant option</li>
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
+                                data-lang="en">Download Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/cs/FBF.pdf"><img
+                            class="download-icon" src="/images/download-button.png" alt="">
+                        <h3>FBF Series</h3><span class="series-type">Metal Paste · Standard / Power</span>
+                        <ul class="spec-list">
+                            <li>0603~2512</li>
+                            <li>10mΩ~910mΩ</li>
+                            <li>1/8W~2W</li>
+                            <li>±0.5% / ±1% / ±2% / ±5%</li>
+                            <li>Standard and Power types</li>
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
+                                data-lang="en">Download Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/cs/FBF_AECQ.pdf"><img
+                            class="download-icon" src="/images/download-button.png" alt="">
+                        <h3>FBF-M Series</h3><span class="series-type">Metal Paste · AEC-Q200 · Anti-Sulfur</span>
+                        <ul class="spec-list">
+                            <li>0603~2512</li>
+                            <li>50mΩ~910mΩ</li>
+                            <li>1/8W~2W</li>
+                            <li>±1% / ±2% / ±5%</li>
+                            <li>AEC-Q200, EIA-977 option</li>
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
+                                data-lang="en">Download Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/cs/FBF_10R.pdf"><img
+                            class="download-icon" src="/images/download-button.png" alt="">
+                        <h3>FBF ≥1Ω Series</h3><span class="series-type">Metal Paste · AEC-Q200</span>
+                        <ul class="spec-list">
+                            <li>1206 / 2010 / 2512</li>
+                            <li>1Ω~10Ω</li>
+                            <li>1/4W~2W</li>
+                            <li>±1% / ±2% / ±5%</li>
+                            <li>TCR ±100ppm/°C</li>
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
+                                data-lang="en">Download Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/cs/FPF-L.pdf"><img
+                            class="download-icon" src="/images/download-button.png" alt="">
+                        <h3>FPF-L Series</h3><span class="series-type">Thick Film · High Power · AEC-Q200</span>
+                        <ul class="spec-list">
+                            <li>0603~2512</li>
+                            <li>50mΩ~910mΩ</li>
+                            <li>1/4W~2W</li>
+                            <li>±1% / ±5%</li>
+                            <li>RoHS, Halogen Free</li>
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
+                                data-lang="en">Download Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download href="/docu/datasheet/Chip-R/cs/FCF-E.pdf"><img
+                            class="download-icon" src="/images/download-button.png" alt="">
+                        <h3>FCF-E Series</h3><span class="series-type">Thick Film · General Purpose</span>
+                        <ul class="spec-list">
+                            <li>0603~2512</li>
+                            <li>10mΩ~910mΩ</li>
+                            <li>1/8W~2W</li>
+                            <li>±1% / ±2% / ±5%</li>
+                            <li>Standard and high-power options</li>
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
+                                data-lang="en">Download Datasheet</span></span>
+                    </a>
+                </div>
+                <div class="catalog-box">
+                    <div>
+                        <h3>PDC Chip Resistor Catalog</h3>
+                        <p><span data-lang="ko">전체 Chip-R 제품군과 품번 체계를 확인할 수 있는 종합 카탈로그입니다.</span><span
+                                data-lang="en">Review the complete Chip-R portfolio and part-number structure.</span>
+                        </p>
+                    </div><a class="btn" download href="/docu/datasheet/Chip-R/CHR_catalog.pdf"><span
+                            data-lang="ko">종합 카탈로그 다운로드</span><span data-lang="en">Download Catalog</span></a>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <h2><span data-lang="ko">시리즈 비교</span><span data-lang="en">Series Comparison</span></h2>
+                <div class="table-wrap">
+                    <table class="comparison">
+                        <thead>
+                            <tr>
+                                <th>Series</th>
+                                <th>Technology</th>
+                                <th>Resistance</th>
+                                <th>Power</th>
+                                <th>Size</th>
+                                <th>Key Feature</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>FMF</strong></td>
+                                <td>Metal Strip</td>
+                                <td>0Ω / 0.5mΩ~100mΩ</td>
+                                <td>0.5W~3W</td>
+                                <td>1206 / 2512</td>
+                                <td>AEC-Q200, Low EMF</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FOF</strong></td>
+                                <td>Metal Foil</td>
+                                <td>2mΩ~700mΩ</td>
+                                <td>1/3W~2W</td>
+                                <td>0402~2512</td>
+                                <td>±0.5%, Anti-Sulfur</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FBF</strong></td>
+                                <td>Metal Paste</td>
+                                <td>10mΩ~910mΩ</td>
+                                <td>1/8W~2W</td>
+                                <td>0603~2512</td>
+                                <td>Standard / Power</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FBF-M</strong></td>
+                                <td>Metal Paste</td>
+                                <td>50mΩ~910mΩ</td>
+                                <td>1/8W~2W</td>
+                                <td>0603~2512</td>
+                                <td>AEC-Q200, Anti-Sulfur</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FBF ≥1Ω</strong></td>
+                                <td>Metal Paste</td>
+                                <td>1Ω~10Ω</td>
+                                <td>1/4W~2W</td>
+                                <td>1206~2512</td>
+                                <td>AEC-Q200</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FPF-L</strong></td>
+                                <td>Thick Film</td>
+                                <td>50mΩ~910mΩ</td>
+                                <td>1/4W~2W</td>
+                                <td>0603~2512</td>
+                                <td>High Power</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FCF-E</strong></td>
+                                <td>Thick Film</td>
+                                <td>10mΩ~910mΩ</td>
+                                <td>1/8W~2W</td>
+                                <td>0603~2512</td>
+                                <td>General Purpose</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <section class="alt">
+            <div class="container">
+                <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
+                <div class="application-grid">
+                    <div class="application"><span data-lang="ko">배터리 팩 및 BMS</span><span data-lang="en">Battery Pack / BMS</span></div>
+                    <div class="application"><span data-lang="ko">전기차 및 자동차</span><span data-lang="en">EV / Automotive</span></div>
+                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
+                    <div class="application"><span data-lang="ko">DC-DC 컨버터</span><span data-lang="en">DC-DC Converter</span></div>
+                    <div class="application"><span data-lang="ko">배터리 충전기</span><span data-lang="en">Battery Charger</span></div>
+                    <div class="application"><span data-lang="ko">서버 전원</span><span data-lang="en">Server Power</span></div>
+                    <div class="application"><span data-lang="ko">시험 장비</span><span data-lang="en">Test Instrument</span></div>
+                    <div class="application"><span data-lang="ko">산업용 전자기기</span><span data-lang="en">Industrial Electronics</span></div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <div class="contact-box"><h2><span data-lang="ko">품번 검색 및 문의</span><span data-lang="en">Find parts or ask a question</span></h2><p><span data-lang="ko">필요 저항값, 정격전력, 허용오차, TCR, 크기, AEC-Q200 및 내황 조건을 알려주시면 후보 품번 검토를
+                            지원합니다.</span><span data-lang="en">Send resistance, power, tolerance, TCR, size, AEC-Q200 and
+                            anti-sulfur requirements for candidate review.</span></p>
+<div class="catalog-actions"><a class="btn" href="/en/product-search?category=chip-resistors&amp;subcategory=Current%20Sense"><span data-lang="ko">등록 품번 확인</span><span data-lang="en">Find listed parts</span></a>
+<a class="btn catalog-alt" href="/en/?pdcPart=Current%20Sense%20Resistors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a></div>
+</div>
+            </div>
+        </section>
+    </main>
+    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safe = lang === 'en' ? 'en' : 'ko'; root.lang = safe; document.title = root.lang === 'en' ? "Current Sense Resistors | CERANIX" : "전류 감지 저항 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safe)); window.ceranixLanguage?.write(safe) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
+</body>
+
+</html>

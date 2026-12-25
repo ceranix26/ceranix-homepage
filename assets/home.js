@@ -82,5 +82,11 @@
     });
     localize();
     toggle.hidden = false;
-    if (!motion.matches) video.play().catch(showState);
+    const connection = navigator.connection;
+    const limited = connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType);
+    if (!limited && !motion.matches && !location.hash) {
+        window.addEventListener('load', () => {
+            if (!motion.matches && !document.hidden && video.paused && !video.currentTime) video.play().catch(showState);
+        }, {once:true});
+    }
 })();

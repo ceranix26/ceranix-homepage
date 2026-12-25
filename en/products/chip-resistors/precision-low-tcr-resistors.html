@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta name="description" content="Review PDC precision chip resistor series for low temperature coefficients. Check tolerance and TCR in each datasheet." data-ko="PDC 정밀·저 TCR 칩 저항을 비교하고 제조사 데이터시트에서 저항값 허용오차와 저항 온도계수를 각각 확인하세요." data-en="Review PDC precision chip resistor series for low temperature coefficients. Check tolerance and TCR in each datasheet.">
+    <title data-ko="정밀·저 TCR 칩 저항 | 세라닉스" data-en="Precision / Low TCR Resistors | CERANIX">Precision / Low TCR Resistors | CERANIX</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/en/products/chip-resistors/precision-low-tcr-resistors">
+    <style>
+        :root {
+            --navy: #062b63;
+            --blue: #009fe3;
+            --light: #f6f9fc;
+            --text: #1a1a1a;
+            --muted: #667085;
+            --line: #d9e2ec
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: "Pretendard", "Noto Sans KR", "Segoe UI", Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--text);
+            background: #fff
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: auto
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, .96);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(10px)
+        }
+
+        nav {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            min-width: 180px
+        }
+
+        .logo {
+            display: block;
+            width: 210px;
+            max-width: 100%;
+            max-height: 48px;
+            object-fit: contain;
+            object-position: left center
+        }
+
+        .logo-fallback {
+            display: none;
+            color: var(--navy);
+            font-size: 25px;
+            font-weight: 900
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+            font-weight: 700;
+            font-size: 14px
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--blue)
+        }
+
+        .lang-switch {
+            display: flex;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 3px;
+            background: #f7f9fc
+        }
+
+        .lang-btn {
+            border: 0;
+            background: transparent;
+            padding: 7px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 800;
+            color: var(--muted)
+        }
+
+        .lang-btn.active {
+            color: #fff;
+            background: var(--navy)
+        }
+
+        .hero {
+            color: #fff;
+            padding: 105px 20px;
+            text-align: center;
+            background: radial-gradient(circle at 15% 20%, rgba(0, 184, 255, .34), transparent 36%), linear-gradient(135deg, #041c43, #073979 65%, #086ca4)
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 68px);
+            line-height: 1.1
+        }
+
+        .subtitle {
+            font-size: clamp(18px, 2.3vw, 24px);
+            color: #dcecff;
+            margin: 18px auto 0;
+            max-width: 850px
+        }
+
+        .eyebrow {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 7px 14px;
+            border: 1px solid rgba(255, 255, 255, .35);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .08);
+            font-weight: 800
+        }
+
+        section {
+            padding: 78px 0
+        }
+
+        section.alt {
+            background: var(--light)
+        }
+
+        h2 {
+            color: var(--navy);
+            margin-bottom: 18px;
+            font-size: clamp(29px, 4vw, 38px)
+        }
+
+        .lead {
+            color: var(--muted);
+            max-width: 920px
+        }
+
+        .notice {
+            margin-top: 22px;
+            padding: 16px 18px;
+            border-left: 4px solid var(--blue);
+            background: #f7fbfe;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 32px
+        }
+
+        .card {
+            height: 100%;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(25, 52, 84, .06)
+        }
+
+        .card h3 {
+            color: var(--navy);
+            margin-bottom: 12px
+        }
+
+        .card ul {
+            padding-left: 20px;
+            color: var(--muted)
+        }
+
+        .application-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 28px
+        }
+
+        .application {
+            background: linear-gradient(135deg, var(--navy), #0a5f9e);
+            color: #fff;
+            padding: 22px 18px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 800
+        }
+
+        .contact-box {
+            background: var(--light);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 42px;
+            text-align: center
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            max-width: 680px;
+            margin: auto
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 24px;
+            background: var(--blue);
+            color: #fff;
+            padding: 13px 26px;
+            border-radius: 7px;
+            font-weight: 800
+        }
+
+        .btn:hover {
+            background: #0089c4
+        }
+
+        footer {
+            background: #03172f;
+            color: #c9d5e3;
+            text-align: center;
+            padding: 26px
+        }
+
+        [data-lang] {
+            display: none
+        }
+
+        html[lang="ko"] [data-lang="ko"],
+        html[lang="en"] [data-lang="en"] {
+            display: initial
+        }
+
+        @media(max-width:860px) {
+            .nav-links {
+                display: none
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:480px) {
+            .container {
+                width: min(100% - 26px, 1120px)
+            }
+
+            .logo {
+                width: 170px
+            }
+
+            section {
+                padding: 62px 0
+            }
+
+            .application-grid {
+                grid-template-columns: 1fr
+            }
+
+            .contact-box {
+                padding: 28px 20px
+            }
+
+            .contact-box .btn {
+                display: flex;
+                margin-left: 0 !important
+            }
+        }
+
+        .series-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 32px
+        }
+
+        .series-card {
+            position: relative;
+            display: block;
+            height: 100%;
+            padding: 30px 78px 30px 30px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 18px 38px rgba(25, 52, 84, .12);
+            transform: translateY(-6px);
+            transition: .25s
+        }
+
+        .series-card:hover,
+        .series-card:focus-visible {
+            transform: translateY(-13px);
+            border-color: var(--blue);
+            box-shadow: 0 26px 48px rgba(25, 52, 84, .22);
+            outline: none
+        }
+
+        .series-card h3 {
+            margin-bottom: 4px;
+            color: var(--navy);
+            font-size: 23px
+        }
+
+        .series-type {
+            display: block;
+            margin-bottom: 15px;
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 800
+        }
+
+        .series-card ul {
+            padding-left: 20px;
+            color: var(--muted)
+        }
+
+        .series-card li+li {
+            margin-top: 5px
+        }
+
+        .download-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 38px;
+            height: 38px;
+            object-fit: contain
+        }
+
+        .download-label {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--blue);
+            font-size: 14px;
+            font-weight: 800
+        }
+
+        .table-wrap {
+            margin-top: 28px;
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff
+        }
+
+        .compare {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse
+        }
+
+        .compare th,
+        .compare td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+            text-align: left;
+            vertical-align: top
+        }
+
+        .compare th {
+            color: #fff;
+            background: var(--navy);
+            font-size: 14px
+        }
+
+        .compare td {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .compare tr:last-child td {
+            border-bottom: 0
+        }
+
+        .compare strong {
+            color: var(--navy)
+        }
+
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px
+        }
+
+        .tag {
+            padding: 8px 13px;
+            border: 1px solid #cfe0ec;
+            border-radius: 999px;
+            background: #fff;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 800
+        }
+
+        @media(max-width:860px) {
+            .series-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:480px) {
+            .series-card {
+                padding: 72px 24px 26px;
+                transform: none
+            }
+
+            .series-card:hover {
+                transform: translateY(-5px)
+            }
+        }
+
+        .catalog-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:20px}
+        .catalog-actions .btn {margin:0;min-height:46px;padding:12px 19px;text-align:center}
+        .catalog-actions .catalog-alt {color:#00557d;background:#fff;border:1px solid #7babc1}
+        .catalog-actions .catalog-alt:hover {background:#e4f5ff;color:#003851}
+        .hero h1 {word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+        .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+        @media (max-width:540px) {.catalog-actions .btn {width:100%}}
+    </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/site.js?v=20261226a"></script>
+<!-- discovery -->
+<link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/chip-resistors/precision-low-tcr-resistors">
+<link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/chip-resistors/precision-low-tcr-resistors">
+<link rel="alternate" hreflang="x-default" href="https://www.ceranix.co.kr/products/chip-resistors/precision-low-tcr-resistors">
+<meta property="og:site_name" content="CERANIX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Precision / Low TCR Resistors | CERANIX">
+<meta property="og:description" content="Review PDC precision chip resistor series for low temperature coefficients. Check tolerance and TCR in each datasheet.">
+<meta property="og:url" content="https://www.ceranix.co.kr/en/products/chip-resistors/precision-low-tcr-resistors">
+<meta property="og:image" content="https://www.ceranix.co.kr/LOGO.png">
+<meta property="og:image:alt" content="CERANIX">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ceranix.co.kr/en/"},{"@type":"ListItem","position":2,"name":"PDC Chip Resistors","item":"https://www.ceranix.co.kr/en/products/chip-resistors/chip-resistors"},{"@type":"ListItem","position":3,"name":"Precision / Low TCR Resistors","item":"https://www.ceranix.co.kr/en/products/chip-resistors/precision-low-tcr-resistors"}]}</script>
+<!-- /discovery -->
+</head>
+
+<body>
+    <a class="skip-content" href="#main-content"><span data-lang="ko">본문 바로가기</span><span data-lang="en">Skip to content</span></a>
+    <header>
+        <nav class="container site-nav" aria-label="Main navigation">
+            <a class="brand" href="/en/" aria-label="CERANIX home"><img class="logo" src="/LOGO.png" alt="CERANIX"></a>
+            <a class="nav-search" href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Search</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-bars" aria-hidden="true"></span>
+                <span data-lang="ko">메뉴</span><span data-lang="en">Menu</span>
+            </button>
+            <div class="site-panel" id="site-menu">
+                <ul class="nav-links">
+                    <li><a href="/en/#about"><span data-lang="ko">회사 소개</span><span data-lang="en">About</span></a></li>
+                    <li><a href="/en/#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li>
+                    <li><a href="/en/#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li>
+                    <li><a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li>
+                    <li><a href="/en/#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
+                    <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content" tabindex="-1" class="product-page">
+        <section class="hero">
+            <div class="container"><span class="eyebrow">PDC Chip Resistors</span>
+                <h1><span data-lang="ko">정밀·저 TCR 칩 저항</span><span data-lang="en">Precision / Low TCR Resistors</span></h1>
+                <p class="subtitle"><span data-lang="ko">정밀 공차·저 TCR 박막 저항과 자동차용 내황 정밀 저항</span><span
+                        data-lang="en">Precision thin-film resistors with low TCR and automotive anti-sulfur
+                        options</span></p>
+                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <a href="/en/?pdcPart=Precision%20%2F%20Low%20TCR%20Resistors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의</span><span data-lang="en">Ask us</span> <span aria-hidden="true">→</span></a></div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <h2><span data-lang="ko">제품 소개</span><span data-lang="en">Product Introduction</span></h2>
+                <p class="lead"><span data-lang="ko">FAF는 TaN, Ni/Cr 등의 금속 박막 저항체를 사용하는 고정밀 칩 저항기이며 0201~2512 크기, 최대 3MΩ
+                        범위와 ±0.01%~±1% 공차를 제공합니다. TCR 코드는 ±2, ±3, ±5, ±10, ±15, ±25, ±50ppm/°C까지 구성됩니다. FAF-MH는
+                        0402~1206의 자동차용 내황 박막 정밀 저항으로 AEC-Q200, ASTM B809-95와 ±10~±50ppm/°C TCR 옵션을 제공합니다.</span><span
+                        data-lang="en">FAF is a high-precision chip resistor using metal thin-film elements such as TaN
+                        and Ni/Cr, covering 0201 to 2512, resistance up to 3MΩ and ±0.01% to ±1% tolerance. TCR codes
+                        include ±2, ±3, ±5, ±10, ±15, ±25 and ±50ppm/°C. FAF-MH is an automotive anti-sulfur precision
+                        thin-film family in 0402 to 1206 with AEC-Q200, ASTM B809-95 and ±10 to ±50ppm/°C TCR
+                        options.</span></p>
+                <div class="tag-row"><span class="tag">Thin Film</span><span class="tag">FAF ±0.01%</span><span
+                        class="tag">FAF TCR ±2ppm/°C</span><span class="tag">FAF-MH AEC-Q200</span><span
+                        class="tag">ASTM B809-95</span></div>
+                <div class="notice"><span data-lang="ko">정밀 공차와 TCR은 모든 저항값·크기 조합에서 동일하게 제공되지 않습니다. 최종 품번은 데이터시트의
+                        Rating과 Part Number 표를 기준으로 확인해야 합니다.</span><span data-lang="en">Precision tolerance and TCR are
+                        not available in every resistance and size combination. Verify the final part number against the
+                        Rating and Part Number tables in the applicable datasheet.</span></div>
+            </div>
+        </section>
+        <section id="series" class="alt">
+            <div class="container">
+                <h2><span data-lang="ko">시리즈별 사양 및 데이터시트</span><span data-lang="en">Series Specifications and
+                        Datasheets</span></h2>
+                <p class="lead"><span data-lang="ko">카드 전체를 클릭하면 해당 데이터시트를 다운로드합니다.</span><span data-lang="en">Select a
+                        card to download the corresponding datasheet.</span></p>
+                <div class="series-grid">
+                    <a class="series-card" download="" href="/docu/datasheet/Chip-R/tfr/FAF.pdf"><img alt=""
+                            class="download-icon" src="/images/download-button.png" />
+                        <h3>FAF Series</h3><span class="series-type">Thin Film · General High Precision</span>
+                        <ul>
+                            <li>Size: 0201~2512</li>
+                            <li>Tolerance: ±0.01%~±1%</li>
+                            <li>TCR: ±2 / ±3 / ±5 / ±10 / ±15 / ±25 / ±50ppm/°C</li>
+                            <li>Resistance: up to 3MΩ, size/type dependent</li>
+                            <li>Standard, Power Enhance, Narrow TCR and Ultra TCR types</li>
+                            <li>RoHS compliant · Halogen Free</li>
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
+                                data-lang="en">Download Datasheet</span></span>
+                    </a>
+                    <a class="series-card" download="" href="/docu/datasheet/Chip-R/tfr/FAF-MH.pdf"><img alt=""
+                            class="download-icon" src="/images/download-button.png" />
+                        <h3>FAF-MH Series</h3><span class="series-type">Automotive · Anti-Sulfur · Thin Film
+                            Precision</span>
+                        <ul>
+                            <li>Size: 0402 / 0603 / 0805 / 1206</li>
+                            <li>Tolerance: ±0.05%~±1% (±0.02% on request)</li>
+                            <li>TCR: ±10 / ±15 / ±25 / ±50ppm/°C</li>
+                            <li>Resistance: 40Ω~35kΩ (0402) to 10Ω~1MΩ (1206), type dependent</li>
+                            <li>Power type: 0.0625W~0.40W at 85°C</li>
+                            <li>AEC-Q200 · ASTM B809-95 anti-sulfur</li>
+                        </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
+                                data-lang="en">Download Datasheet</span></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <h2><span data-lang="ko">FAF / FAF-MH 비교</span><span data-lang="en">FAF / FAF-MH Comparison</span></h2>
+                <div class="table-wrap">
+                    <table class="compare">
+                        <thead>
+                            <tr>
+                                <th>Series</th>
+                                <th>Positioning</th>
+                                <th>Size</th>
+                                <th>Tolerance</th>
+                                <th>TCR</th>
+                                <th>Resistance</th>
+                                <th>Key Feature</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>FAF</strong></td>
+                                <td>General High Precision</td>
+                                <td>0201~2512</td>
+                                <td>±0.01%~±1%</td>
+                                <td>±2~±50ppm/°C</td>
+                                <td>Up to 3MΩ*</td>
+                                <td>Ultra/Narrow TCR, Power Enhance</td>
+                            </tr>
+                            <tr>
+                                <td><strong>FAF-MH</strong></td>
+                                <td>Automotive Anti-Sulfur</td>
+                                <td>0402~1206</td>
+                                <td>±0.05%~±1%**</td>
+                                <td>±10~±50ppm/°C</td>
+                                <td>Up to 1MΩ*</td>
+                                <td>AEC-Q200, ASTM B809-95</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="notice"><span data-lang="ko">* 최대 저항값은 크기와 제품 타입에 따라 달라집니다. ** FAF-MH의 ±0.02%는 데이터시트에서 고객 요청
+                        사양으로 명시되어 있습니다. FAF-MH의 동작온도 범위는 -55~+175°C입니다.</span><span data-lang="en">* Maximum resistance
+                        depends on size and product type. ** FAF-MH ±0.02% is specified as available upon customer
+                        request. FAF-MH operating temperature range is -55 to +175°C.</span></div>
+            </div>
+        </section>
+        <section class="alt">
+            <div class="container">
+                <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
+                <div class="application-grid">
+                    <div class="application"><span data-lang="ko">차량 전장</span><span data-lang="en">Automotive Electronics</span></div>
+                    <div class="application"><span data-lang="ko">의료기기</span><span data-lang="en">Medical Equipment</span></div>
+                    <div class="application"><span data-lang="ko">계측기</span><span data-lang="en">Measuring Instrument</span></div>
+                    <div class="application"><span data-lang="ko">산업기기</span><span data-lang="en">Industrial Equipment</span></div>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div class="container">
+                <div class="contact-box"><h2><span data-lang="ko">기술 문의 및 자료 요청</span><span data-lang="en">Technical support and documents</span></h2><p><span data-lang="ko">필요 저항값, 공차, TCR, 정격전력, 패키지와 AEC-Q200·내황 조건을 알려주시면 FAF/FAF-MH 후보 품번 검토를
+                            지원합니다.</span><span data-lang="en">Send resistance, tolerance, TCR, power, package and
+                            AEC-Q200/anti-sulfur requirements for FAF/FAF-MH candidate review.</span></p>
+<div class="catalog-actions"><a class="btn" href="/en/?pdcPart=Precision%20%2F%20Low%20TCR%20Resistors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a></div>
+</div>
+            </div>
+        </section>
+    </main>
+    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safeLang = lang === 'en' ? 'en' : 'ko'; root.lang = safeLang; document.title = root.lang === 'en' ? "Precision / Low TCR Resistors | CERANIX" : "정밀·저 TCR 칩 저항 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safeLang)); window.ceranixLanguage?.write(safeLang) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
+</body>
+
+</html>

@@ -88,3 +88,10 @@
     #contactForm { padding:18px; }
     .contact-copy h2 {font-size:clamp(23px,6.6vw,30px);}
 }
+
+.catalog-guides{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:center;margin:-10px auto 28px}
+.catalog-guides a{display:inline-flex;align-items:center;gap:.6em;font-size:16px;line-height:1.5;min-height:42px;color:#005781;font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:#86b5ce}
+.catalog-guides a::after{content:'→';font-size:1.15em}
+.catalog-guides a:hover{color:#002e56;text-decoration-color:currentColor}
+#channel-choice[hidden]{display:none}
+#channel-choice{font-size:14px;line-height:1.55;margin-top:8px}

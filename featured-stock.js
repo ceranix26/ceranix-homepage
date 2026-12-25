@@ -4,7 +4,7 @@ const stockLevels = new Set(['30,000+', '20,000+', '10,000+', '1,000+', '500+', 
 const stockPriority = new Map([...stockLevels].map((level, index) => [level, index]));
 stockPriority.set('A', stockPriority.get('30,000+')); // Legacy top grade.
 async function loadStock() {
-    const response = await fetch('./data/inventory-status.json', {cache:'no-cache'});
+    const response = await fetch('/data/inventory-status.json', {cache:'no-cache'});
     if (!response.ok) throw new Error('Stock HTTP '+response.status);
     const data = await response.json();
     if (data?.company !== 'ceranix' || !/^\d{8}$/.test(data.baseDate) || !data.items ||

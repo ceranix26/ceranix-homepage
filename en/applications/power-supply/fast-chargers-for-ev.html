@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <meta name="description" content="Explore chip resistors, power inductors, varistors and NTC thermistors for power conversion and protection in EV fast chargers." data-ko="전기차 급속 충전기의 전력 변환과 보호 회로에 쓰이는 칩 저항, 전원용 인덕터, 바리스터와 NTC 서미스터를 확인하세요." data-en="Explore chip resistors, power inductors, varistors and NTC thermistors for power conversion and protection in EV fast chargers.">
+  <title data-ko="전기차 급속 충전기용 수동부품 | 세라닉스" data-en="EV fast chargers | CERANIX">EV fast chargers | CERANIX</title>
+    <link rel="canonical" href="https://www.ceranix.co.kr/en/applications/power-supply/fast-chargers-for-ev">
+  <style>
+    :root {
+      --navy: #062b63;
+      --blue: #009fe3;
+      --ink: #15233a;
+      --muted: #667085;
+      --line: #dbe5ee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Pretendard", "Noto Sans KR", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      width: 210px;
+      max-height: 48px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .lang-switch {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      background: #f7f9fc;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .lang-btn.active {
+      color: #fff;
+      background: var(--navy);
+    }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      text-align: center;
+      background: radial-gradient(circle at 15% 20%, rgba(0, 184, 255, .36), transparent 36%), linear-gradient(135deg, #041c43, #073979 65%, #086ca4);
+    }
+
+    .hero-content {
+      max-width: 900px;
+      padding: 90px 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 14px;
+      border: 1px solid rgba(255, 255, 255, .32);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1.08;
+      margin: 24px 0 18px;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      font-size: clamp(18px, 2.2vw, 24px);
+      color: #dcecff;
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 23px;
+      border-radius: 7px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      border-color: rgba(255, 255, 255, .5);
+      color: #fff;
+      background: transparent;
+    }
+
+    section {
+      padding: 92px 0;
+    }
+
+    section.alt {
+      background: #f6f9fc;
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .section-head>span {
+      color: var(--blue);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-head h2 {
+      color: var(--navy);
+      font-size: clamp(30px, 4vw, 43px);
+      margin: 8px 0 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-link {
+      display: block;
+      height: 100%;
+    }
+
+    .card {
+      height: 100%;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(25, 52, 84, .06);
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+
+    .product-link:hover .card {
+      transform: translateY(-5px);
+      border-color: var(--blue);
+      box-shadow: 0 16px 34px rgba(25, 52, 84, .12);
+    }
+
+    .card h3 {
+      color: var(--navy);
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .applications {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .application-card {
+      position: relative;
+      display: block;
+      height: 220px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--navy);
+      box-shadow: 0 12px 30px rgba(25, 52, 84, .10);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .application-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s ease, filter .35s ease;
+    }
+
+    .application-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(3, 23, 47, .88) 0%, rgba(3, 23, 47, .18) 52%, transparent 78%);
+      pointer-events: none;
+    }
+
+    .application-card span {
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 22px 20px;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .application-card:hover,
+    .application-card:focus-visible {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 35px rgba(25, 52, 84, .23);
+    }
+
+    .application-card:hover img,
+    .application-card:focus-visible img {
+      transform: scale(1.02);
+      filter: brightness(1.06);
+    }
+
+    .application-card:focus-visible {
+      outline: 3px solid rgba(0, 159, 227, .45);
+      outline-offset: 3px;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 46px;
+      align-items: start;
+    }
+
+    .contact-copy h2 {
+      color: var(--navy);
+      font-size: 40px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .contact-copy p {
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .contact-list strong {
+      color: var(--navy);
+      display: inline-block;
+      min-width: 72px;
+    }
+
+    form {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: 0 14px 34px rgba(25, 52, 84, .08);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1/-1;
+    }
+
+    label {
+      font-weight: 800;
+      color: #263a53;
+      font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #cbd8e5;
+      border-radius: 7px;
+      padding: 12px 13px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 3px solid rgba(0, 159, 227, .14);
+      border-color: var(--blue);
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .privacy {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 18px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .privacy input {
+      width: auto;
+      margin-top: 4px;
+    }
+
+    form .btn {
+      width: 100%;
+      border: 0;
+    }
+
+    footer {
+      background: #03172f;
+      color: #c9d5e3;
+      padding: 30px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    [data-lang] {
+      display: none;
+    }
+
+    html[lang="ko"] [data-lang="ko"],
+    html[lang="en"] [data-lang="en"] {
+      display: initial;
+    }
+
+    @media(max-width:860px) {
+      .nav-links {
+        display: none
+      }
+
+      .grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .applications {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .contact-wrap {
+        grid-template-columns: 1fr
+      }
+    }
+
+    @media(max-width:560px) {
+      .container {
+        width: min(100% - 26px, 1120px)
+      }
+
+      .logo {
+        width: 170px
+      }
+
+      section {
+        padding: 72px 0
+      }
+
+      .grid,
+      .applications,
+      .form-grid {
+        grid-template-columns: 1fr
+      }
+
+      .field.full {
+        grid-column: auto
+      }
+
+      form {
+        padding: 22px
+      }
+    }
+
+    .application-hero {
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: radial-gradient(circle at 15% 20%, rgba(0, 184, 255, .30), transparent 36%), linear-gradient(135deg, #041c43, #073979 65%, #086ca4)
+    }
+
+    .application-hero .container {
+      padding: 80px 0
+    }
+
+    .application-hero .eyebrow {
+      color: #9bdefb;
+      border-color: rgba(255, 255, 255, .28)
+    }
+
+    .application-hero h1 {
+      font-size: clamp(42px, 7vw, 68px);
+      line-height: 1.08;
+      margin: 20px 0 16px
+    }
+
+    .application-hero p {
+      max-width: 860px;
+      color: #dcecff;
+      font-size: 18px
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px
+    }
+
+    .detail-card {
+      height: 100%;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(25, 52, 84, .06)
+    }
+
+    .detail-card h3 {
+      color: var(--navy);
+      font-size: 19px
+    }
+
+    .solution-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center
+    }
+
+    .solution-list a {
+      padding: 11px 16px;
+      border: 1px solid #cbd8e5;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--navy);
+      font-weight: 800
+    }
+
+    .solution-list a:hover {
+      color: var(--blue);
+      border-color: var(--blue)
+    }
+
+    .detail-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 34px
+    }
+
+    .detail-actions .btn-secondary {
+      border-color: var(--navy);
+      color: var(--navy)
+    }
+
+    @media(max-width:860px) {
+      .detail-grid {
+        grid-template-columns: 1fr 1fr
+      }
+    }
+
+    @media(max-width:560px) {
+      .detail-grid {
+        grid-template-columns: 1fr
+      }
+
+      .application-hero .container {
+        padding: 66px 0
+      }
+    }
+
+    .grouped-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px
+    }
+
+    .family-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(25, 52, 84, .06);
+      transition: .25s
+    }
+
+    .family-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--blue);
+      box-shadow: 0 18px 36px rgba(25, 52, 84, .14)
+    }
+
+    .family-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .family-head h3 {
+      color: var(--navy)
+    }
+
+    .family-head a {
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800
+    }
+
+    .series-list {
+      list-style: none;
+      margin-top: 18px;
+      display: grid;
+      gap: 8px
+    }
+
+    .series-list a {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 7px;
+      background: #f7f9fc;
+      color: #344054;
+      font-size: 14px;
+      font-weight: 650
+    }
+
+    .series-list a::after {
+      content: '→';
+      color: var(--blue)
+    }
+
+    @media(max-width:760px) {
+      .grouped-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+  </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/site.js?v=20261226a"></script>
+<!-- discovery -->
+<link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/applications/power-supply/fast-chargers-for-ev">
+<link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/applications/power-supply/fast-chargers-for-ev">
+<link rel="alternate" hreflang="x-default" href="https://www.ceranix.co.kr/applications/power-supply/fast-chargers-for-ev">
+<meta property="og:site_name" content="CERANIX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="EV fast chargers | CERANIX">
+<meta property="og:description" content="Explore chip resistors, power inductors, varistors and NTC thermistors for power conversion and protection in EV fast chargers.">
+<meta property="og:url" content="https://www.ceranix.co.kr/en/applications/power-supply/fast-chargers-for-ev">
+<meta property="og:image" content="https://www.ceranix.co.kr/LOGO.png">
+<meta property="og:image:alt" content="CERANIX">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ceranix.co.kr/en/"},{"@type":"ListItem","position":2,"name":"Power supplies","item":"https://www.ceranix.co.kr/en/applications/power-supply"},{"@type":"ListItem","position":3,"name":"EV fast chargers","item":"https://www.ceranix.co.kr/en/applications/power-supply/fast-chargers-for-ev"}]}</script>
+<!-- /discovery -->
+</head>
+
+<body>
+  <a class="skip-content" href="#main-content"><span data-lang="ko">본문 바로가기</span><span data-lang="en">Skip to content</span></a>
+    <header>
+        <nav class="container site-nav" aria-label="Main navigation">
+            <a class="brand" href="/en/" aria-label="CERANIX home"><img class="logo" src="/LOGO.png" alt="CERANIX"></a>
+            <a class="nav-search" href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Search</span></a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
+                <span class="menu-bars" aria-hidden="true"></span>
+                <span data-lang="ko">메뉴</span><span data-lang="en">Menu</span>
+            </button>
+            <div class="site-panel" id="site-menu">
+                <ul class="nav-links">
+                    <li><a href="/en/#about"><span data-lang="ko">회사 소개</span><span data-lang="en">About</span></a></li>
+                    <li><a href="/en/#products"><span data-lang="ko">제품</span><span data-lang="en">Products</span></a></li>
+                    <li><a href="/en/#applications"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></a></li>
+                    <li><a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product Search</span></a></li>
+                    <li><a href="/en/#contact"><span data-lang="ko">문의</span><span data-lang="en">Contact</span></a></li>
+                </ul>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn" data-set-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
+                    <button type="button" class="lang-btn active" data-set-lang="en" aria-pressed="true" aria-label="English">EN</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+  <main id="main-content" tabindex="-1">
+    <section class="application-hero">
+      <div class="container"><span class="eyebrow"><a href="/en/applications/power-supply"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power supplies</span></a></span>
+        <h1><span data-lang="ko">전기차 급속 충전기</span><span data-lang="en">EV fast chargers</span></h1>
+        <p><span data-lang="ko">전기차 급속 충전기의 전력 변환과 보호 회로에 쓰이는 칩 저항, 전원용 인덕터, 바리스터와 NTC 서미스터를 확인하세요.</span><span data-lang="en">Explore chip resistors, power inductors, varistors and NTC thermistors for power conversion and protection in EV fast chargers.</span></p>
+      </div>
+    </section>
+    <section class="alt">
+      <div class="container">
+        <div class="section-head">
+          <h2><span data-lang="ko">관련 제품과 기술 자료</span><span data-lang="en">Products and technical documents</span></h2>
+          <p><span data-lang="ko">제품명을 선택하면 사양을 볼 수 있습니다. PDF 표시가 있는 자료는 바로 내려받을 수 있습니다. 목록에 PDF가 없는 시리즈는 기술 자료를 요청하실 수 있습니다.</span><span data-lang="en">Select a product to view specifications. Links marked PDF download the file directly. Use the request links for series without published datasheets.</span></p>
+        </div>
+        <div class="grouped-grid">
+          <article class="family-card">
+            <div class="family-head">
+              <h3 id="family-mlcc"><span data-lang="ko">MLCC</span><span data-lang="en">MLCCs</span></h3>
+              <a href="/en/products/mlcc/mlcc" id="all-mlcc" aria-labelledby="family-mlcc all-mlcc"><span data-lang="ko">전체 보기</span><span data-lang="en">View all</span></a>
+            </div>
+            <ul class="series-list">
+              <li><a href="/en/products/mlcc/high-voltage-mlcc"><span data-lang="ko">FM · 중·고전압 MLCC</span><span data-lang="en">FM · Medium- and high-voltage MLCCs</span></a></li>
+              <li><a href="/en/products/mlcc/high-capacitance-mlcc"><span data-lang="ko">FS · 고용량 MLCC</span><span data-lang="en">FS · High-capacitance MLCCs</span></a></li>
+              <li><a href="/docu/datasheet/MLCC/FP_Series.pdf" download><span data-lang="ko">FP · 휨 방지형 MLCC</span><span data-lang="en">FP · Anti-bend MLCCs</span><small>PDF ↓</small></a></li>
+            </ul>
+          </article>
+          <article class="family-card">
+            <div class="family-head">
+              <h3 id="family-chip-resistors"><span data-lang="ko">칩 저항</span><span data-lang="en">Chip resistors</span></h3>
+              <a href="/en/products/chip-resistors/chip-resistors" id="all-chip-resistors" aria-labelledby="family-chip-resistors all-chip-resistors"><span data-lang="ko">전체 보기</span><span data-lang="en">View all</span></a>
+            </div>
+            <ul class="series-list">
+              <li><a href="/en/products/chip-resistors/current-sense-resistors"><span data-lang="ko">FMF / FBF / FOF · 전류 감지</span><span data-lang="en">FMF / FBF / FOF · Current sense</span></a></li>
+              <li><a href="/en/products/chip-resistors/wide-terminal-resistors"><span data-lang="ko">WPF / WCF · 광단자</span><span data-lang="en">WPF / WCF · Wide terminal</span></a></li>
+              <li><a href="/en/products/chip-resistors/high-voltage-resistors"><span data-lang="ko">FVS / FVF / AVS / AVF · 고전압</span><span data-lang="en">FVS / FVF / AVS / AVF · High voltage</span></a></li>
+              <li><a href="/en/products/chip-resistors/anti-surge-resistors"><span data-lang="ko">FPF / FPS / FNF / FHF · 내서지·고전력</span><span data-lang="en">FPF / FPS / FNF / FHF · Anti-surge and high power</span></a></li>
+              <li><a href="/en/?pdcPart=FME&amp;inquiry=Technical#contact"><span data-lang="ko">FME 기술 자료 문의</span><span data-lang="en">Request FME documentation</span></a></li>
+              <li><a href="/en/?pdcPart=WBF&amp;inquiry=Technical#contact"><span data-lang="ko">WBF 기술 자료 문의</span><span data-lang="en">Request WBF documentation</span></a></li>
+            </ul>
+          </article>
+          <article class="family-card">
+            <div class="family-head">
+              <h3 id="family-inductors"><span data-lang="ko">인덕터</span><span data-lang="en">Inductors</span></h3>
+              <a href="/en/products/inductors/inductors" id="all-inductors" aria-labelledby="family-inductors all-inductors"><span data-lang="ko">전체 보기</span><span data-lang="en">View all</span></a>
+            </div>
+            <ul class="series-list">
+              <li><a href="/en/products/inductors/air-wound-coils"><span data-lang="ko">공심 코일</span><span data-lang="en">Air wound coils</span></a></li>
+              <li><a href="/en/products/inductors/wire-wound-rf-inductors"><span data-lang="ko">권선형 세라믹 칩 인덕터</span><span data-lang="en">Wire-wound ceramic chip inductors</span></a></li>
+              <li><a href="/en/products/inductors/common-mode-chokes"><span data-lang="ko">공통 모드 초크</span><span data-lang="en">Common mode chokes</span></a></li>
+              <li><a href="/en/products/inductors/molding-power-chokes"><span data-lang="ko">고전류 몰딩 파워 초크</span><span data-lang="en">High-current molding power chokes</span></a></li>
+              <li><a href="/en/products/inductors/power-inductors"><span data-lang="ko">파워 인덕터</span><span data-lang="en">Power inductors</span></a></li>
+            </ul>
+          </article>
+          <article class="family-card">
+            <div class="family-head">
+              <h3 id="family-varistors"><span data-lang="ko">바리스터</span><span data-lang="en">Varistors</span></h3>
+              <a href="/en/products/varistors/varistors" id="all-varistors" aria-labelledby="family-varistors all-varistors"><span data-lang="ko">전체 보기</span><span data-lang="en">View all</span></a>
+            </div>
+            <ul class="series-list">
+              <li><a href="/en/products/varistors/mov-varistors"><span data-lang="ko">JVR / JVZ / JVT · 금속산화물 바리스터</span><span data-lang="en">JVR / JVZ / JVT · MOVs</span></a></li>
+              <li><a href="/en/products/varistors/jmv-series"><span data-lang="ko">JMV · 적층 칩 바리스터</span><span data-lang="en">JMV · Multilayer chip varistors</span></a></li>
+            </ul>
+          </article>
+          <article class="family-card">
+            <div class="family-head">
+              <h3 id="family-ntc-thermistors"><span data-lang="ko">NTC 서미스터</span><span data-lang="en">NTC thermistors</span></h3>
+              <a href="/en/products/ntc-thermistors/ntc-thermistors" id="all-ntc-thermistors" aria-labelledby="family-ntc-thermistors all-ntc-thermistors"><span data-lang="ko">전체 보기</span><span data-lang="en">View all</span></a>
+            </div>
+            <ul class="series-list">
+              <li><a href="/en/products/ntc-thermistors/ntc-thermistor"><span data-lang="ko">리드형 NTC 서미스터</span><span data-lang="en">Lead-type NTC thermistors</span></a></li>
+              <li><a href="/en/products/ntc-thermistors/smd-ntc-thermistors"><span data-lang="ko">표면실장형 NTC 서미스터</span><span data-lang="en">SMD NTC thermistors</span></a></li>
+              <li><a href="/en/products/ntc-thermistors/temperature-sensors"><span data-lang="ko">온도 센서</span><span data-lang="en">Temperature sensors</span></a></li>
+            </ul>
+          </article>
+        </div>
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+          <a class="btn btn-secondary" href="/en/applications/power-supply"><span data-lang="ko">전원 공급 장치 목록으로</span><span data-lang="en">Back to Power supplies</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <div>© 2026 CERANIX. All Rights Reserved.</div>
+      <div style="margin-top:4px"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span
+          data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul,
+          Republic of Korea</span></div>
+    </div>
+  </footer>
+  <script>
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('[data-set-lang]');
+    const selectOptions = document.querySelectorAll('#type option');
+    function setLanguage(lang) {
+      const safeLang = lang === 'en' ? 'en' : 'ko';
+      root.lang = safeLang;
+      document.title = safeLang === "ko" ? "전기차 급속 충전기용 수동부품 | 세라닉스" : "EV fast chargers | CERANIX";
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === safeLang));
+      selectOptions.forEach(option => { option.textContent = option.dataset[safeLang]; });
+      window.ceranixLanguage?.write(safeLang);
+    }
+    buttons.forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.setLang)));
+    setLanguage(window.ceranixLanguage?.read() || 'ko');
+  </script>
+</body>
+
+</html>
