@@ -413,8 +413,9 @@
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/mlcc/safety-mlcc">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/mlcc/safety-mlcc">
@@ -460,13 +461,13 @@
     </header>
     <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
-            <div class="container"><span class="eyebrow"><span data-lang="ko">PDC MLCC</span><span data-lang="en">PDC
-                        MLCC</span></span>
-                <h1><span data-lang="ko">안전 규격 MLCC</span><span data-lang="en">Safety MLCC</span></h1>
+            <div class="container"><div class="product-trail"><a href="/"><span data-lang="ko">홈</span><span data-lang="en">Home</span></a> <span aria-hidden="true">›</span> <a href="/products/mlcc/mlcc">MLCC</a></div>
+<h1><span data-lang="ko">안전 규격 MLCC</span><span data-lang="en">Safety MLCC</span></h1>
                 <p class="subtitle">FK / FH (250 VAC) · FH06 (2,500 VDC)</p>
                 <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
                 <a href="/product-search?category=mlcc&amp;subcategory=Safety"><span data-lang="ko">250 VAC 품번 검색</span><span data-lang="en">Find 250 VAC parts</span> <span aria-hidden="true">→</span></a>
-                <a href="/product-search?category=mlcc&amp;series=FH&amp;package=1206" aria-describedby="fh06-approval"><span data-lang="ko">FH06 품번 검색</span><span data-lang="en">Find FH06 parts</span> <span aria-hidden="true">→</span></a></div>
+                <a href="/product-search?category=mlcc&amp;series=FH&amp;package=1206" aria-describedby="fh06-approval"><span data-lang="ko">FH06 품번 검색</span><span data-lang="en">Find FH06 parts</span> <span aria-hidden="true">→</span></a>
+<a href="#fh06-rating"><span data-lang="ko">FH06 승인 범위</span><span data-lang="en">FH06 approvals</span> ↓</a></div>
                 <p class="approval-note" id="fh06-approval"><span data-lang="ko">FH06은 적용 전에 품번별 인증 범위를 확인하세요.</span><span
                         data-lang="en">Check the certification scope for your exact FH06 part number before use.</span></p>
             </div>
@@ -478,7 +479,7 @@
                         250 VAC 제품은 FK가 X1/Y2, FH가 X2 등급이며 일반용과 자동차용 소프트 터미네이션 제품이 있습니다.</span><span
                         data-lang="en">PDC FK and FH safety MLCCs are designed for circuits exposed to surges and lightning.
                         The 250 VAC range includes FK (X1/Y2) and FH (X2) in standard and automotive soft-termination versions.</span></p>
-                <div class="notice"><span data-lang="ko"><strong>FH06의 정격전압은 2,500 VDC입니다.</strong> 일반용 PDF 6쪽에서
+                <div class="notice" id="fh06-rating"><span data-lang="ko"><strong>FH06의 정격전압은 2,500 VDC입니다.</strong> 일반용 PDF 6쪽에서
                         1206 크기, X7R 유전체, UL 62368-1 항목을 확인하세요. FH 250 VAC 제품의 2.5 kV는 임펄스 전압입니다.</span><span data-lang="en"><strong>FH06 is rated at 2,500 VDC.</strong>
                         See the 1206 X7R column for UL 62368-1 on PDF page 6 of the standard datasheet. For 250 VAC FH parts,
                         2.5 kV is the impulse voltage.</span></div>
@@ -548,7 +549,7 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application"><span data-lang="ko">모뎀</span><span data-lang="en">Modem</span></div>
+                    <a class="application" href="/applications/networking/modem-router-stb"><span data-lang="ko">모뎀</span><span data-lang="en">Modem</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">팩스</span><span data-lang="en">Facsimile</span></div>
                     <div class="application"><span data-lang="ko">전화기</span><span data-lang="en">Telephone</span></div>
                     <div class="application"><span data-lang="ko">서지 보호</span><span data-lang="en">Surge Protection</span></div>
@@ -571,7 +572,16 @@
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safeLang = lang === 'en' ? 'en' : 'ko'; root.lang = safeLang; document.title = root.lang === 'en' ? "Safety MLCC | CERANIX" : "안전 규격 MLCC | 세라닉스";  buttons.forEach(button => button.classList.toggle('active', button.dataset.setLang === safeLang)); window.ceranixLanguage?.write(safeLang) } buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

@@ -625,8 +625,9 @@
     }
 
   </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/application-guide.css?v=19ebede58b">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/applications/industrial">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/applications/industrial">
@@ -670,7 +671,7 @@
             </div>
         </nav>
     </header>
-  <main id="main-content" tabindex="-1">
+  <main class="app-hub" id="main-content" tabindex="-1">
     <section class="application-hero">
       <div class="container"><span class="eyebrow"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></span>
         <h1><span data-lang="ko">산업기기</span><span data-lang="en">Industrial equipment</span></h1>
@@ -679,23 +680,26 @@
     </section>
     <section>
       <div class="container">
-        <div class="section-head"><span>APPLICATIONS</span>
-          <h2><span data-lang="ko">분야별 부품 찾기</span><span data-lang="en">Explore by application</span></h2>
+        <div class="section-head">
+          <h2><span data-lang="ko">분야별 부품 찾기</span><span data-lang="en">Find parts</span></h2>
         </div>
         <div class="detail-grid"><a class="product-link" href="/en/applications/industrial/industrial-robots-agv-amr">
             <article class="detail-card">
+              <svg class="app-device" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 21h13l-2-4H4zM7 17l4-7-5-3-2 3 5 4m5-4 4-4m-2-2 5-1-1 5M10 9a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>
               <h3><span data-lang="ko">산업용 로봇과 AGV·AMR</span><span data-lang="en">Industrial robots, AGVs and AMRs</span></h3>
-              <p><span data-lang="ko">서보 드라이브, 메인보드, 전원 모듈과 무선 충전 회로</span><span data-lang="en">Servo drives, mainboards, power modules and wireless charging</span></p>
+              <p><span data-lang="ko">서보 구동 전류와 이동 장비의 전원 조건</span><span data-lang="en">Servo current and mobile equipment power requirements</span></p>
             </article>
           </a><a class="product-link" href="/en/applications/industrial/machine-tool">
             <article class="detail-card">
+              <svg class="app-device" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21h18M5 20V3h14v5h-9V3M12 8v4h5V8m-2.5 4v3M10 18h9"/></svg>
               <h3><span data-lang="ko">공작기계</span><span data-lang="en">Machine tools</span></h3>
-              <p><span data-lang="ko">48V DC/DC 변환과 산업용 전력 제어</span><span data-lang="en">48 V DC/DC conversion and industrial power control</span></p>
+              <p><span data-lang="ko">48V DC/DC 변환과 제어부 전류 감지</span><span data-lang="en">48 V DC/DC conversion and current sensing</span></p>
             </article>
           </a><a class="product-link" href="/en/applications/industrial/train-subway">
             <article class="detail-card">
+              <svg class="app-device" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h14v15H5zM5 11h14M12 3v8M8 14h.1M16 14h.1M7 18l-3 4m13-4 3 4"/></svg>
               <h3><span data-lang="ko">철도·지하철 시스템</span><span data-lang="en">Rail and metro systems</span></h3>
-              <p><span data-lang="ko">철도 차량 전원 회로용 MLCC와 고전력 칩 저항</span><span data-lang="en">MLCCs and high-power chip resistors for rail vehicles</span></p>
+              <p><span data-lang="ko">차량 전원 회로의 정격전압과 전력</span><span data-lang="en">Voltage and power ratings for rail power supplies</span></p>
             </article>
           </a></div>
       </div>
@@ -703,7 +707,7 @@
     <section class="alt">
       <div class="container">
         <div class="section-head"><span>PDC</span>
-          <h2><span data-lang="ko">관련 제품군</span><span data-lang="en">Related Product Families</span></h2>
+          <h2><span data-lang="ko">관련 제품군</span><span data-lang="en">Related products</span></h2>
           <p><span data-lang="ko">제품군을 선택해 주요 사양을 확인하세요. 품번을 알고 계시면 제품 검색에서 바로 찾을 수 있습니다.</span><span data-lang="en">Select a product family to review specifications, or use product search if you know the part number.</span></p>
         </div>
         <div class="solution-list">
@@ -719,14 +723,16 @@
       </div>
     </section>
   </main>
-  <footer>
+  <footer class="site-footer">
     <div class="container">
-      <div>© 2026 CERANIX. All Rights Reserved.</div>
-      <div style="margin-top:4px"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span
-          data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul,
-          Republic of Korea</span></div>
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/en/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
     </div>
-  </footer>
+</footer>
   <script>
     const root = document.documentElement;
     const buttons = document.querySelectorAll('[data-set-lang]');

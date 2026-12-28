@@ -426,8 +426,9 @@
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/chip-resistors/automotive-resistors">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/chip-resistors/automotive-resistors">
@@ -473,12 +474,12 @@
     </header>
     <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
-            <div class="container"><span class="eyebrow">PDC CHIP RESISTORS</span>
-                <h1><span data-lang="ko">자동차용 칩 저항</span><span data-lang="en">Automotive Resistors</span></h1>
+            <div class="container"><div class="product-trail"><a href="/"><span data-lang="ko">홈</span><span data-lang="en">Home</span></a> <span aria-hidden="true">›</span> <a href="/products/chip-resistors/chip-resistors"><span data-lang="ko">칩 저항</span><span data-lang="en">Chip resistors</span></a></div>
+<h1><span data-lang="ko">자동차용 칩 저항</span><span data-lang="en">Automotive Resistors</span></h1>
                 <p class="subtitle"><span data-lang="ko">AEC-Q200 자동차용 범용 및 내황 후막 칩 저항기</span><span
                         data-lang="en">AEC-Q200 automotive general-purpose and anti-sulfur thick-film chip
                         resistors</span></p>
-                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <div class="product-shortcuts"><a href="#comparison"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Compare</span> ↓</a><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
                 <a href="/?pdcPart=Automotive%20Resistors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의</span><span data-lang="en">Ask us</span> <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
@@ -492,19 +493,19 @@
                 <div class="feature-grid">
                     <div class="feature">
                         <h3>AEC-Q200</h3>
-                        <p>Automotive qualification test coverage</p>
+                        <p><span data-lang="ko">자동차용 신뢰성 시험</span><span data-lang="en">Automotive qualification test coverage</span></p>
                     </div>
                     <div class="feature">
-                        <h3>Resistance</h3>
-                        <p>1Ω~10MΩ plus 0Ω jumper</p>
+                        <h3><span data-lang="ko">저항값</span><span data-lang="en">Resistance</span></h3>
+                        <p><span data-lang="ko">1Ω~10MΩ 및 0Ω 점퍼</span><span data-lang="en">1Ω~10MΩ plus 0Ω jumper</span></p>
                     </div>
                     <div class="feature">
-                        <h3>Temperature</h3>
-                        <p>-55°C~+155°C operating range</p>
+                        <h3><span data-lang="ko">온도</span><span data-lang="en">Temperature</span></h3>
+                        <p><span data-lang="ko">동작 범위 -55°C~+155°C</span><span data-lang="en">-55°C~+155°C operating range</span></p>
                     </div>
                     <div class="feature">
-                        <h3>Compliance</h3>
-                        <p>Lead-free · RoHS · Halogen Free</p>
+                        <h3><span data-lang="ko">규격 준수</span><span data-lang="en">Compliance</span></h3>
+                        <p><span data-lang="ko">무연 · RoHS · 할로겐 프리</span><span data-lang="en">Lead-free · RoHS · Halogen Free</span></p>
                     </div>
                 </div>
                 <div class="notice"><span data-lang="ko">자동차 등급 제품이라도 안전 관련 회로의 사용 적합성을 자동으로 의미하지 않습니다. 최종 설계에서는 해당 시스템의
@@ -549,39 +550,21 @@
         </section>
         <section>
             <div class="container">
-                <h2><span data-lang="ko">FWF / FWF-S 비교</span><span data-lang="en">FWF / FWF-S Comparison</span></h2>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Series</th>
-                                <th>Grade</th>
-                                <th>Size</th>
-                                <th>Resistance</th>
-                                <th>Power</th>
-                                <th>Anti-Sulfur</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>FWF</strong></td>
-                                <td>AEC-Q200 General Purpose</td>
-                                <td>0402~2512</td>
-                                <td>1Ω~10MΩ / 0Ω</td>
-                                <td>1/16W~1W</td>
-                                <td>-W: H2S 1000ppm option</td>
-                            </tr>
-                            <tr>
-                                <td><strong>FWF-S</strong></td>
-                                <td>AEC-Q200 Automotive &amp; Anti-Sulfur</td>
-                                <td>0201~2512</td>
-                                <td>1Ω~10MΩ / 0Ω</td>
-                                <td>1/20W~1W</td>
-                                <td>ASTM B-809-95, 60°C / 500h</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <h2 id="comparison"><span data-lang="ko">FWF / FWF-S 비교</span><span data-lang="en">FWF / FWF-S Comparison</span></h2>
+
+<div class="pair-comparison"><table aria-labelledby="comparison">
+<thead><tr><th scope="col"><span data-lang="ko">항목</span><span data-lang="en">Property</span></th>
+<th scope="col">FWF</th>
+<th scope="col">FWF-S</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row"><span data-lang="ko">등급</span><span data-lang="en">Grade</span></th><td>AEC-Q200 General Purpose</td><td>AEC-Q200 Automotive &amp; Anti-Sulfur</td></tr>
+<tr><th scope="row"><span data-lang="ko">크기</span><span data-lang="en">Size</span></th><td>0402~2512</td><td>0201~2512</td></tr>
+<tr><th scope="row"><span data-lang="ko">저항값</span><span data-lang="en">Resistance</span></th><td>1Ω~10MΩ / 0Ω</td><td>1Ω~10MΩ / 0Ω</td></tr>
+<tr><th scope="row"><span data-lang="ko">정격전력</span><span data-lang="en">Rated power</span></th><td>1/16W~1W</td><td>1/20W~1W</td></tr>
+<tr><th scope="row"><span data-lang="ko">내황 특성</span><span data-lang="en">Anti-Sulfur</span></th><td>-W: H2S 1000ppm option</td><td>ASTM B-809-95, 60°C / 500h</td></tr>
+<tr><th scope="row"><span data-lang="ko">자료</span><span data-lang="en">Files</span></th><td><a download href="/docu/datasheet/Chip-R/at/FWF.pdf"><span class="series-ref">FWF </span>PDF ↓</a></td><td><a download href="/docu/datasheet/Chip-R/at/FWF-S.pdf"><span class="series-ref">FWF-S </span>PDF ↓</a></td></tr>
+</tbody></table></div>
                 <div class="notice"><span data-lang="ko">FWF-S는 0201까지 지원하며, 데이터시트에는 0Ω 점퍼의 정격전류가 크기별로 별도 규정되어 있습니다. 예를
                         들어 2512는 정격전류 ≤4.5A, 피크전류 ≤11A, 저항 &lt;50mΩ 조건입니다.</span><span data-lang="en">FWF-S extends to
                         0201 and specifies size-dependent current ratings for 0Ω jumpers. For example, 2512 is specified
@@ -592,11 +575,11 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application"><span data-lang="ko">차량 전장</span><span data-lang="en">Automotive Electronics</span></div>
+                    <a class="application" href="/applications/automotive"><span data-lang="ko">차량 전장</span><span data-lang="en">Automotive Electronics</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">모터 제어</span><span data-lang="en">Motor Control</span></div>
-                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
+                    <a class="application" href="/applications/power-supply"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">디지털 계측기</span><span data-lang="en">Digital Meter</span></div>
-                    <div class="application"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span></div>
+                    <a class="application" href="/applications/consumer-electronics"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">메인보드</span><span data-lang="en">Motherboard</span></div>
                     <div class="application"><span data-lang="ko">휴대용 기기</span><span data-lang="en">Portable Devices</span></div>
                     <div class="application"><span data-lang="ko">제어 모듈</span><span data-lang="en">Control Modules</span></div>
@@ -613,7 +596,16 @@
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safe = lang === 'en' ? 'en' : 'ko'; root.lang = safe; document.title = root.lang === 'en' ? "Automotive Resistors | CERANIX" : "자동차용 칩 저항 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safe)); window.ceranixLanguage?.write(safe) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

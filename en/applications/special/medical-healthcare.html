@@ -638,8 +638,9 @@
     }
 
   </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/application-guide.css?v=19ebede58b">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/applications/special/medical-healthcare">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/applications/special/medical-healthcare">
@@ -683,23 +684,34 @@
             </div>
         </nav>
     </header>
-  <main id="main-content" tabindex="-1">
+  <main class="app-detail" id="main-content" tabindex="-1">
     <section class="application-hero">
       <div class="container"><span class="eyebrow"><a href="/en/applications/special"><span data-lang="ko">특수 응용 분야</span><span data-lang="en">Special applications</span></a></span>
         <h1><span data-lang="ko">의료·헬스케어</span><span data-lang="en">Medical and healthcare equipment</span></h1>
         <p><span data-lang="ko">의료·헬스케어 장비의 전원 및 제어 회로에 쓸 MLCC, 칩 저항과 온도 센서를 살펴보세요. 특정 규격이 필요하면 품번과 요구 조건을 알려 주세요.</span><span data-lang="en">Explore MLCCs, chip resistors and temperature sensors for power and control circuits in medical equipment. Contact us with the part number and any required standards.</span></p>
       </div>
     </section>
-    <section class="alt">
+    <section class="app-guide">
+      <div class="container">
+        <h2><span data-lang="ko">용도별 바로가기</span><span data-lang="en">Quick links</span></h2>
+        <p class="requirements-note"><span data-lang="ko">의료기기용 인증 여부는 품번별로 확인해야 합니다.</span><span data-lang="en">Medical certification must be checked for each part number.</span></p>
+        <ul>
+          <li><a href="/en/?inquiry=Technical#contact"><span><span data-lang="ko">필요 규격과 품번 확인</span><span data-lang="en">Part and standard checks</span></span><strong><span data-lang="ko">기술 문의</span><span data-lang="en">Technical inquiry</span></strong><span aria-hidden="true">→</span></a></li>
+          <li><a href="#family-mlcc"><span><span data-lang="ko">장비 전원 회로</span><span data-lang="en">Equipment power supply</span></span><strong><span data-lang="ko">MLCC</span><span data-lang="en">MLCCs</span></strong><span aria-hidden="true">↓</span></a></li>
+          <li><a href="#family-ntc-thermistors"><span><span data-lang="ko">온도 센서 자료</span><span data-lang="en">Temperature sensor documents</span></span><strong><span data-lang="ko">NTC 서미스터</span><span data-lang="en">NTC thermistors</span></strong><span aria-hidden="true">↓</span></a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="alt app-references">
       <div class="container">
         <div class="section-head">
-          <h2><span data-lang="ko">관련 제품과 기술 자료</span><span data-lang="en">Products and technical documents</span></h2>
-          <p><span data-lang="ko">제품명을 선택하면 사양을 볼 수 있습니다. PDF 표시가 있는 자료는 바로 내려받을 수 있습니다. 목록에 PDF가 없는 시리즈는 기술 자료를 요청하실 수 있습니다.</span><span data-lang="en">Select a product to view specifications. Links marked PDF download the file directly. Use the request links for series without published datasheets.</span></p>
+          <h2><span data-lang="ko">제품과 기술 자료</span><span data-lang="en">Products and documents</span></h2>
+          <p><span data-lang="ko">제품명은 사양으로, PDF는 데이터시트로 연결됩니다.</span><span data-lang="en">Select a product for specifications or a PDF for its datasheet.</span></p>
         </div>
         <div class="grouped-grid">
           <article class="family-card">
             <div class="family-head">
-              <h3 id="family-mlcc"><span data-lang="ko">MLCC</span><span data-lang="en">MLCCs</span></h3>
+              <h3 tabindex="-1" id="family-mlcc"><span data-lang="ko">MLCC</span><span data-lang="en">MLCCs</span></h3>
               <a href="/en/products/mlcc/mlcc" id="all-mlcc" aria-labelledby="family-mlcc all-mlcc"><span data-lang="ko">전체 보기</span><span data-lang="en">View all</span></a>
             </div>
             <ul class="series-list">
@@ -715,7 +727,7 @@
           </article>
           <article class="family-card">
             <div class="family-head">
-              <h3 id="family-chip-resistors"><span data-lang="ko">칩 저항</span><span data-lang="en">Chip resistors</span></h3>
+              <h3 tabindex="-1" id="family-chip-resistors"><span data-lang="ko">칩 저항</span><span data-lang="en">Chip resistors</span></h3>
               <a href="/en/products/chip-resistors/chip-resistors" id="all-chip-resistors" aria-labelledby="family-chip-resistors all-chip-resistors"><span data-lang="ko">전체 보기</span><span data-lang="en">View all</span></a>
             </div>
             <ul class="series-list">
@@ -732,7 +744,7 @@
           </article>
           <article class="family-card">
             <div class="family-head">
-              <h3 id="family-ntc-thermistors"><span data-lang="ko">NTC 서미스터</span><span data-lang="en">NTC thermistors</span></h3>
+              <h3 tabindex="-1" id="family-ntc-thermistors"><span data-lang="ko">NTC 서미스터</span><span data-lang="en">NTC thermistors</span></h3>
               <a href="/en/products/ntc-thermistors/ntc-thermistors" id="all-ntc-thermistors" aria-labelledby="family-ntc-thermistors all-ntc-thermistors"><span data-lang="ko">전체 보기</span><span data-lang="en">View all</span></a>
             </div>
             <ul class="series-list">
@@ -749,14 +761,16 @@
       </div>
     </section>
   </main>
-  <footer>
+  <footer class="site-footer">
     <div class="container">
-      <div>© 2026 CERANIX. All Rights Reserved.</div>
-      <div style="margin-top:4px"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span
-          data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul,
-          Republic of Korea</span></div>
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/en/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
     </div>
-  </footer>
+</footer>
   <script>
     const root = document.documentElement;
     const buttons = document.querySelectorAll('[data-set-lang]');

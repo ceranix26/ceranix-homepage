@@ -431,8 +431,9 @@
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/chip-resistors/anti-surge-resistors">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/chip-resistors/anti-surge-resistors">
@@ -478,12 +479,12 @@
     </header>
     <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
-            <div class="container"><span class="eyebrow">PDC CHIP RESISTORS</span>
-                <h1><span data-lang="ko">내서지·고전력 칩 저항</span><span data-lang="en">Anti-Surge &amp; High-Power Resistors</span></h1>
+            <div class="container"><div class="product-trail"><a href="/"><span data-lang="ko">홈</span><span data-lang="en">Home</span></a> <span aria-hidden="true">›</span> <a href="/products/chip-resistors/chip-resistors"><span data-lang="ko">칩 저항</span><span data-lang="en">Chip resistors</span></a></div>
+<h1><span data-lang="ko">내서지·고전력 칩 저항</span><span data-lang="en">Anti-Surge &amp; High-Power Resistors</span></h1>
                 <p class="subtitle"><span data-lang="ko">서지·펄스·고전력·내황 환경을 위한 후막 칩 저항기</span><span
                         data-lang="en">Thick-film chip resistors for surge, pulse, high-power and anti-sulfur
                         environments</span></p>
-                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <div class="product-shortcuts"><a href="#comparison"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Compare</span> ↓</a><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
                 <a href="/product-search?category=chip-resistors&amp;subcategory=High%20Power"><span data-lang="ko">고전력 품번 검색</span><span data-lang="en">High-power parts</span> <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
@@ -498,15 +499,15 @@
                         high-resistance requirements.</span></p>
                 <div class="family-strip">
                     <div class="family">
-                        <h3>Anti-Surge</h3>
+                        <h3><span data-lang="ko">내서지</span><span data-lang="en">Anti-Surge</span></h3>
                         <p>FPS / FPS Triple / FNF</p>
                     </div>
                     <div class="family">
-                        <h3>High Power</h3>
+                        <h3><span data-lang="ko">고전력</span><span data-lang="en">High Power</span></h3>
                         <p>FPF / FPF Triple / FPF-ME</p>
                     </div>
                     <div class="family">
-                        <h3>High Ohmic</h3>
+                        <h3><span data-lang="ko">고저항</span><span data-lang="en">High Ohmic</span></h3>
                         <p>FHF 10MΩ~100MΩ</p>
                     </div>
                 </div>
@@ -627,22 +628,24 @@
         </section>
         <section>
             <div class="container">
-                <h2><span data-lang="ko">시리즈 비교</span><span data-lang="en">Series Comparison</span></h2>
-                <div class="table-wrap">
+                <h2 id="comparison"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Series Comparison</span></h2>
+
+<p class="spec-hint"><span data-lang="ko">표를 좌우로 밀어 더 보세요.</span><span data-lang="en">Scroll sideways for more columns.</span> ↔</p>
+<div role="region" aria-labelledby="comparison" tabindex="0" class="wide-comparison table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Series</th>
-                                <th>Type</th>
-                                <th>Size</th>
-                                <th>Resistance</th>
-                                <th>Power</th>
-                                <th>Key Feature</th>
+                                <th scope="col"><span data-lang="ko">시리즈</span><span data-lang="en">Series</span></th>
+                                <th scope="col"><span data-lang="ko">유형</span><span data-lang="en">Type</span></th>
+                                <th scope="col"><span data-lang="ko">크기</span><span data-lang="en">Size</span></th>
+                                <th scope="col"><span data-lang="ko">저항값</span><span data-lang="en">Resistance</span></th>
+                                <th scope="col"><span data-lang="ko">정격전력</span><span data-lang="en">Rated power</span></th>
+                                <th scope="col"><span data-lang="ko">주요 특징</span><span data-lang="en">Key Feature</span></th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>FPS Series</strong></td>
+                                <th scope="row"><strong>FPS Series</strong></th>
                                 <td>High-Power &amp; Anti-Surge</td>
                                 <td>0603~2512</td>
                                 <td>1Ω~1MΩ / 0Ω jumper</td>
@@ -650,7 +653,7 @@
                                 <td>AEC-Q200 · Anti-Sulfur option</td>
                             </tr>
                             <tr>
-                                <td><strong>FPS Triple Power</strong></td>
+                                <th scope="row"><strong>FPS Triple Power</strong></th>
                                 <td>Triple Rated Power &amp; Anti-Surge</td>
                                 <td>0603 / 0805 / 1206</td>
                                 <td>1Ω~1MΩ</td>
@@ -658,7 +661,7 @@
                                 <td>AEC-Q200 · Anti-Sulfur option</td>
                             </tr>
                             <tr>
-                                <td><strong>FNF Series</strong></td>
+                                <th scope="row"><strong>FNF Series</strong></th>
                                 <td>Anti-Surge Thick Film</td>
                                 <td>0603~2512</td>
                                 <td>1Ω~1MΩ</td>
@@ -666,7 +669,7 @@
                                 <td>AEC-Q200 option</td>
                             </tr>
                             <tr>
-                                <td><strong>FPF Series</strong></td>
+                                <th scope="row"><strong>FPF Series</strong></th>
                                 <td>High Rated Power Thick Film</td>
                                 <td>0402~2512</td>
                                 <td>1Ω~1MΩ / 0Ω jumper</td>
@@ -674,7 +677,7 @@
                                 <td>AEC-Q200 · High precision</td>
                             </tr>
                             <tr>
-                                <td><strong>FPF Triple Power</strong></td>
+                                <th scope="row"><strong>FPF Triple Power</strong></th>
                                 <td>Triple Rated Power Thick Film</td>
                                 <td>0603~2512</td>
                                 <td>1Ω~1MΩ / 0Ω jumper</td>
@@ -682,7 +685,7 @@
                                 <td>AEC-Q200 · High-current jumper</td>
                             </tr>
                             <tr>
-                                <td><strong>FPF-ME Series</strong></td>
+                                <th scope="row"><strong>FPF-ME Series</strong></th>
                                 <td>High Power Anti-Sulfur</td>
                                 <td>0402~2512</td>
                                 <td>1Ω~1MΩ / 0Ω jumper</td>
@@ -690,7 +693,7 @@
                                 <td>AEC-Q200 · ASTM B-809</td>
                             </tr>
                             <tr>
-                                <td><strong>FHF Series</strong></td>
+                                <th scope="row"><strong>FHF Series</strong></th>
                                 <td>High Ohmic Lead Free</td>
                                 <td>0402~1206</td>
                                 <td>10MΩ~100MΩ</td>
@@ -710,14 +713,14 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
-                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
+                    <a class="application" href="/applications/power-supply"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/applications/automotive"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">LED 조명</span><span data-lang="en">LED Lighting</span></div>
                     <div class="application"><span data-lang="ko">산업용 제어</span><span data-lang="en">Industrial Control</span></div>
                     <div class="application"><span data-lang="ko">디지털 계측기</span><span data-lang="en">Digital Meter</span></div>
-                    <div class="application"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span></div>
+                    <a class="application" href="/applications/consumer-electronics"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">메인보드</span><span data-lang="en">Motherboard</span></div>
-                    <div class="application"><span data-lang="ko">통신 장비</span><span data-lang="en">Telecom</span></div>
+                    <a class="application" href="/applications/networking"><span data-lang="ko">통신 장비</span><span data-lang="en">Telecom</span> <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -732,7 +735,16 @@
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safe = lang === 'en' ? 'en' : 'ko'; root.lang = safe; document.title = root.lang === 'en' ? "Anti-Surge & High-Power Resistors | CERANIX" : "내서지·고전력 칩 저항 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safe)); window.ceranixLanguage?.write(safe) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

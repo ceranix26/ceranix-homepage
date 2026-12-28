@@ -406,8 +406,9 @@
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/mlcc/automotive-mlcc">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/mlcc/automotive-mlcc">
@@ -453,9 +454,8 @@
     </header>
     <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
-            <div class="container"><span class="eyebrow"><span data-lang="ko">PDC MLCC</span><span data-lang="en">PDC
-                        MLCC</span></span>
-                <h1><span data-lang="ko">자동차용 MLCC</span><span data-lang="en">Automotive MLCCs</span></h1>
+            <div class="container"><div class="product-trail"><a href="/en/"><span data-lang="ko">홈</span><span data-lang="en">Home</span></a> <span aria-hidden="true">›</span> <a href="/en/products/mlcc/mlcc">MLCC</a></div>
+<h1><span data-lang="ko">자동차용 MLCC</span><span data-lang="en">Automotive MLCCs</span></h1>
                 <p class="subtitle"><span data-lang="ko">AEC-Q200 자동차용 · Soft Termination · Automotive
                         Safety</span><span data-lang="en">AEC-Q200 Automotive · Soft Termination · Automotive
                         Safety</span></p>
@@ -562,7 +562,7 @@
                     <div class="application"><span data-lang="ko">정보기기</span><span data-lang="en">Information Equipment</span></div>
                     <div class="application"><span data-lang="ko">차량용 엔터테인먼트</span><span data-lang="en">In-Vehicle Entertainment</span></div>
                     <div class="application"><span data-lang="ko">차량용 편의장치</span><span data-lang="en">Comfort Electronics</span></div>
-                    <div class="application"><span data-lang="ko">차량 전장</span><span data-lang="en">Automotive Electronics</span></div>
+                    <a class="application" href="/en/applications/automotive"><span data-lang="ko">차량 전장</span><span data-lang="en">Automotive Electronics</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">기판 휨 보호</span><span data-lang="en">Board Flex Protection</span></div>
                     <div class="application"><span data-lang="ko">서지 보호</span><span data-lang="en">Surge Protection</span></div>
                     <div class="application"><span data-lang="ko">절연 회로</span><span data-lang="en">Isolation Circuits</span></div>
@@ -576,13 +576,22 @@
                             review automotive and soft-termination part numbers, or send AEC-Q200 status, voltage,
                             capacitance, dielectric and case-size requirements for candidate selection support.</span>
                     </p>
-<div class="catalog-actions"><a class="btn" href="/en/product-search?category=mlcc&amp;subcategory=Automotive"><span data-lang="ko">등록 품번 확인</span><span data-lang="en">Find listed parts</span></a>
+<div class="catalog-actions"><a class="btn" href="/en/product-search?category=mlcc&amp;subcategory=Automotive"><span data-lang="ko">품번 검색</span><span data-lang="en">Find listed parts</span></a>
 <a class="btn catalog-alt" href="/en/?pdcPart=Automotive%20MLCCs&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a></div>
 </div>
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/en/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safeLang = lang === 'en' ? 'en' : 'ko'; root.lang = safeLang; document.title = root.lang === 'en' ? "Automotive MLCCs | CERANIX" : "자동차용 MLCC | 세라닉스";  buttons.forEach(button => button.classList.toggle('active', button.dataset.setLang === safeLang)); window.ceranixLanguage?.write(safeLang) } buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

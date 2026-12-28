@@ -434,8 +434,9 @@
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/chip-resistors/current-sense-resistors">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/chip-resistors/current-sense-resistors">
@@ -481,14 +482,14 @@
     </header>
     <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
-            <div class="container"><span class="eyebrow">PDC CHIP RESISTORS</span>
-                <h1><span data-lang="ko">전류 감지 저항</span><span data-lang="en">Current Sense Resistors</span></h1>
+            <div class="container"><div class="product-trail"><a href="/"><span data-lang="ko">홈</span><span data-lang="en">Home</span></a> <span aria-hidden="true">›</span> <a href="/products/chip-resistors/chip-resistors"><span data-lang="ko">칩 저항</span><span data-lang="en">Chip resistors</span></a></div>
+<h1><span data-lang="ko">전류 감지 저항</span><span data-lang="en">Current Sense Resistors</span></h1>
                 <p class="subtitle"><span data-lang="ko">Metal Strip · Metal Foil · Metal Paste · Thick Film 전류 감지
                         저항기</span><span data-lang="en">Metal Strip · Metal Foil · Metal Paste · Thick Film current-sense
                         resistors</span></p>
-                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
-                <a href="/product-search?category=chip-resistors&amp;subcategory=Current%20Sense"><span data-lang="ko">등록 품번 검색</span><span data-lang="en">Find listed parts</span> <span aria-hidden="true">→</span></a>
-                <a href="/product-search?category=chip-resistors&amp;series=FBF"><span data-lang="ko">FBF 품번 검색</span><span data-lang="en">Find FBF parts</span> <span aria-hidden="true">→</span></a></div>
+                <div class="product-shortcuts"><a href="#comparison"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Compare</span> ↓</a><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <a href="/product-search?category=chip-resistors&amp;subcategory=Current%20Sense"><span data-lang="ko">품번 검색</span><span data-lang="en">Find listed parts</span> <span aria-hidden="true">→</span></a>
+                <a href="/product-search?category=chip-resistors&amp;series=FBF"><span data-lang="ko">FBF만 검색</span><span data-lang="en">FBF only</span> <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
         <section>
@@ -613,22 +614,24 @@
         </section>
         <section>
             <div class="container">
-                <h2><span data-lang="ko">시리즈 비교</span><span data-lang="en">Series Comparison</span></h2>
-                <div class="table-wrap">
+                <h2 id="comparison"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Series Comparison</span></h2>
+
+<p class="spec-hint"><span data-lang="ko">표를 좌우로 밀어 더 보세요.</span><span data-lang="en">Scroll sideways for more columns.</span> ↔</p>
+<div role="region" aria-labelledby="comparison" tabindex="0" class="wide-comparison table-wrap">
                     <table class="comparison">
                         <thead>
                             <tr>
-                                <th>Series</th>
-                                <th>Technology</th>
-                                <th>Resistance</th>
-                                <th>Power</th>
-                                <th>Size</th>
-                                <th>Key Feature</th>
+                                <th scope="col"><span data-lang="ko">시리즈</span><span data-lang="en">Series</span></th>
+                                <th scope="col"><span data-lang="ko">구조</span><span data-lang="en">Technology</span></th>
+                                <th scope="col"><span data-lang="ko">저항값</span><span data-lang="en">Resistance</span></th>
+                                <th scope="col"><span data-lang="ko">정격전력</span><span data-lang="en">Rated power</span></th>
+                                <th scope="col"><span data-lang="ko">크기</span><span data-lang="en">Size</span></th>
+                                <th scope="col"><span data-lang="ko">주요 특징</span><span data-lang="en">Key Feature</span></th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>FMF</strong></td>
+                                <th scope="row"><strong>FMF</strong></th>
                                 <td>Metal Strip</td>
                                 <td>0Ω / 0.5mΩ~100mΩ</td>
                                 <td>0.5W~3W</td>
@@ -636,7 +639,7 @@
                                 <td>AEC-Q200, Low EMF</td>
                             </tr>
                             <tr>
-                                <td><strong>FOF</strong></td>
+                                <th scope="row"><strong>FOF</strong></th>
                                 <td>Metal Foil</td>
                                 <td>2mΩ~700mΩ</td>
                                 <td>1/3W~2W</td>
@@ -644,7 +647,7 @@
                                 <td>±0.5%, Anti-Sulfur</td>
                             </tr>
                             <tr>
-                                <td><strong>FBF</strong></td>
+                                <th scope="row"><strong>FBF</strong></th>
                                 <td>Metal Paste</td>
                                 <td>10mΩ~910mΩ</td>
                                 <td>1/8W~2W</td>
@@ -652,7 +655,7 @@
                                 <td>Standard / Power</td>
                             </tr>
                             <tr>
-                                <td><strong>FBF-M</strong></td>
+                                <th scope="row"><strong>FBF-M</strong></th>
                                 <td>Metal Paste</td>
                                 <td>50mΩ~910mΩ</td>
                                 <td>1/8W~2W</td>
@@ -660,7 +663,7 @@
                                 <td>AEC-Q200, Anti-Sulfur</td>
                             </tr>
                             <tr>
-                                <td><strong>FBF ≥1Ω</strong></td>
+                                <th scope="row"><strong>FBF ≥1Ω</strong></th>
                                 <td>Metal Paste</td>
                                 <td>1Ω~10Ω</td>
                                 <td>1/4W~2W</td>
@@ -668,7 +671,7 @@
                                 <td>AEC-Q200</td>
                             </tr>
                             <tr>
-                                <td><strong>FPF-L</strong></td>
+                                <th scope="row"><strong>FPF-L</strong></th>
                                 <td>Thick Film</td>
                                 <td>50mΩ~910mΩ</td>
                                 <td>1/4W~2W</td>
@@ -676,7 +679,7 @@
                                 <td>High Power</td>
                             </tr>
                             <tr>
-                                <td><strong>FCF-E</strong></td>
+                                <th scope="row"><strong>FCF-E</strong></th>
                                 <td>Thick Film</td>
                                 <td>10mΩ~910mΩ</td>
                                 <td>1/8W~2W</td>
@@ -692,14 +695,14 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application"><span data-lang="ko">배터리 팩 및 BMS</span><span data-lang="en">Battery Pack / BMS</span></div>
-                    <div class="application"><span data-lang="ko">전기차 및 자동차</span><span data-lang="en">EV / Automotive</span></div>
-                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
+                    <a class="application" href="/applications/automotive/bms"><span data-lang="ko">배터리 팩 및 BMS</span><span data-lang="en">Battery Pack / BMS</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/applications/automotive"><span data-lang="ko">전기차 및 자동차</span><span data-lang="en">EV / Automotive</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/applications/power-supply"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">DC-DC 컨버터</span><span data-lang="en">DC-DC Converter</span></div>
                     <div class="application"><span data-lang="ko">배터리 충전기</span><span data-lang="en">Battery Charger</span></div>
-                    <div class="application"><span data-lang="ko">서버 전원</span><span data-lang="en">Server Power</span></div>
+                    <a class="application" href="/applications/networking/server"><span data-lang="ko">서버 전원</span><span data-lang="en">Server Power</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">시험 장비</span><span data-lang="en">Test Instrument</span></div>
-                    <div class="application"><span data-lang="ko">산업용 전자기기</span><span data-lang="en">Industrial Electronics</span></div>
+                    <a class="application" href="/applications/industrial"><span data-lang="ko">산업용 전자기기</span><span data-lang="en">Industrial Electronics</span> <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -708,13 +711,22 @@
                 <div class="contact-box"><h2><span data-lang="ko">품번 검색 및 문의</span><span data-lang="en">Find parts or ask a question</span></h2><p><span data-lang="ko">필요 저항값, 정격전력, 허용오차, TCR, 크기, AEC-Q200 및 내황 조건을 알려주시면 후보 품번 검토를
                             지원합니다.</span><span data-lang="en">Send resistance, power, tolerance, TCR, size, AEC-Q200 and
                             anti-sulfur requirements for candidate review.</span></p>
-<div class="catalog-actions"><a class="btn" href="/product-search?category=chip-resistors&amp;subcategory=Current%20Sense"><span data-lang="ko">등록 품번 확인</span><span data-lang="en">Find listed parts</span></a>
+<div class="catalog-actions"><a class="btn" href="/product-search?category=chip-resistors&amp;subcategory=Current%20Sense"><span data-lang="ko">품번 검색</span><span data-lang="en">Find listed parts</span></a>
 <a class="btn catalog-alt" href="/?pdcPart=Current%20Sense%20Resistors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의·자료 요청</span><span data-lang="en">Technical inquiry or datasheet request</span></a></div>
 </div>
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safe = lang === 'en' ? 'en' : 'ko'; root.lang = safe; document.title = root.lang === 'en' ? "Current Sense Resistors | CERANIX" : "전류 감지 저항 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safe)); window.ceranixLanguage?.write(safe) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

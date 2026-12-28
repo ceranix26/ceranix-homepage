@@ -530,8 +530,9 @@
       .hv-pages .btn {padding:0 10px}
     }
   </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/mlcc/hv-mlcc">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/mlcc/hv-mlcc">
@@ -589,7 +590,7 @@
     <section id="product-search" class="alt" aria-labelledby="hv-title">
       <div class="container">
         <div class="hv-links">
-          <p><span data-lang="ko">FM·FV 시리즈 참고 목록입니다. 통합 검색과 수록 품번이 다르며, 주문 전 최신 데이터시트와 공급 가능 여부를 확인하세요.</span><span data-lang="en">This FM and FV reference list differs from the main catalog. Confirm specifications and availability before ordering.</span></p>
+          <p><span data-lang="ko"><strong>FM·FV 참고 목록</strong>은 통합 검색과 수록 품번이 다릅니다. 주문 전 최신 데이터시트와 공급 가능 여부를 확인하세요.</span><span data-lang="en">The <strong>FM and FV reference list</strong> differs from the main catalog. Confirm specifications and availability before ordering.</span></p>
           <a href="/en/product-search"><span data-lang="ko">통합 제품 검색</span><span data-lang="en">All products</span></a>
           <a href="/en/products/mlcc/high-voltage-mlcc#series"><span data-lang="ko">FM·FV 데이터시트</span><span data-lang="en">FM &amp; FV datasheets</span></a>
         </div>
@@ -663,7 +664,16 @@
       </div>
     </section>
   </main>
-  <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+  <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/en/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
   <script>
     const DATA_FILE = '/products/mlcc/hv-mlcc-data.json';
     const FILTER_MAP = { Series: 'seriesFilter', Package: 'packageFilter', Voltage: 'voltageFilter', Dielectric: 'dielectricFilter', Capacitance: 'capacitanceFilter' };
@@ -886,6 +896,10 @@
         tr('시리즈', 'Series'), tr('패키지', 'Package'), tr('정격전압 (DC)', 'DC voltage'), tr('정전용량', 'Capacitance'),
         tr('유전체', 'Dielectric'), tr('허용오차', 'Tolerance'), tr('자료·문의', 'Documents &amp; inquiries')
       ];
+      const review = cross ? '<p class="hv-check">' + tr(
+        'FM·FV 참고 후보입니다. 장착 높이와 인증은 원품 및 후보의 최신 자료에서 별도로 확인하세요.',
+        'FM and FV candidates for review. Check mounting height and approvals in the latest documents for both parts.'
+      ) + '</p>' : '';
       const body = visible.map(row => {
         const part = cross ? row.PDCCandidate : row.PartNumber;
         const data = cross ? partIndex.get(norm(part)) || {} : row;
@@ -902,14 +916,23 @@
           + '<a class="document-link inquire" aria-label="' + escapeHtml(part) + tr(' 기술 문의',' technical inquiry') + '" href="/?' + escapeHtml(params.toString()) + '#contact">' + tr('기술 문의','Ask us') + '</a>';
         const fields = [...(cross ? [row.CompetitorManufacturer,row.CompetitorPartNumber] : []),
           part, data.Series,data.Package,data.Voltage,data.Capacitance,data.Dielectric,data.Tolerance];
-        return '<tr>' + fields.map((v,i) =>
-          '<td class="' + (v === part || (cross && i===1) ? 'part' : '') + '" data-label="' + labels[i] + '">' + escapeHtml(v || '—') + '</td>'
-        ).join('') + '<td class="hv-actions" data-label="' + labels.at(-1) + '">' + actions + '</td></tr>';
+        const lookup = new URLSearchParams({part});
+        if (cross) {
+          lookup.set('manufacturer', row.CompetitorManufacturer);
+          lookup.set('competitorPart', row.CompetitorPartNumber);
+        }
+        const link = '<a href="/product-search?' + escapeHtml(lookup.toString()) + '" aria-label="' +
+          tr('통합 검색에서 보기 ', 'View in main catalog ') + escapeHtml(part) + '">' + escapeHtml(part) + '</a>';
+        return '<tr>' + fields.map((v, i) => {
+          const candidate = i === (cross ? 2 : 0);
+          const cls = candidate ? 'part' : cross && i < 2 ? 'hv-source' : '';
+          return '<td class="' + cls + '" data-label="' + labels[i] + '">' + (candidate ? link : escapeHtml(v || '—')) + '</td>';
+        }).join('') + '<td class="hv-actions" data-label="' + labels.at(-1) + '">' + actions + '</td></tr>';
       }).join('');
       const pager = pages > 1 ? '<div class="hv-pages"><button type="button" class="btn secondary" data-step="-1" ' +
         (page === 0 ? 'disabled' : '') + '>' + tr('이전','Prev') + '</button>' + (page + 1) + ' / ' + pages +
         '<button type="button" class="btn secondary" data-step="1" ' + (page + 1 >= pages ? 'disabled' : '') + '>' + tr('다음','Next') + '</button></div>' : '';
-      target.innerHTML = '<div class="table-wrap"><table aria-describedby="resultSummary"><thead><tr>' + labels.map(t => '<th scope="col">' + t + '</th>').join('') +
+      target.innerHTML = review + '<div class="table-wrap"><table aria-describedby="resultSummary"><thead><tr>' + labels.map(t => '<th scope="col">' + t + '</th>').join('') +
         '</tr></thead><tbody>' + body + '</tbody></table></div>' + pager;
     }
     byId('results').addEventListener('click',event => {

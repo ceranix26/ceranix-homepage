@@ -171,15 +171,18 @@ def render_case(part, entry, pdc, n):
     return f'''<article class="cx-case" id="{slug}" aria-labelledby="case-{slug}">
 <div class="cx-top"><h2 id="case-{slug}"><small>{n:02} &nbsp; {lang(ko,en)}</small>{part}</h2>
 {anchor(live, lang('최신 PDC 후보 보기', 'See current PDC candidates')+' →', 'cx-action')}</div>
-<table aria-labelledby="case-{slug}"><thead><tr>{headers}</tr></thead><tbody>{''.join(lines)}</tbody></table>
 <aside class="cx-check"><strong>{lang('확인할 점','What to check')}</strong><p>{lang(note_ko,note_en)}</p></aside>
+<table aria-labelledby="case-{slug}"><thead><tr>{headers}</tr></thead><tbody>{''.join(lines)}</tbody></table>
 <div class="cx-refs"><div>{''.join(sources)}</div>{anchor(contact,lang('이 품번 기술 문의','Ask about this part'),'cx-help')}</div>
+<div class="cx-return"><time datetime="{DATE}">{lang("2026년 12월 26일 기준", "Reviewed 26 December 2026")}</time>
+{anchor('#makers', lang("제조사 목차로", "Back to manufacturers")+' ↑')}</div>
 </article>'''
 
 
 def render():
     refs, pdc = catalog()
-    jumps = ''.join(anchor('#' + case[0], lang(case[1], case[2])) for case in CASES.values())
+    short = {'samsung': 'Samsung', 'samwha': 'Samwha'}
+    jumps = ''.join(anchor('#' + case[0], lang(case[1], short.get(case[0], case[2]))) for case in CASES.values())
     articles = '\n'.join(render_case(part, refs[part], pdc, n) for n,part in enumerate(CASES,1))
     return f'''<!doctype html>
 <html lang="ko">
@@ -201,12 +204,12 @@ def render():
 <div class="cx-intro"><div class="cx-wrap">
 <div class="cx-kicker"><span>CERANIX &nbsp; / &nbsp; MLCC</span><time datetime="{DATE}">{lang('2026년 12월 26일 기준','Reviewed 26 December 2026')}</time></div>
 <h1>{lang('타사 MLCC와 PDC 후보 비교','MLCC cross-reference examples')}</h1>
-<p>{lang('크기, 정전용량, 정격전압, 유전체, 허용오차를 기준으로 고른 다섯 가지 사례입니다. 실제 적용 전에는 장착 높이와 전압 종류, 필요한 인증을 확인하세요.', 'These five examples compare size, capacitance, rated voltage, dielectric and tolerance. Check clearance, voltage type and required qualifications before selecting a part.')}</p>
-<div class="cx-lead">{lang('후보가 바뀔 수 있습니다. 주문 전에는 최신 검색 결과와 제조사 자료를 우선 확인하세요.', 'Candidate lists may change. Check the latest search results and manufacturer documents before ordering.')}</div>
+<p>{lang('크기, 정전용량, 정격전압, 유전체, 허용오차를 기준으로 고른 다섯 가지 사례입니다. 실제 적용 전에는 장착 높이와 전압 종류, 필요한 인증을 확인하세요.', 'Five comparisons by size, capacitance, voltage, dielectric and tolerance. Verify height, voltage type and approvals.')}</p>
+<div class="cx-lead">{lang('후보가 바뀔 수 있습니다. 주문 전에는 최신 검색 결과와 제조사 자료를 우선 확인하세요.', 'Before ordering, check current candidates and manufacturer data.')}</div>
 </div></div>
 <div class="cx-wrap">
-<div class="cx-jump">{jumps}{anchor('/product-search?mode=cross',lang('다른 품번 검색','Search another part')+' →')}</div>
-<p class="cx-key">{lang('크기는 EIA 인치 코드 기준이며, 두 번째 숫자는 미터법 코드입니다. ‘미표기’는 확인한 자료에 해당 정보가 없다는 뜻입니다.', 'Size starts with the EIA inch code. A second code gives the metric size. “Not listed” means the reviewed record does not state that detail.')}</p>
+<div class="cx-jump" id="makers" tabindex="-1">{jumps}{anchor('/product-search?mode=cross',lang('다른 품번 검색','New search')+' →')}</div>
+<p class="cx-key">{lang('크기는 EIA 인치 코드 기준이며, 두 번째 숫자는 미터법 코드입니다. ‘미표기’는 확인한 자료에 해당 정보가 없다는 뜻입니다.', 'Sizes use EIA inches, then metric. “Not listed” means the source omits that detail.')}</p>
 {articles}
 <section class="cx-last">
 <h2>{lang('대체 검토에 필요한 정보','Request an application review')}</h2>

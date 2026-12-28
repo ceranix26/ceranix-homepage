@@ -404,8 +404,9 @@
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/ntc-thermistors/smd-ntc-thermistors">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/ntc-thermistors/smd-ntc-thermistors">
@@ -451,11 +452,11 @@
     </header>
     <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
-            <div class="container"><span class="eyebrow">PDC THERMISTOR</span>
-                <h1><span data-lang="ko">표면실장형 NTC 서미스터</span><span data-lang="en">NTC Thermistor (SMD)</span></h1>
+            <div class="container"><div class="product-trail"><a href="/en/"><span data-lang="ko">홈</span><span data-lang="en">Home</span></a> <span aria-hidden="true">›</span> <a href="/en/products/ntc-thermistors/ntc-thermistors"><span data-lang="ko">NTC 서미스터</span><span data-lang="en">NTC thermistors</span></a></div>
+<h1><span data-lang="ko">표면실장형 NTC 서미스터</span><span data-lang="en">NTC Thermistor (SMD)</span></h1>
                 <p class="subtitle"><span data-lang="ko">JSN Series · JSN Automotive Series</span><span
                         data-lang="en">JSN Series · JSN Automotive Series</span></p>
-                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <div class="product-shortcuts"><a href="#comparison"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Compare</span> ↓</a><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
                 <a href="/en/?pdcPart=NTC%20Thermistor%20%28SMD%29&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의</span><span data-lang="en">Ask us</span> <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
@@ -516,35 +517,19 @@
                         </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
                                 data-lang="en">Download Datasheet</span></span>
                     </a></div>
-                <div class="summary-table-wrap">
-                    <table class="summary-table">
-                        <thead>
-                            <tr>
-                                <th>Series</th>
-                                <th>R25</th>
-                                <th>B Value</th>
-                                <th>Operating Temp.</th>
-                                <th>Key Point</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>JSN</strong></td>
-                                <td>10~220kΩ</td>
-                                <td>3380~4360K</td>
-                                <td>-40~+125°C</td>
-                                <td>0201~0805, UL/TUV</td>
-                            </tr>
-                            <tr>
-                                <td><strong>JSN Automotive</strong></td>
-                                <td>10~100kΩ</td>
-                                <td>3380~4360K</td>
-                                <td>-40~+150°C</td>
-                                <td>0603~0805, AEC-Q200</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <h3 id="comparison" class="spec-heading"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Series comparison</span></h3>
+<div class="pair-comparison"><table aria-labelledby="comparison">
+<thead><tr><th scope="col"><span data-lang="ko">항목</span><span data-lang="en">Property</span></th>
+<th scope="col">JSN</th>
+<th scope="col">JSN Automotive</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">R25</th><td>10~220kΩ</td><td>10~100kΩ</td></tr>
+<tr><th scope="row"><span data-lang="ko">B 상수</span><span data-lang="en">B Value</span></th><td>3380~4360K</td><td>3380~4360K</td></tr>
+<tr><th scope="row"><span data-lang="ko">동작 온도</span><span data-lang="en">Operating Temp.</span></th><td>-40~+125°C</td><td>-40~+150°C</td></tr>
+<tr><th scope="row"><span data-lang="ko">주요 특징</span><span data-lang="en">Key Point</span></th><td>0201~0805, UL/TUV</td><td>0603~0805, AEC-Q200</td></tr>
+<tr><th scope="row"><span data-lang="ko">자료</span><span data-lang="en">Files</span></th><td><a download href="/docu/datasheet/ntc/JSN.pdf"><span class="series-ref">JSN </span>PDF ↓</a></td><td><a download href="/docu/datasheet/ntc/JSN_Automotive.pdf"><span class="series-ref">JSN Automotive </span>PDF ↓</a></td></tr>
+</tbody></table></div>
             </div>
         </section>
         <section>
@@ -555,7 +540,7 @@
                     <div class="application"><span data-lang="ko">모바일 기기</span><span data-lang="en">Mobile Devices</span></div>
                     <div class="application"><span data-lang="ko">배터리 팩</span><span data-lang="en">Battery Packs</span></div>
                     <div class="application"><span data-lang="ko">사무기기</span><span data-lang="en">Office Automation</span></div>
-                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
+                    <a class="application" href="/en/applications/automotive"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span> <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -567,7 +552,16 @@
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/en/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safe = lang === 'en' ? 'en' : 'ko'; root.lang = safe; document.title = root.lang === 'en' ? "NTC Thermistor (SMD) | CERANIX" : "표면실장형 NTC 서미스터 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safe)); window.ceranixLanguage?.write(safe) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

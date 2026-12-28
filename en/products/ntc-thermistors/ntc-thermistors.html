@@ -379,8 +379,9 @@
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/ntc-thermistors/ntc-thermistors">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/ntc-thermistors/ntc-thermistors">
@@ -454,8 +455,7 @@
             <div class="container">
                 <h2><span data-lang="ko">제품 라인업</span><span data-lang="en">Product Lineup</span></h2>
                 <div class="card-grid"><a class="product-link" href="/en/products/ntc-thermistors/ntc-thermistor">
-                        <article class="card"
-                            style="--card-bg:url('/images/products/ceramic-thermistor/NTC-Thermistor.webp')">
+                        <article class="card with-product-photo"><img class="product-photo" loading="lazy" width="120" height="96" src="/images/products/ceramic-thermistor/NTC-Thermistor.webp" alt="">
                             <h3><span data-lang="ko">리드형 NTC 서미스터</span><span data-lang="en">NTC Thermistor</span></h3>
                             <ul>
                                 <li><span data-lang="ko">Lead Type NTC Thermistor</span><span data-lang="en">Lead-type
@@ -468,8 +468,7 @@
                                     Details →</span></span>
                         </article>
                     </a><a class="product-link" href="/en/products/ntc-thermistors/smd-ntc-thermistors">
-                        <article class="card"
-                            style="--card-bg:url('/images/products/ceramic-thermistor/NTC-Thermistor-SMD.webp')">
+                        <article class="card with-product-photo"><img class="product-photo" loading="lazy" width="120" height="96" src="/images/products/ceramic-thermistor/NTC-Thermistor-SMD.webp" alt="">
                             <h3><span data-lang="ko">표면실장형 NTC 서미스터</span><span data-lang="en">NTC Thermistor (SMD)</span></h3>
                             <ul>
                                 <li><span data-lang="ko">SMD Chip Type NTC Thermistor</span><span data-lang="en">SMD
@@ -482,8 +481,7 @@
                                     Details →</span></span>
                         </article>
                     </a><a class="product-link" href="/en/products/ntc-thermistors/temperature-sensors">
-                        <article class="card"
-                            style="--card-bg:url('/images/products/ceramic-thermistor/Temperature-Sensor.webp')">
+                        <article class="card with-product-photo"><img class="product-photo" loading="lazy" width="120" height="96" src="/images/products/ceramic-thermistor/Temperature-Sensor.webp" alt="">
                             <h3><span data-lang="ko">온도 센서</span><span data-lang="en">Temperature Sensor</span></h3>
                             <ul>
                                 <li><span data-lang="ko">Temperature Sensor 제품군</span><span data-lang="en">Temperature
@@ -502,12 +500,12 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
-                    <div class="application"><span data-lang="ko">산업기기</span><span data-lang="en">Industrial</span></div>
-                    <div class="application"><span data-lang="ko">네트워크 장비</span><span data-lang="en">Networking</span></div>
-                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
-                    <div class="application"><span data-lang="ko">특수 응용 분야</span><span data-lang="en">Special</span></div>
-                    <div class="application"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span></div>
+                    <a class="application" href="/en/applications/automotive"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/en/applications/industrial"><span data-lang="ko">산업기기</span><span data-lang="en">Industrial</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/en/applications/networking"><span data-lang="ko">네트워크 장비</span><span data-lang="en">Networking</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/en/applications/power-supply"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/en/applications/special"><span data-lang="ko">특수 응용 분야</span><span data-lang="en">Special</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/en/applications/consumer-electronics"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span> <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -519,7 +517,16 @@
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/en/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement; const buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safeLang = lang === 'en' ? 'en' : 'ko'; root.lang = safeLang; document.title = root.lang === 'en' ? "PDC NTC Thermistors | CERANIX" : "PDC NTC 서미스터 | 세라닉스";  buttons.forEach(button => button.classList.toggle('active', button.dataset.setLang === safeLang)); window.ceranixLanguage?.write(safeLang) } buttons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

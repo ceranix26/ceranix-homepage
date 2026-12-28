@@ -6,7 +6,7 @@ No remote calls. The localized HTML is deployable without a build server.
 from html import escape, unescape
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
-import json, re, os, sys
+import hashlib, json, re, os, sys
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
@@ -113,13 +113,31 @@ def locale_link(value,path,i):
     if dest in pages and i:dest='/en'+dest
     return escape(urlunsplit(('','',dest,v.query,v.fragment)))
 
+# Use the same footer in product, application and transactional views.
+FOOTER = """<footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>"""
+
+# Version only first-party presentation assets. Leave catalog data URLs alone.
+versions = {"/"+f.as_posix():hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+            for f in [*Path('assets').glob('*.js'), *Path('assets').glob('*.css'),
+                      Path('data/ceranix-catalog.js'), Path('featured-stock.js')]}
+
 def links(s,path,i):
     def adjust(m):
         if m[0].lower().startswith('<script') and not re.match(r'<script\s+[^>]*src=',m[0],re.I):
             return m[0]
         def rewrite(a):
             value=locale_link(a[3],path,i)
-            if value in ['/assets/site.js','/assets/home.css']:value+='?v=20261226a'
+            base=value.split('?',1)[0]
+            if base in versions:value=base+'?v='+versions[base]
             return a[1]+a[2]+value+a[2]
         part=re.sub(r'(\b(?:src|href|action|poster)=)(["\'])(.*?)\2',rewrite,m[0],flags=re.S|re.I)
         if i:
@@ -143,6 +161,7 @@ def build(p,path,i):
     s=re.sub(r'<html lang="(?:ko|en)"',f'<html lang="{lang}"',s,count=1)
     s=re.sub(r'<title[^>]*>.*?</title>', lambda m:f'<title data-ko="{escape(kt)}" data-en="{escape(et)}">{escape(title)}</title>',s,count=1,flags=re.S|re.I)
     s=re.sub(r'<meta\s+[^>]*?\bname="description"[^>]*>',lambda m:f'<meta name="description" content="{escape(desc)}" data-ko="{escape(kd)}" data-en="{escape(ed)}">',s,count=1,flags=re.I)
+    s=re.sub(r'<footer(?:\s[^>]*)?>.*?</footer>', FOOTER, s, count=1, flags=re.S)
     s=links(s,path,i)
     if '<link rel="canonical"' not in s:
         s=s.replace('</title>','</title>\n<link rel="canonical" href="'+url+'">',1)

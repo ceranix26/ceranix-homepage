@@ -60,11 +60,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const path = location.pathname.replace(/^\/en\//,'/');
         const key = path.startsWith('/products/') ? '#products' :
             path.startsWith('/applications/') ? '#applications' :
-            path.startsWith('/product-search') ? 'product-search' : location.hash;
+            /^\/(?:product-search(?:\.html)?$|parts\/|compare\/)/.test(path) ? 'product-search' : location.hash;
         for (const a of nav.querySelectorAll('.nav-links a')) {
             const current = key && (key === a.hash || (key === 'product-search' && a.pathname.includes('product-search')));
             a.classList.toggle('active', Boolean(current));
-            if (current) a.setAttribute('aria-current', key === 'product-search' ? 'page' : 'location');
+            if (current) a.setAttribute('aria-current', key === 'product-search' && path.startsWith('/product-search') ? 'page' : 'location');
             else a.removeAttribute('aria-current');
         }
     }

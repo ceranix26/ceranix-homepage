@@ -404,8 +404,9 @@
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/ntc-thermistors/ntc-thermistor">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/ntc-thermistors/ntc-thermistor">
@@ -451,11 +452,11 @@
     </header>
     <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
-            <div class="container"><span class="eyebrow">PDC THERMISTOR</span>
-                <h1><span data-lang="ko">리드형 NTC 서미스터</span><span data-lang="en">Lead-Type NTC Thermistors</span></h1>
+            <div class="container"><div class="product-trail"><a href="/en/"><span data-lang="ko">홈</span><span data-lang="en">Home</span></a> <span aria-hidden="true">›</span> <a href="/en/products/ntc-thermistors/ntc-thermistors"><span data-lang="ko">NTC 서미스터</span><span data-lang="en">NTC thermistors</span></a></div>
+<h1><span data-lang="ko">리드형 NTC 서미스터</span><span data-lang="en">Lead-Type NTC Thermistors</span></h1>
                 <p class="subtitle"><span data-lang="ko">JNR · JCR03 · JCR05 · JSR · JTD · JFR Series</span><span
                         data-lang="en">JNR · JCR03 · JCR05 · JSR · JTD · JFR Series</span></p>
-                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <div class="product-shortcuts"><a href="#comparison"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Compare</span> ↓</a><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
                 <a href="/en/?pdcPart=Lead-Type%20NTC%20Thermistors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의</span><span data-lang="en">Ask us</span> <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
@@ -575,55 +576,57 @@
                         </ul><span class="download-label"><span data-lang="ko">데이터시트 다운로드 (PDF)</span><span
                                 data-lang="en">Download Datasheet</span></span>
                     </a></div>
-                <div class="summary-table-wrap">
+                <h3 id="comparison" class="spec-heading"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Series comparison</span></h3>
+<p class="spec-hint"><span data-lang="ko">표를 좌우로 밀어 더 보세요.</span><span data-lang="en">Scroll sideways for more columns.</span> ↔</p>
+<div role="region" aria-labelledby="comparison" tabindex="0" class="wide-comparison summary-table-wrap">
                     <table class="summary-table">
                         <thead>
                             <tr>
-                                <th>Series</th>
-                                <th>R25</th>
-                                <th>B Value</th>
-                                <th>Operating Temp.</th>
-                                <th>Key Point</th>
+                                <th scope="col"><span data-lang="ko">시리즈</span><span data-lang="en">Series</span></th>
+                                <th scope="col">R25</th>
+                                <th scope="col"><span data-lang="ko">B 상수</span><span data-lang="en">B Value</span></th>
+                                <th scope="col"><span data-lang="ko">동작 온도</span><span data-lang="en">Operating Temp.</span></th>
+                                <th scope="col"><span data-lang="ko">주요 특징</span><span data-lang="en">Key Point</span></th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>JNR</strong></td>
+                                <th scope="row"><strong>JNR</strong></th>
                                 <td>0.7~220Ω</td>
                                 <td>—</td>
                                 <td>model dependent, up to -40~+200°C</td>
                                 <td>Inrush current limiting</td>
                             </tr>
                             <tr>
-                                <td><strong>JCR03</strong></td>
+                                <th scope="row"><strong>JCR03</strong></th>
                                 <td>10~330kΩ</td>
                                 <td>3380~4250K</td>
                                 <td>-40~+125°C</td>
                                 <td>Ø3mm, AEC-Q200 based</td>
                             </tr>
                             <tr>
-                                <td><strong>JCR05</strong></td>
+                                <th scope="row"><strong>JCR05</strong></th>
                                 <td>6.8~470kΩ</td>
                                 <td>3750~5200K</td>
                                 <td>-40~+125°C</td>
                                 <td>Ø5mm</td>
                             </tr>
                             <tr>
-                                <td><strong>JSR</strong></td>
+                                <th scope="row"><strong>JSR</strong></th>
                                 <td>10~100kΩ</td>
                                 <td>3435~4360K</td>
                                 <td>-40~+125°C</td>
                                 <td>Adjustable wire</td>
                             </tr>
                             <tr>
-                                <td><strong>JTD</strong></td>
+                                <th scope="row"><strong>JTD</strong></th>
                                 <td>10~100kΩ</td>
                                 <td>3380~4360K</td>
                                 <td>-40~+105°C</td>
                                 <td>Fast thermal response</td>
                             </tr>
                             <tr>
-                                <td><strong>JFR</strong></td>
+                                <th scope="row"><strong>JFR</strong></th>
                                 <td>10~33kΩ</td>
                                 <td>3380~4050K</td>
                                 <td>-40~+100°C</td>
@@ -638,12 +641,12 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
-                    <div class="application"><span data-lang="ko">산업기기</span><span data-lang="en">Industrial</span></div>
-                    <div class="application"><span data-lang="ko">네트워크 장비</span><span data-lang="en">Networking</span></div>
-                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
-                    <div class="application"><span data-lang="ko">특수 응용 분야</span><span data-lang="en">Special</span></div>
-                    <div class="application"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span></div>
+                    <a class="application" href="/en/applications/automotive"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/en/applications/industrial"><span data-lang="ko">산업기기</span><span data-lang="en">Industrial</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/en/applications/networking"><span data-lang="ko">네트워크 장비</span><span data-lang="en">Networking</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/en/applications/power-supply"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/en/applications/special"><span data-lang="ko">특수 응용 분야</span><span data-lang="en">Special</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/en/applications/consumer-electronics"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span> <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -655,7 +658,16 @@
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/en/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/en/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safe = lang === 'en' ? 'en' : 'ko'; root.lang = safe; document.title = root.lang === 'en' ? "Lead-Type NTC Thermistors | CERANIX" : "리드형 NTC 서미스터 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safe)); window.ceranixLanguage?.write(safe) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

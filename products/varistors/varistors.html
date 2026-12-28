@@ -374,8 +374,9 @@
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/varistors/varistors">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/varistors/varistors">
@@ -441,9 +442,9 @@
         <section id="series" class="alt">
             <div class="container">
                 <h2><span data-lang="ko">제품 라인업</span><span data-lang="en">Product Lineup</span></h2>
+<div class="catalog-index"><a href="#mov-check"><span data-lang="ko">MOV 선택 기준</span><span data-lang="en">MOV selection criteria</span> ↓</a></div>
                 <div class="card-grid"><a href="/products/varistors/mov-varistors">
-                        <article class="card product-card"
-                            style="--card-bg:url('/images/products/varistor/varistor.webp')">
+                        <article class="card product-card with-product-photo"><img class="product-photo" loading="lazy" width="120" height="96" src="/images/products/varistor/varistor.webp" alt="">
                             <h3><span data-lang="ko">금속산화물 바리스터(MOV)</span><span data-lang="en">Varistor (MOV)</span></h3>
                             <ul>
                                 <li><span data-lang="ko">JVR / JVZ / JVT / JVT Automotive</span><span data-lang="en">JVR
@@ -455,8 +456,7 @@
                             </ul><span class="card-action"><span data-lang="ko">상세 보기 →</span><span data-lang="en">View details →</span></span>
                         </article>
                     </a><a href="/products/varistors/jmv-series">
-                        <article class="card product-card"
-                            style="--card-bg:url('/images/products/varistor/multilayer varistor.webp')">
+                        <article class="card product-card with-product-photo"><img class="product-photo" loading="lazy" width="120" height="96" src="/images/products/varistor/multilayer%20varistor.webp" alt="">
                             <h3><span data-lang="ko">JMV 적층 칩 바리스터</span><span data-lang="en">JMV Series</span></h3>
                             <ul>
                                 <li><span data-lang="ko">SMD Multilayer Chip Varistor · ZnO ceramic</span><span
@@ -475,10 +475,10 @@
         </section>
         <section>
             <div class="container">
-                <h2><span data-lang="ko">MOV 선택 기준</span><span data-lang="en">MOV selection criteria</span></h2>
+                <h2 id="mov-check"><span data-lang="ko">MOV 선택 기준</span><span data-lang="en">MOV selection criteria</span></h2>
                 <div class="card-grid">
                     <article class="card">
-                        <h3>Voltage Selection</h3>
+                        <h3><span data-lang="ko">전압 선택</span><span data-lang="en">Voltage Selection</span></h3>
                         <ul>
                             <li><span data-lang="ko">정상상태 최대 AC/DC 전압 확인</span><span data-lang="en">Check maximum
                                     steady-state AC/DC voltage</span></li>
@@ -487,7 +487,7 @@
                         </ul>
                     </article>
                     <article class="card">
-                        <h3>Surge Capability</h3>
+                        <h3><span data-lang="ko">서지 내량</span><span data-lang="en">Surge Capability</span></h3>
                         <ul>
                             <li><span data-lang="ko">8/20μs 서지전류 정격</span><span data-lang="en">8/20μs surge-current
                                     rating</span></li>
@@ -496,7 +496,7 @@
                         </ul>
                     </article>
                     <article class="card">
-                        <h3>Temperature &amp; Size</h3>
+                        <h3><span data-lang="ko">온도와 크기</span><span data-lang="en">Temperature &amp; Size</span></h3>
                         <ul>
                             <li><span data-lang="ko">Ø5~Ø25mm 디스크 크기</span><span data-lang="en">Ø5 to Ø25mm disc
                                     sizes</span></li>
@@ -505,7 +505,7 @@
                         </ul>
                     </article>
                     <article class="card">
-                        <h3>Compliance Review</h3>
+                        <h3><span data-lang="ko">규격 확인</span><span data-lang="en">Compliance Review</span></h3>
                         <ul>
                             <li>RoHS / Halogen-Free</li>
                             <li>UL 1449 4th / cUL / VDE / CQC</li>
@@ -520,14 +520,14 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
-                    <div class="application"><span data-lang="ko">산업기기</span><span data-lang="en">Industrial</span></div>
-                    <div class="application"><span data-lang="ko">네트워크 장비</span><span data-lang="en">Networking</span></div>
-                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
-                    <div class="application"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span></div>
-                    <div class="application"><span data-lang="ko">생활가전</span><span data-lang="en">Home Appliance</span></div>
+                    <a class="application" href="/applications/automotive"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/applications/industrial"><span data-lang="ko">산업기기</span><span data-lang="en">Industrial</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/applications/networking"><span data-lang="ko">네트워크 장비</span><span data-lang="en">Networking</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/applications/power-supply"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/applications/consumer-electronics"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/applications/consumer-electronics/white-consumer-electronics"><span data-lang="ko">생활가전</span><span data-lang="en">Home Appliance</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">LED 구동기</span><span data-lang="en">LED Driver</span></div>
-                    <div class="application"><span data-lang="ko">태양광 발전</span><span data-lang="en">Photovoltaic</span></div>
+                    <a class="application" href="/applications/power-supply/solar-application"><span data-lang="ko">태양광 발전</span><span data-lang="en">Photovoltaic</span> <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -540,7 +540,16 @@
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const s = lang === 'en' ? 'en' : 'ko'; root.lang = s; document.title = root.lang === 'en' ? "PDC Varistors | CERANIX" : "PDC 바리스터 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === s)); window.ceranixLanguage?.write(s) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

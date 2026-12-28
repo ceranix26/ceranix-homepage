@@ -73,22 +73,25 @@ def stock(mpn):
 
 
 def grid(specs, selected=None):
-    head = [('제조사 품번', 'Part number'), ('정전용량', 'Capacitance'), ('정격전압', 'Rated voltage'),
-            ('유전체', 'Dielectric'), ('허용오차', 'Tolerance'), ('크기', 'Size'), ('재고', 'Stock')]
-    rows = []
+    head = [('제조사 품번','Part number'), ('정전용량','Capacitance'), ('허용오차','Tolerance'),
+            ('유전체','Dielectric'), ('재고','Stock')]
+    groups = {}
     for mpn, s in specs.items():
-        if selected and specs[selected]['case'] != s['case']:
+        key = (s['case'], s['voltage'])
+        if selected and (specs[selected]['case'], specs[selected]['voltage']) != key:
             continue
         part = (f'<strong aria-current="page">{mpn}</strong>' if mpn == selected
                 else f'<a href="/parts/{mpn}">{mpn}</a>')
-        values = [s[k] for k in ('cap', 'voltage', 'dielectric', 'tol', 'case')] + [stock(mpn)]
+        values = [s['cap'], s['tol'], s['dielectric'], stock(mpn)]
         cells = ''.join(f'<td><small>{bi(*label)}</small>{v}</td>' for v, label in zip(values, head[1:]))
-        rows.append(f'<tr><th scope="row">{part}</th>{cells}</tr>')
+        groups.setdefault(key, []).append(f'<tr><th scope="row">{part}</th>{cells}</tr>')
     cols = ''.join(f'<th scope="col">{bi(*label)}</th>' for label in head)
+    tables = ''.join(f'<table><caption>{size} · {volts}</caption><thead><tr>{cols}</tr></thead>'
+                     f'<tbody>{"".join(rows)}</tbody></table>' for (size, volts), rows in groups.items())
     label = bi('같은 크기와 정격전압의 FV 품번', 'FV parts with the same size and rated voltage') if selected else bi('품번별 주요 사양', 'Specifications by part number')
     return f'''<section class="compare"><h2>{label}</h2>
 <p>{bi("품번을 선택하면 두께와 포장 방식도 확인할 수 있습니다. 대체 사용 전에는 회로 조건을 검토하세요.", "Select a part number to check thickness and packaging. Review circuit requirements before substituting parts.")}</p>
-<table><thead><tr>{cols}</tr></thead><tbody>{''.join(rows)}</tbody></table></section>'''
+{tables}</section>'''
 
 
 def detail(specs, mpn):
@@ -127,17 +130,24 @@ def detail(specs, mpn):
         return f'<a href="/{PDF}#page={p}" target="_blank" rel="noopener">{bi(ko, en)} · PDF p.{p} ↗</a>'
     contact = f'/?pdcPart={mpn}&amp;inquiry='
     html = f'''<a class="back" href="/parts/">← {bi("FV 품번 비교", "Compare FV parts")}</a>
-<div class="layout"><section><h1>{mpn}</h1>
+<div class="layout">
+<section class="part-head">
+<div class="part-title"><h1 id="part-code">{mpn}</h1>
+<button class="copy-code" type="button" hidden>{bi("품번 복사", "Copy part no.")}</button></div>
+<div class="copy-notice" aria-live="polite"></div>
 <p class="lead">{summary}</p>
 <p>{bi("PDC FV 시리즈 고전압 적층 세라믹 커패시터", "PDC FV series high voltage multilayer ceramic capacitor")}</p>
-<dl>{''.join(entry(*field) for field in fields)}</dl>
-<p>{bi("제조사", "Manufacturer")} · PDC ({MAKER})</p></section>
+</section>
 <aside><h2>{bi("세라닉스 재고", "CERANIX stock")}</h2><div class="level">{stock(mpn)}</div>
 <div data-stock-date></div>
 <p>{bi("주문 가능 수량과 납기는 견적 회신에서 확인해 주세요.", "Confirm available quantity and lead time in our quotation.")}</p>
 <a class="cta" href="{contact}Quotation&amp;topic=stock#contact">{bi("재고 및 견적 요청", "Request a stock check and quote")}</a>
 <div class="pair"><a href="{contact}Sample#contact">{bi("샘플 요청", "Samples")}</a><a href="{contact}Technical#contact">{bi("기술 문의", "Technical inquiry")}</a></div>
-<a href="/product-search?part={mpn}">{bi("제품 검색에서 보기", "View in product search")} →</a></aside></div>
+<a href="/product-search?part={mpn}">{bi("제품 검색에서 보기", "View in product search")} →</a></aside>
+<section class="specs"><h2>{bi("세부 사양", "Specifications")}</h2>
+<dl>{''.join(entry(*field) for field in fields)}</dl>
+<p>{bi("제조사", "Manufacturer")} · PDC ({MAKER})</p></section>
+</div>
 <section class="docs"><h2>{bi("PDC 제조사 자료", "PDC datasheet")}</h2>
 <p>FV Series · {REV} · 2025-10-02</p><div class="links">
 {doc(page, "정격전압 및 용량표", "Voltage and capacitance table")}
@@ -156,7 +166,8 @@ def index(specs):
     html = f'''<div class="intro"><h1>{bi("PDC FV 고전압 MLCC 품번 비교", "Compare PDC FV high voltage MLCCs")}</h1>
 <p class="lead">1206 · 1000 VDC &nbsp; / &nbsp; 1812 · 2000 VDC</p>
 <p>{bi("PDC의 FV 시리즈 중 제조사 자료와 대조한 일부 품번입니다. 다른 크기와 전압은 고전압 MLCC 검색에서 확인하세요.", "These selected FV series parts were checked against the PDC datasheet. For other sizes and voltages, search the full high voltage MLCC range.")}</p>
-<div class="links"><a href="/products/mlcc/high-voltage-mlcc">{bi("고전압 MLCC 검색", "High voltage MLCC search")} →</a>
+<div class="links"><a href="/products/mlcc/hv-mlcc">{bi("고전압 MLCC 검색", "High voltage MLCC search")} →</a>
+<a href="/products/mlcc/high-voltage-mlcc">{bi("중·고전압 MLCC 소개", "Medium & high voltage MLCCs")} →</a>
 <a href="/product-search">{bi("전체 제품 검색", "All products")} →</a><span data-stock-date></span></div></div>
 {grid(specs)}'''
     return title, title_en, desc, desc_en, html, None

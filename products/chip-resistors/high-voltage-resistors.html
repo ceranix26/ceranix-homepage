@@ -458,8 +458,9 @@
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/chip-resistors/high-voltage-resistors">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/chip-resistors/high-voltage-resistors">
@@ -505,12 +506,12 @@
     </header>
     <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
-            <div class="container"><span class="eyebrow">PDC Chip Resistors</span>
-                <h1><span data-lang="ko">고전압 칩 저항</span><span data-lang="en">High Voltage Resistors</span></h1>
+            <div class="container"><div class="product-trail"><a href="/"><span data-lang="ko">홈</span><span data-lang="en">Home</span></a> <span aria-hidden="true">›</span> <a href="/products/chip-resistors/chip-resistors"><span data-lang="ko">칩 저항</span><span data-lang="en">Chip resistors</span></a></div>
+<h1><span data-lang="ko">고전압 칩 저항</span><span data-lang="en">High Voltage Resistors</span></h1>
                 <p class="subtitle"><span data-lang="ko">일반형·안전 인증형·내황형 고전압 후막 칩 저항기</span><span
                         data-lang="en">General-purpose, safety-certified and anti-sulfur high-voltage thick-film chip
                         resistors</span></p>
-                <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
+                <div class="product-shortcuts"><a href="#comparison"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Compare</span> ↓</a><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
                 <a href="/?pdcPart=High%20Voltage%20Resistors&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의</span><span data-lang="en">Ask us</span> <span aria-hidden="true">→</span></a></div>
             </div>
         </section>
@@ -598,23 +599,25 @@
         </section>
         <section>
             <div class="container">
-                <h2><span data-lang="ko">시리즈 비교</span><span data-lang="en">Series Comparison</span></h2>
-                <div class="table-wrap">
+                <h2 id="comparison"><span data-lang="ko">시리즈 비교</span><span data-lang="en">Series Comparison</span></h2>
+
+<p class="spec-hint"><span data-lang="ko">표를 좌우로 밀어 더 보세요.</span><span data-lang="en">Scroll sideways for more columns.</span> ↔</p>
+<div role="region" aria-labelledby="comparison" tabindex="0" class="wide-comparison table-wrap">
                     <table class="compare">
                         <thead>
                             <tr>
-                                <th>Series</th>
-                                <th>Positioning</th>
-                                <th>Size</th>
-                                <th>Power</th>
-                                <th>Max Working</th>
-                                <th>Resistance</th>
-                                <th>Key Feature</th>
+                                <th scope="col"><span data-lang="ko">시리즈</span><span data-lang="en">Series</span></th>
+                                <th scope="col"><span data-lang="ko">분류</span><span data-lang="en">Positioning</span></th>
+                                <th scope="col"><span data-lang="ko">크기</span><span data-lang="en">Size</span></th>
+                                <th scope="col"><span data-lang="ko">정격전력</span><span data-lang="en">Rated power</span></th>
+                                <th scope="col"><span data-lang="ko">최대 사용전압</span><span data-lang="en">Max. working voltage</span></th>
+                                <th scope="col"><span data-lang="ko">저항값</span><span data-lang="en">Resistance</span></th>
+                                <th scope="col"><span data-lang="ko">주요 특징</span><span data-lang="en">Key Feature</span></th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>FVS</strong></td>
+                                <th scope="row"><strong>FVS</strong></th>
                                 <td>Safety Certified</td>
                                 <td>0603~2512</td>
                                 <td>1/10W~1W</td>
@@ -623,7 +626,7 @@
                                 <td>UL/IEC + AEC-Q200</td>
                             </tr>
                             <tr>
-                                <td><strong>FVF</strong></td>
+                                <th scope="row"><strong>FVF</strong></th>
                                 <td>General High Voltage</td>
                                 <td>0603~2512</td>
                                 <td>1/10W~1W</td>
@@ -632,7 +635,7 @@
                                 <td>AEC-Q200, surge capability</td>
                             </tr>
                             <tr>
-                                <td><strong>AVS</strong></td>
+                                <th scope="row"><strong>AVS</strong></th>
                                 <td>Safety + Anti-Sulfur</td>
                                 <td>1206~2512</td>
                                 <td>1/4W~1W</td>
@@ -641,7 +644,7 @@
                                 <td>EIA-977 + UL/IEC</td>
                             </tr>
                             <tr>
-                                <td><strong>AVF</strong></td>
+                                <th scope="row"><strong>AVF</strong></th>
                                 <td>General + Anti-Sulfur</td>
                                 <td>1206~2512</td>
                                 <td>1/4W~1W</td>
@@ -662,10 +665,10 @@
             <div class="container">
                 <h2><span data-lang="ko">주요 적용 분야</span><span data-lang="en">Key Applications</span></h2>
                 <div class="application-grid">
-                    <div class="application"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span></div>
-                    <div class="application"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span></div>
+                    <a class="application" href="/applications/power-supply"><span data-lang="ko">전원 공급 장치</span><span data-lang="en">Power Supply</span> <span aria-hidden="true">→</span></a>
+                    <a class="application" href="/applications/automotive"><span data-lang="ko">자동차</span><span data-lang="en">Automotive</span> <span aria-hidden="true">→</span></a>
                     <div class="application"><span data-lang="ko">계측기</span><span data-lang="en">Measurement Instrument</span></div>
-                    <div class="application"><span data-lang="ko">의료기기</span><span data-lang="en">Medical Equipment</span></div>
+                    <a class="application" href="/applications/special/medical-healthcare"><span data-lang="ko">의료기기</span><span data-lang="en">Medical Equipment</span> <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -680,7 +683,16 @@
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const safeLang = lang === 'en' ? 'en' : 'ko'; root.lang = safeLang; document.title = root.lang === 'en' ? "High Voltage Resistors | CERANIX" : "고전압 칩 저항 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === safeLang)); window.ceranixLanguage?.write(safeLang) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

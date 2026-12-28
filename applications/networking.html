@@ -625,8 +625,9 @@
     }
 
   </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/application-guide.css?v=19ebede58b">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/applications/networking">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/applications/networking">
@@ -670,7 +671,7 @@
             </div>
         </nav>
     </header>
-  <main id="main-content" tabindex="-1">
+  <main class="app-hub" id="main-content" tabindex="-1">
     <section class="application-hero">
       <div class="container"><span class="eyebrow"><span data-lang="ko">적용 분야</span><span data-lang="en">Applications</span></span>
         <h1><span data-lang="ko">네트워크 장비</span><span data-lang="en">Networking</span></h1>
@@ -679,35 +680,40 @@
     </section>
     <section>
       <div class="container">
-        <div class="section-head"><span>APPLICATIONS</span>
-          <h2><span data-lang="ko">분야별 부품 찾기</span><span data-lang="en">Explore by application</span></h2>
+        <div class="section-head">
+          <h2><span data-lang="ko">분야별 부품 찾기</span><span data-lang="en">Find parts</span></h2>
         </div>
         <div class="detail-grid"><a class="product-link" href="/applications/networking/5g-base-station">
             <article class="detail-card">
+              <svg class="app-device" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 21l5-14 5 14M8 18h8M5 3a8 8 0 0 0 0 10M19 3a8 8 0 0 1 0 10M8 5a4 4 0 0 0 0 6M16 5a4 4 0 0 1 0 6"/></svg>
               <h3><span data-lang="ko">5G 기지국</span><span data-lang="en">5G base stations</span></h3>
               <p><span data-lang="ko">전원·BBU·DC/DC 변환용 고전압·고전력 수동부품</span><span data-lang="en">High-voltage/high-power
                   passives for power, BBU and DC/DC conversion</span></p>
             </article>
           </a><a class="product-link" href="/applications/networking/edge-ai-hardware">
             <article class="detail-card">
+              <svg class="app-device" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg>
               <h3><span data-lang="ko">엣지 AI 하드웨어</span><span data-lang="en">Edge AI hardware</span></h3>
               <p><span data-lang="ko">고밀도 연산 장비의 전원 및 신호 안정화</span><span data-lang="en">Power and signal stabilization
                   for high-density edge AI hardware</span></p>
             </article>
           </a><a class="product-link" href="/applications/networking/server">
             <article class="detail-card">
+              <svg class="app-device" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 3h18v7H3zM3 14h18v7H3zM6 6.5h1m3 0h1M6 17.5h1m3 0h1"/></svg>
               <h3><span data-lang="ko">서버·데이터센터</span><span data-lang="en">Servers and data centers</span></h3>
               <p><span data-lang="ko">AI 서버·데이터센터 전원 및 DC/DC 변환</span><span data-lang="en">Power and DC/DC conversion
                   for AI servers and data centers</span></p>
             </article>
           </a><a class="product-link" href="/applications/networking/modem-router-stb">
             <article class="detail-card">
+              <svg class="app-device" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 14h18v6H3zM5 14V5m14 9V5M7 17h.1m3 0h.1M9 8q3-3 6 0m-5 3q2-2 4 0"/></svg>
               <h3><span data-lang="ko">모뎀·라우터·셋톱박스</span><span data-lang="en">Modems, routers and set-top boxes</span></h3>
               <p><span data-lang="ko">통신 단말의 전원·RF·필터링 회로</span><span data-lang="en">Power, RF and filtering circuits in
                   communication endpoints</span></p>
             </article>
           </a><a class="product-link" href="/applications/networking/iot">
             <article class="detail-card">
+              <svg class="app-device" aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 8q10-10 20 0M5 12q7-7 14 0M8 16q4-4 8 0M11 19a1 1 0 1 0 2 0 1 1 0 1 0-2 0"/></svg>
               <h3><span data-lang="ko">IoT 기기</span><span data-lang="en">IoT devices</span></h3>
               <p><span data-lang="ko">소형 네트워크 기기의 전원 및 신호 회로</span><span data-lang="en">Power and signal circuits for
                   compact connected devices</span></p>
@@ -718,7 +724,7 @@
     <section class="alt">
       <div class="container">
         <div class="section-head"><span>PDC</span>
-          <h2><span data-lang="ko">관련 제품군</span><span data-lang="en">Related Product Families</span></h2>
+          <h2><span data-lang="ko">관련 제품군</span><span data-lang="en">Related products</span></h2>
           <p><span data-lang="ko">제품군을 선택해 주요 사양을 확인하세요. 품번을 알고 계시면 제품 검색에서 바로 찾을 수 있습니다.</span><span data-lang="en">Select a product family to review specifications, or use product search if you know the part number.</span></p>
         </div>
         <div class="solution-list">
@@ -726,7 +732,7 @@
           <a href="/products/mlcc/high-capacitance-mlcc"><span data-lang="ko">고용량 MLCC</span><span data-lang="en">High-capacitance MLCCs</span></a>
           <a href="/products/chip-resistors/anti-surge-resistors"><span data-lang="ko">고전력·내서지 칩 저항</span><span data-lang="en">High-power and anti-surge resistors</span></a>
           <a href="/?pdcPart=Anti-sulfur%20chip%20resistors&amp;inquiry=Technical#contact"><span data-lang="ko">내황화 칩 저항 문의</span><span data-lang="en">Ask about anti-sulfur chip resistors</span></a>
-          <a href="/docu/datasheet/MLCC/RF_Series.pdf"><span data-lang="ko">RF 시리즈 MLCC (PDF)</span><span data-lang="en">RF series MLCCs (PDF)</span></a>
+          <a href="/docu/datasheet/MLCC/RF_Series.pdf" download><span data-lang="ko">RF 시리즈 MLCC (PDF)</span><span data-lang="en">RF series MLCCs (PDF)</span></a>
           <a href="/products/ceramic-powders/ceramic-powders"><span data-lang="ko">LTCC 소재</span><span data-lang="en">LTCC materials</span></a>
         </div>
         <div class="detail-actions"><a class="btn btn-primary" href="/product-search"><span data-lang="ko">제품
@@ -735,14 +741,16 @@
       </div>
     </section>
   </main>
-  <footer>
+  <footer class="site-footer">
     <div class="container">
-      <div>© 2026 CERANIX. All Rights Reserved.</div>
-      <div style="margin-top:4px"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span
-          data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul,
-          Republic of Korea</span></div>
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
     </div>
-  </footer>
+</footer>
   <script>
     const root = document.documentElement;
     const buttons = document.querySelectorAll('[data-set-lang]');

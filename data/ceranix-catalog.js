@@ -177,8 +177,8 @@ function renderFeRanges(rows, expanded) {
         ['Tolerance','허용오차','Tolerance'], ['Thickness','두께 후보','Thickness options']
     ];
     box.innerHTML = `<details class="fe-panel" ${expanded ? 'open' : ''}>
-        <summary><span data-lang="ko">FE 두께 후보 · 최대 용량 기준 ${rows.length}개 규격</span>
-        <span data-lang="en">FE thickness options · ${rows.length} capacitance limits</span></summary>
+        <summary><span data-lang="ko">FE 참고 규격 · 최대 용량 기준 ${rows.length}개 규격</span>
+        <span data-lang="en">FE reference ratings · ${rows.length} capacitance limits</span></summary>
         <p class="cross-help"><span data-lang="ko">크기와 적층 수에 따른 후보입니다. *는 미지정 코드이며, 주문 전 실제 품번과 두께를 확인해 주세요.</span>
         <span data-lang="en">Options by size and chip count. * marks an unspecified code. Confirm the part number and thickness before ordering.</span></p>
         <p class="cross-help"><span data-lang="ko">13인치 릴(L) · 두께 공차 ±0.35 mm · PDC FE-000-001-16, 5·9·10쪽</span>
@@ -449,7 +449,7 @@ function lookupOriginal(part) {
     return product?.PartNumber===part ? product : null;
 }
 function stockOnlyRow(part) {
-    return {PartNumber:part,stockOnly:true,PrimarySpec:tx('재고 등록 품번 · 사양 확인 필요','Listed stock · specifications pending verification')};
+    return {PartNumber:part,stockOnly:true};
 }
 
 
@@ -521,6 +521,30 @@ function options(id, values, selected, all = tx('전체','All')) {
     if (list.includes(selected)) select.value = selected;
     return select.value;
 }
+// Move a single set of controls. Closing the mobile panel must not hide the active choices.
+function positionFilterBar() {
+    const panel=$('catalogFilters'), bar=$('filterBar');
+    const inline=mobile.matches && panel.open;
+    const parent=inline ? $('findValue') : $('spec');
+    if(bar.parentNode!==parent) parent.append(bar);
+    $('quickResults').hidden=!inline || !!unsupported;
+}
+function filterChips(active,unknown,counts) {
+    const [n,fe]=counts;
+    $('filterBar').hidden=!active.length;
+    $('appliedFilters').innerHTML=active.map(id=>{
+        const field=$(id).labels[0].querySelector('[data-lang="'+root.lang+'"]').textContent;
+        const text=field+' '+label(filters[id]);
+        return '<button type="button" class="filter-tag'+(unknown.includes(id)?' needs-check':'')+'" data-remove="'+id+'" aria-label="'+
+            esc(text+tx(' 필터 해제',' · Remove filter'))+'">'+esc(text)+' ×</button>';
+    }).join('');
+    $('quickResults').textContent=fe || !n ? tx('결과 보기','View results') :
+        tx(n.toLocaleString()+'개 보기','View '+n.toLocaleString('en'));
+    const choices=unknown.includes('voltage') ? voltageChoices(filters.voltage) : [];
+    $('voltageOptions').innerHTML=choices.length ?
+        tx('전압 종류를 선택하세요.','Choose a voltage rating.')+alternatives('voltage',choices) : '';
+    positionFilterBar();
+}
 function refreshFilters() {
     if(!lists.size) return;
     const active=FILTER_IDS.filter(id=>filters[id]);
@@ -567,9 +591,7 @@ function refreshFilters() {
         select.value=selected;
         select.title=selected ? label(selected) : '';
     }
-    $('appliedFilters').innerHTML = active.map(id=>
-        '<button type="button" class="filter-tag'+(unknown.includes(id)?' needs-check':'')+'" data-remove="'+id+'" aria-label="'+
-        esc(label(filters[id])+tx(' 필터 해제',' remove filter'))+'">'+esc(label(filters[id]))+' ×</button>').join('');
+    filterChips(active,unknown,counts);
     const key=root.lang+'|'+refs.length;
     if($('manufacturer').dataset.catalog!==key){
         maker=options('manufacturer',refs.map(x=>x.CompetitorManufacturer),maker);
@@ -597,9 +619,8 @@ function valueSearch(e) {
     if(found) return chooseFilter(id,found);
     if(id) {
         changeFilter(id,value);
-        const choices=id==='voltage'?voltageChoices(value):[];
-        if(choices.length) {
-            hint.innerHTML=tx('전압 종류를 선택하세요.','Choose a voltage rating.')+alternatives('voltage',choices);
+        if (id==='voltage' && $('voltageOptions').childElementCount) {
+            $('voltageOptions').querySelector('button').focus();
             return;
         }
     }
@@ -610,6 +631,11 @@ function chooseFilter(id,value) {
     $('specValue').value='';
     $('valueHint').replaceChildren();
     changeFilter(id,value);
+    const chip=$('appliedFilters').querySelector('[data-remove="'+id+'"]');
+    if (chip) {
+        chip.focus({preventScroll:true});
+        chip.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
 }
 
 
@@ -719,8 +745,8 @@ function detailsFor(row) {
     return esc((row.PrimarySpec || '').split(/[;,]\s*/).filter(v=>!fields.includes(v.trim().replaceAll(' ',''))).map(label).join(' · '));
 }
 function shortSpec(row) {
-    return [row.Package,row.Resistance,row.Inductance,row.Capacitance,row.Voltage,row.Dielectric,row.Tolerance]
-        .filter(Boolean).map(esc).join(' · ');
+    return ['Package','Resistance','Inductance','Capacitance','Voltage','Dielectric','Tolerance']
+        .filter(field=>row[field]).map(field=>esc(row[field])).join(' · ');
 }
 function kind(row) {
     return [label(row.SubCategory),row.sense?label('Current Sense'):'',row.AutomotiveGrade && row.AutomotiveGrade!=='No' ? row.AutomotiveGrade:'',row.SafetyClass]
@@ -728,7 +754,7 @@ function kind(row) {
 }
 function stockValue(part,manufacturer='',competitorPart='') {
     const level = stock?.levels.get(part);
-    if (level) return '<strong class="stock-count">'+stockText(level)+'</strong><br><small>'+stock.date+'</small>';
+    if (level) return '<strong class="stock-count">'+stockText(level)+'</strong> <small class="stock-date">'+stock.date+'</small>';
     const q=new URLSearchParams({pdcPart:part,inquiry:'Quotation',topic:'stock'});
     if (manufacturer && competitorPart) {
         q.set('manufacturer',manufacturer);
@@ -752,19 +778,25 @@ function productRowMarkup(row) {
     const match = compared && mode==='spec' && normalizePart(part)===normalizePart(source.part);
     const detail=detailsFor(row);
     const links = match ? inquiryLinks(part,source.manufacturer,source.competitorPart) : inquiryLinks(part);
-    const label = mode==='spec' && !row.stockOnly && DETAIL_PARTS.has(part)
+    const code=!row.stockOnly && DETAIL_PARTS.has(part)
         ? '<a href="/parts/'+part+'">'+esc(part)+'</a>' : esc(part);
+    const documents=docs(row)||requestDocument(row);
+    const extra=row.Category==='MLCC' && /^T\s*=/.test(detail) ?
+        '<details class="spec-detail"><summary>'+tx('두께·포장','Thickness & packing')+'</summary>'+detail+'</details>' :
+        '<div class="spec-detail">'+detail+'</div>';
     const values = [
-        '<strong class="part-code">'+label+'</strong>'+links,
-        '<strong>'+shortSpec(row)+'</strong>'+(detail?'<div class="spec-detail">'+detail+'</div>':'')+
+        '<strong class="part-code">'+code+'</strong><div class="part-type">'+kind(row)+'</div>',
+        (row.stockOnly ? '<strong class="stock-check">'+tx('공개 재고만 확인 · 사양 확인 필요','Stock listed · verify specifications')+'</strong>'
+            : '<strong>'+shortSpec(row)+'</strong>')+checkNote(row)+extra+
         (row.supplement ? '<div class="spec-detail">'+tx('제조사 자료 ','Manufacturer PDF · p. ')+row.sourcePage+tx('쪽','')+'</div>':''),
-        kind(row)+checkNote(row)+(docs(row) ? '<div>'+docs(row)+'</div>':requestDocument(row)),
-        match ? stockValue(part,source.manufacturer,source.competitorPart) : stockValue(part)
+        match ? stockValue(part,source.manufacturer,source.competitorPart) : stockValue(part),
+        documents+links
     ];
-    return '<tr>'+values.map((v,i)=>'<td data-label="'+headings()[i]+'">'+v+'</td>').join('')+'</tr>';
+    return '<tr>'+values.map((v,i)=>'<td'+(i===2 && stock?.levels.has(part)?' class="listed"':'')+
+        ' data-label="'+headings()[i]+'">'+v+'</td>').join('')+'</tr>';
 }
 function headings() {
-    return [tx('품번 및 문의','Part & inquiry'),tx('주요 사양','Specifications'),tx('용도 및 자료','Type & documents'),tx('공개 재고','Listed stock')];
+    return [tx('품번 및 용도','Part & type'),tx('주요 사양','Specifications'),tx('공개 재고','Listed stock'),tx('자료 및 문의','Documents & inquiry')];
 }
 // Legacy rows contain only a part and PDC IDs. Never infer original specifications from a candidate.
 function sourceSpec(spec) {
@@ -779,19 +811,38 @@ function sourceLink(manufacturer,part,spec) {
     return '<a class="document-link" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'" aria-label="'+
         esc(part+tx(' 제조사 사양서 새 창',' manufacturer specifications (new tab)'))+'">'+tx('원품 사양서','Original part specs')+' ↗</a>';
 }
-function originalMarkup(spec) {
+// Suppress a repeated field only when the original and *every* PDC candidate
+// have the same key. In particular, a bare V rating never equals VDC or VAC.
+function originalMarkup(spec,candidates,differences) {
     if (!spec) return '';
-    const values=[
-        [tx('크기','Size'),spec.size], [tx('용량','Capacitance'),spec.capacitance],
-        [tx('정격전압','Rated voltage'),spec.ratedVoltage], [tx('유전체','Dielectric'),spec.dielectric],
-        [tx('허용오차','Tolerance'),spec.tolerance]
+    const fields=[
+        ['package',tx('크기','Size'),spec.size], ['capacitance',tx('용량','Capacitance'),spec.capacitance],
+        ['voltage',tx('정격전압','Rated voltage'),spec.ratedVoltage], ['dielectric',tx('유전체','Dielectric'),spec.dielectric],
+        ['tolerance',tx('허용오차','Tolerance'),spec.tolerance]
     ];
-    if(spec.height && spec.heightMaxMm) values.push([tx('원품 높이','Original height'),spec.height]);
+    const common=[],original=[],raw=[];
+    for(const [id,name,value] of fields) {
+        const key=FIELDS[id];
+        const matches=candidates.every(r=>r[key] && valueKey(id,r[key])===valueKey(id,value));
+        if (matches) {
+            common.push([name,candidates[0][key]]);
+            if (value!==candidates[0][key]) raw.push([name,value]);
+        } else {
+            original.push([name,value]);
+            differences.push([key,name]);
+        }
+    }
+    if(spec.height && spec.heightMaxMm) original.push([tx('높이','Height'),spec.height]);
     const note=/(?:[mk]?V)$/i.test(spec.ratedVoltage.trim()) ?
         '<div class="check-note">'+tx('원품의 AC/DC 구분이 명시되지 않았습니다. 정격 종류를 확인하세요.',
             'The original voltage does not specify AC or DC. Verify the rating before use.')+'</div>':'';
-    return '<dl class="cross-original">'+values.map(([name,value])=>
-        '<div><dt>'+name+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>'+note;
+    function ratings(values) {
+        return '<dl class="cross-original">'+values.map(([name,value])=>
+            '<div><dt>'+name+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>';
+    }
+    return (original.length ? '<h4>'+tx('원품 사양','Original specifications')+'</h4>'+ratings(original) : '')+note+
+        (common.length ? '<h4 class="cross-shared">'+tx('원품과 PDC 후보의 공통 사양','Shared by original and PDC candidates')+'</h4>'+ratings(common) : '')+
+        (raw.length ? '<details class="original-values"><summary>'+tx('원품 표기 보기','Original notation')+'</summary>'+ratings(raw)+'</details>' : '');
 }
 function heightNote(row,spec) {
     if(!spec?.heightMaxMm || !/^\d+(?:\.\d+)?$/.test(spec.heightMaxMm)) return '';
@@ -801,8 +852,8 @@ function heightNote(row,spec) {
     const toUm=n=>Math.round(Number(n)*1000);
     const limit=toUm(m[1])+toUm(m[2]);
     if(limit<=toUm(spec.heightMaxMm)) return '';
-    return '<div class="check-note">'+tx('장착 높이 확인 · 두께 상한 ', 'Check clearance · maximum thickness ')+
-        (limit/1000)+' mm'+tx(' (원품 상한 ',' (original maximum ')+esc(spec.heightMaxMm)+' mm)</div>';
+    return '<div class="check-note"><strong>'+tx('장착 높이 확인','Check clearance')+'</strong><br>'+
+        tx('원품 상한 ','Original max. ')+esc(spec.heightMaxMm)+' mm · '+tx('후보 상한 ','PDC max. ')+(limit/1000)+' mm</div>';
 }
 
 
@@ -810,11 +861,16 @@ function aecCandidate(row) {
     return row.AutomotiveGrade==='AEC-Q200';
 }
 function crossGroupMarkup({manufacturer,part,candidates,spec}) {
+    const differences=[];
+    const original=originalMarkup(spec,candidates,differences);
     function candidate(row) {
         const q=new URLSearchParams({part:row.PartNumber,manufacturer,competitorPart:part});
+        const grade=aecCandidate(row) ? '' : '<div class="grade-check">'+tx('<b>AEC-Q200</b> 확인 필요','Verify <b>AEC-Q200</b> status')+'</div>';
+        const individual=spec ? differences.map(([key,name])=>name+' '+esc(row[key]||tx('확인 필요','Check'))).join(' · ') : shortSpec(row);
         return '<li><div><a class="part-code" href="?'+esc(q.toString())+'">'+esc(row.PartNumber)+'</a>'+
-            '<div class="cross-type">'+kind(row)+'</div></div><div>'+shortSpec(row)+'<div class="spec-detail">'+detailsFor(row)+'</div>'+
-            heightNote(row,spec)+docs(row)+'</div><div>'+stockValue(row.PartNumber,manufacturer,part)+inquiryLinks(row.PartNumber,manufacturer,part)+'</div></li>';
+            heightNote(row,spec)+checkNote(row)+'<div class="cross-type'+(aecCandidate(row)?' grade-valid':'')+'">'+kind(row).replace('AEC-Q200','<b>AEC-Q200</b>')+'</div>'+grade+
+            '</div><div>'+(individual?'<div class="candidate-ratings">'+individual+'</div>':'')+'<div class="spec-detail">'+detailsFor(row)+'</div>'+
+            docs(row)+'</div><div>'+stockValue(row.PartNumber,manufacturer,part)+inquiryLinks(row.PartNumber,manufacturer,part)+'</div></li>';
     }
     const firstAEC=(manufacturer==='Yageo' && part.startsWith('AC') || manufacturer==='Samsung' || spec?.automotive===true)
         && candidates.some(aecCandidate) && candidates.some(row=>!aecCandidate(row));
@@ -822,7 +878,7 @@ function crossGroupMarkup({manufacturer,part,candidates,spec}) {
     const grade=spec?.automotive===true ? ' <span>· '+tx('자동차용','Automotive')+'</span>' : '';
     const note=firstAEC ? tx(' · AEC-Q200 표기 제품 우선',' · AEC-Q200 listed first') : '';
     return '<article class="cross-group"><h3><strong>'+esc(makerLabel(manufacturer))+' · '+esc(part)+grade+'</strong>'+
-        sourceLink(manufacturer,part,spec)+'</h3>'+originalMarkup(spec)+
+        sourceLink(manufacturer,part,spec)+'</h3>'+original+
         '<h4>'+tx('PDC 비교 후보','PDC candidates')+note+'</h4><ul>'+candidates.map(candidate).join('')+'</ul></article>';
 }
 
@@ -834,7 +890,7 @@ function help(part,withReset=false) {
         if (!queries.cross) q.delete('manufacturer');
     } else q.set('pdcPart',part.slice(0,100));
     return '<div class="recovery">'+(withReset?'<button type="button" class="page-btn" data-reset>'+tx('검색 초기화','Reset search')+'</button>':'')+
-        '<a class="btn" href="/?'+esc(q.toString())+'#contact">'+tx('사양·재고 문의','Ask about this part')+'</a></div>';
+        '<a class="btn'+(mode==='spec' && queries.spec ? ' secondary':'')+'" href="/?'+esc(q.toString())+'#contact">'+tx('사양·재고 문의','Ask about this part')+'</a></div>';
 }
 function renderRows(rows,cross=false) {
     const count=Math.ceil(rows.length/PAGE_SIZE);
@@ -852,8 +908,8 @@ function renderRows(rows,cross=false) {
 }
 function specResults(query) {
     if (unsupported) {
-        const choices=voltageChoices(filters.voltage||'');
-        statusEl.textContent=choices.length ?
+        const needsVoltage=!!$('voltageOptions').childElementCount;
+        statusEl.textContent=needsVoltage ?
             tx('정격전압의 AC 또는 DC 구분을 확인하고 선택하세요. ','Choose the AC or DC rating for ')+unsupported :
             tx('지원하지 않는 조건입니다. 단위와 값을 확인하거나 해당 필터를 해제하세요. ',
                'Check the units and value or remove this unsupported filter. ')+unsupported;
@@ -865,7 +921,7 @@ function specResults(query) {
         const review=pendingPart ? '<div class="check-note">'+
             tx('기존 허용오차는 제조사 확인 중으로 검색 결과에서 제외했습니다. ','Previous tolerance under review. Excluded from matches. ')+
             '<a href="?part='+encodeURIComponent(pendingPart.PartNumber)+'">'+esc(pendingPart.PartNumber)+' ↗</a></div>' : '';
-        resultsEl.innerHTML=review+(choices.length?'<div class="recovery">'+alternatives('voltage',choices)+'</div>':'')+help(unsupported,true);
+        resultsEl.innerHTML=review+help(unsupported,true);
         return;
     }
     if(!query && !browseAll && !Object.values(filters).some(Boolean)) {
@@ -890,13 +946,15 @@ function specResults(query) {
     }
     if(!rows.length && !matches.length) {
         statusEl.textContent=partial ? tx('일부 자료를 불러오지 못했습니다. 다시 시도해 주세요.','Some data could not be loaded. Please retry.') :
+            query && !selected.length ? tx('등록 사양이 없습니다. 같은 품번으로 공개 재고를 확인해 보세요.',
+               'No catalog match. Check listed stock for this number.') :
             tx('일치하는 등록 품번이 없습니다. 조건 하나를 해제하거나 필요한 사양을 문의하세요.',
                'No listed parts match. Remove one filter or ask about your requirements.');
         const relax=selected.map(([id,value])=>'<button type="button" class="page-btn" data-remove="'+id+'">'+
                 esc(label(value))+tx(' 해제',' · Remove')+'</button>');
-        if(query) relax.unshift('<button class="page-btn" type="button" data-clear-part>'+tx('품번 지우기','Clear part number')+'</button>',
-            '<button type="button" class="page-btn" data-stock="'+esc(queries.spec)+'">'+tx('같은 품번으로 재고 확인','Check stock for this number')+'</button>');
-        resultsEl.innerHTML='<div class="recovery">'+relax.join('')+'</div>'+help(queries.spec||selected.map(([,v])=>v).join(' '),true);
+        if(query) relax.unshift('<button type="button" class="btn" data-stock="'+esc(queries.spec)+'">'+tx('같은 품번으로 재고 확인','Check stock for this number')+'</button>',
+            '<button class="page-btn" type="button" data-clear-part>'+tx('품번 지우기','Clear part number')+'</button>');
+        resultsEl.innerHTML='<div class="recovery">'+relax.join('')+'</div>'+help(queries.spec||selected.map(([,v])=>v).join(' '),selected.length+Number(Boolean(query))>1);
         return;
     }
     const total=rows.length.toLocaleString();
@@ -959,7 +1017,7 @@ async function crossResults(query,n) {
         return;
     }
     const total=rows.reduce((sum,g)=>sum+g.candidates.length,0);
-    statusEl.textContent=tx('타사 품번 '+rows.length.toLocaleString()+'개 · 주요 사양이 같은 PDC 후보 '+total.toLocaleString()+'개. 적용 전에 용도와 인증, 상세 사양을 확인하세요.',
+    statusEl.textContent=tx('타사 품번 '+rows.length.toLocaleString()+'개 · PDC 비교 후보 '+total.toLocaleString()+'개. 적용 전에 용도와 인증, 상세 사양을 확인하세요.',
         englishCount(rows.length,'competitor part')+' · '+englishCount(total,'PDC candidate')+' with similar key specs. Check the application, approvals and specifications before substitution.');
     if (rows.some(group=>group.candidates.some(aecCandidate))) {
         statusEl.textContent+=tx(' 후보의 AEC-Q200 표시는 해당 PDC 제품에만 적용됩니다.',
@@ -997,7 +1055,9 @@ async function render(jump=false) {
 }
 function activate(next) {
     mode=next;
+    $('skipToSearch').href='#'+inputs[mode];
     document.querySelectorAll('.tab').forEach(b=>{
+        b.tabIndex=b.dataset.pane===mode?0:-1;
         b.classList.toggle('active',b.dataset.pane===mode);
         b.setAttribute('aria-pressed',String(b.dataset.pane===mode));
     });
@@ -1026,7 +1086,10 @@ function submitSearch(jump=false) {
         refreshFilters();
         browseAll=!queries.spec && !Object.values(filters).some(Boolean);
         if (normalizePart(queries.spec)!==normalizePart(source.part)) compared=false;
-        if (jump && mobile.matches) $('catalogFilters').open=false;
+        if (jump && mobile.matches) {
+            $('catalogFilters').open=false;
+            positionFilterBar();
+        }
     }
     if (mode==='cross') {
         parseCrossInput();
@@ -1043,7 +1106,14 @@ function events() {
         input.oninput=()=>{
             queries[name]=input.value.trim(); pending[name]=Boolean(queries[name]);
             if (name==='cross') allCross=false;
-            if (name==='spec') {compared=false; browseAll=false; if(!pending.spec && ready) refreshFilters();}
+            if (name==='spec') {
+                compared=false; browseAll=false;
+                if (!pending.spec && ready) refreshFilters();
+                else if (pending.spec) {
+                    $('quickResults').textContent=tx('결과 보기','View results');
+                    $('filterCount').textContent=tx('검색 대기','Not searched');
+                }
+            }
             pages[name]=1; render();
         };
         $(forms[name]).onsubmit=e=>{e.preventDefault(); submitSearch(mobile.matches);};
@@ -1055,7 +1125,17 @@ function events() {
     $('findValue').onsubmit=valueSearch;
     $('specValue').oninput=()=>{$('valueHint').replaceChildren();};
     $('clearFilters').onclick=resetSpec;
-    $('filterSearch').onclick=()=>submitSearch(true);
+    $('catalogFilters').addEventListener('toggle',positionFilterBar);
+    $('quickResults').onclick=$('filterSearch').onclick=()=>submitSearch(true);
+    // One keyboard stop for search mode, then the active pane's first input.
+    document.querySelector('.tabs').onkeydown=e=>{
+        const i=modes.indexOf(mode), n=modes.length;
+        const keys={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1};
+        if(!Object.hasOwn(keys,e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+        e.preventDefault();
+        const tab=document.querySelector('[data-pane="'+modes[keys[e.key]]+'"]');
+        tab.click(); tab.focus();
+    };
     document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{activate(tab.dataset.pane);render();});
     document.querySelectorAll('[data-set-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.setLang)));
     document.querySelector('.catalog').addEventListener('click',event=>{
@@ -1065,6 +1145,7 @@ function events() {
         if ('choose' in data) {
             chooseFilter(data.choose,data.value);
         } else if ('clearPart' in data) {
+            if (!Object.values(filters).some(Boolean)) return resetSpec();
             $('partNumber').value='';
             submitSearch();$('partNumber').focus();
         } else if ('stock' in data) {
@@ -1073,8 +1154,10 @@ function events() {
             pages[mode]+=Number(data.step); render(true);
         } else if (data.remove) {
             $(data.remove).value=''; changeFilter(data.remove);
+            const field=$(data.remove);
             if (mobile.matches && !$('catalogFilters').open) $('partNumber').focus();
-            else $(data.remove).focus();
+            else if (mobile.matches || field.closest('.field').hidden) $('specValue').focus();
+            else field.focus();
         } else if ('reset' in data) resetSpec();
         else if ('clearCross' in data) {
             maker=''; $('manufacturer').value=''; $('competitorPart').value=''; queries.cross=''; updateCrossPlaceholder();
@@ -1083,7 +1166,7 @@ function events() {
     });
     addEventListener('pagehide',remember);
     document.addEventListener('click',e=>{if(e.target.closest('a[href]')) remember();},true);
-    mobile.addEventListener('change',()=>{$('catalogFilters').open=!mobile.matches;$('featuredStock').open=!mobile.matches;});
+    mobile.addEventListener('change',()=>{$('catalogFilters').open=!mobile.matches;$('featuredStock').open=!mobile.matches;positionFilterBar();});
 }
 async function initSearch() {
     setLanguage(window.ceranixLanguage.read());

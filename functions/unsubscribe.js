@@ -12,20 +12,26 @@ function page(heading, message, status = 200, token = "") {
     </form>` : "";
   return new Response(`<!doctype html>
 <html lang="ko">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CERANIX PDC 메일 수신거부</title>
+<link rel="stylesheet" href="/assets/subscription.css">
+</head>
+<body>
 <main>
+  <img src="/LOGO.png" alt="CERANIX" width="157">
   <h1>${heading}</h1>
   <p>${message}</p>
   ${form}
 </main>
+</body>
 </html>`, {
     status,
     headers: {
       "Content-Type": "text/html; charset=UTF-8",
       "Cache-Control": "no-store",
-      "Content-Security-Policy": "default-src 'none'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+      "Content-Security-Policy": "default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
       "Referrer-Policy": "no-referrer",
       "X-Content-Type-Options": "nosniff",
       "X-Frame-Options": "DENY",
@@ -68,7 +74,7 @@ export async function onRequest({ request, env }) {
     const token = url.searchParams.get("t") ?? "";
     if (!validToken(token)) return invalidLink();
     return page("CERANIX PDC 광고 메일 수신거부",
-      "아래 버튼을 누르면 이 주소로 보내는 PDC 광고 메일을 중단합니다. Confirm to stop receiving PDC marketing emails.",
+      "아래 버튼을 누르면 이 주소로 보내는 PDC 광고 메일을 중단합니다. <span lang='en'>Confirm to stop receiving PDC marketing emails.</span>",
       200, token);
   }
   if (request.method !== "POST") {
@@ -90,8 +96,8 @@ export async function onRequest({ request, env }) {
     if (!result) {
       return page("유효한 수신거부 링크를 찾을 수 없습니다.", "받은 메일의 링크를 다시 확인해 주세요. <span lang='en'>This unsubscribe link could not be found. Please check the link in your email.</span>", 404);
     }
-    return page("수신거부가 완료됐습니다.", "You will no longer receive CERANIX PDC marketing emails.");
+    return page("수신거부가 완료됐습니다.", "이 주소로 보내는 PDC 광고 메일을 중단했습니다. <span lang='en'>You will no longer receive CERANIX PDC marketing emails.</span>");
   } catch {
-    return page("잠시 후 다시 시도해 주세요.", "Unsubscribe is temporarily unavailable. Please try again.", 503);
+    return page("잠시 후 다시 시도해 주세요.", "지금은 수신거부를 처리할 수 없습니다. <span lang='en'>Unsubscribe is temporarily unavailable. Please try again.</span>", 503);
   }
 }

@@ -1,4 +1,3 @@
-git
 <!DOCTYPE html>
 
 <html lang="ko">
@@ -375,8 +374,9 @@ git
         .hero .subtitle {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
         @media (max-width:540px) {.catalog-actions .btn {width:100%}}
     </style>
-    <link rel="stylesheet" href="/assets/site.css">
-    <script src="/assets/site.js?v=20261226a"></script>
+    <link rel="stylesheet" href="/assets/site.css?v=3efd53af34">
+    <link rel="stylesheet" href="/assets/product-guide.css?v=a852fa8ad7">
+    <script src="/assets/site.js?v=c994672f09"></script>
 <!-- discovery -->
 <link rel="alternate" hreflang="ko" href="https://www.ceranix.co.kr/products/varistors/jmv-series">
 <link rel="alternate" hreflang="en" href="https://www.ceranix.co.kr/en/products/varistors/jmv-series">
@@ -422,8 +422,8 @@ git
     </header>
     <main id="main-content" tabindex="-1" class="product-page">
         <section class="hero">
-            <div class="container"><span class="eyebrow">PDC CIRCUIT PROTECTION</span>
-                <h1><span data-lang="ko">JMV 적층 칩 바리스터</span><span data-lang="en">JMV Multilayer Chip Varistors</span></h1>
+            <div class="container"><div class="product-trail"><a href="/"><span data-lang="ko">홈</span><span data-lang="en">Home</span></a> <span aria-hidden="true">›</span> <a href="/products/varistors/varistors"><span data-lang="ko">바리스터</span><span data-lang="en">Varistors</span></a></div>
+<h1><span data-lang="ko">JMV 적층 칩 바리스터</span><span data-lang="en">JMV Multilayer Chip Varistors</span></h1>
                 <p class="subtitle"><span data-lang="ko">표면실장형 ZnO 칩 바리스터 · JMV-S 및 자동차용 시리즈</span><span data-lang="en">Surface-mount ZnO chip varistors · JMV-S and automotive series</span></p>
                 <div class="product-shortcuts"><a href="#series"><span data-lang="ko">데이터시트</span><span data-lang="en">Datasheets</span> <span aria-hidden="true">↓</span></a>
                 <a href="/?pdcPart=JMV%20Series&amp;inquiry=Technical#contact"><span data-lang="ko">기술 문의</span><span data-lang="en">Ask us</span> <span aria-hidden="true">→</span></a></div>
@@ -452,8 +452,7 @@ git
                 <h2><span data-lang="ko">제품 시리즈 및 데이터시트</span><span data-lang="en">Product Series and Datasheets</span>
                 </h2>
                 <div class="card-grid"><a download="" href="/docu/datasheet/varistor/JMV.pdf">
-                        <article class="card download-card"
-                            style="--card-bg:url('/images/products/varistor/multilayer varistor.webp')"><span
+                        <article class="card download-card with-product-photo"><img class="product-photo" loading="lazy" width="120" height="96" src="/images/products/varistor/multilayer%20varistor.webp" alt=""><span
                                 class="tag">JMV Series</span>
                             <h3>JMV Series</h3>
                             <ul>
@@ -476,7 +475,7 @@ git
                     <div class="application"><span data-lang="ko">조명</span><span data-lang="en">Lighting</span></div>
                     <div class="application"><span data-lang="ko">5G 서지 보호</span><span data-lang="en">5G Surge Protection</span></div>
                     <div class="application"><span data-lang="ko">이더넷 전원 공급</span><span data-lang="en">Power over Ethernet</span></div>
-                    <div class="application"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span></div>
+                    <a class="application" href="/applications/consumer-electronics"><span data-lang="ko">가전·컴퓨터</span><span data-lang="en">Consumer Electronics</span> <span aria-hidden="true">→</span></a>
                 </div>
             </div>
         </section>
@@ -489,7 +488,16 @@ git
             </div>
         </section>
     </main>
-    <footer>© 2026 CERANIX | PDC Korea Authorized Distributor</footer>
+    <footer class="site-footer">
+    <div class="container">
+        <div class="footer-brand">© 2026 CERANIX <span data-lang="ko">PDC 한국 공식 대리점</span><span data-lang="en">PDC Korea Authorized Distributor</span></div>
+        <div class="footer-links">
+            <a href="/product-search"><span data-lang="ko">제품 검색</span><span data-lang="en">Product search</span></a>
+            <a href="/#contact"><span data-lang="ko">견적·샘플·기술 문의</span><span data-lang="en">Quotes, samples &amp; support</span></a>
+        </div>
+        <div class="footer-address"><span data-lang="ko">서울시 구로구 경인로53길 15 중앙유통단지 업무 A동 507호</span><span data-lang="en">Room 507, Building A, Jungang Distribution Complex, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul, Republic of Korea</span></div>
+    </div>
+</footer>
     <script>const root = document.documentElement, buttons = document.querySelectorAll('[data-set-lang]'); function setLanguage(lang) { const s = lang === 'en' ? 'en' : 'ko'; root.lang = s; document.title = root.lang === 'en' ? "JMV Multilayer Chip Varistors | CERANIX" : "JMV 적층 칩 바리스터 | 세라닉스";  buttons.forEach(b => b.classList.toggle('active', b.dataset.setLang === s)); window.ceranixLanguage?.write(s) } buttons.forEach(b => b.addEventListener('click', () => setLanguage(b.dataset.setLang))); setLanguage(window.ceranixLanguage?.read() || 'ko');</script>
 </body>
 

@@ -28,6 +28,26 @@
         return node;
     }
 
+    const copy = document.querySelector('.copy-code');
+    if (copy) {
+        const code = document.getElementById('part-code');
+        const notice = document.querySelector('.copy-notice');
+        copy.hidden = false;
+        copy.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(code.textContent);
+                notice.replaceChildren(label('품번을 복사했습니다.', 'Part number copied.'));
+            } catch {
+                const range = document.createRange();
+                range.selectNodeContents(code);
+                const selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                notice.replaceChildren(label('선택한 품번을 복사해 주세요.', 'Copy the selected part number.'));
+            }
+        });
+    }
+
     async function refreshStock() {
         const response = await fetch('/data/inventory-status.json', {cache:'no-cache'});
         if (!response.ok) return;
